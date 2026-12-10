@@ -110,6 +110,17 @@ Score runs against it (name, trace log, tree file, wall-clock seconds):
 
     python3 -m phylobench score --problem problems/rsv2 --run myentry my.log my.trees 351
 
+Submit a run of your own (see `docs/submit.html`): score it and write the one-file summary, then open a pull request adding
+it under `submissions/<problem>/`.
+
+    python3 -m phylobench submit --problem problems/rsv2 --name mysampler.1 --xml run.xml --log run.log --trees run.trees \
+        --screen-output run.out --manifest manifest.json --files-url https://doi.org/...
+
+Check a submitted summary against the raw files (maintainers); a summary that verifies can be added to the records:
+
+    python3 -m phylobench verify --problem problems/rsv2 --submission submissions/rsv2/mysampler.1.json --xml run.xml \
+        --log run.log --trees run.trees --screen-output run.out --records results/records/rsv2
+
 ## What is measured
 
 | Measure | Definition |

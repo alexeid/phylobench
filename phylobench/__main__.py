@@ -9,6 +9,7 @@ from .score import score
 from . import manifest as man
 from . import pages
 from . import runner
+from . import submission
 
 
 def main():
@@ -32,6 +33,22 @@ def main():
     g.add_argument("--records", required=True, help="directory of run records (one JSON file per run)")
     g.add_argument("--out", required=True, help="directory to write the pages to")
     g.add_argument("--style", default=os.path.join("docs", "index.html"), help="page to take the stylesheet from")
+    for cmd, text in (("submit", "score your own run and write the summary to submit (one JSON file)"),
+                      ("verify", "check a submitted summary against the raw files it was made from")):
+        v = sub.add_parser(cmd, help=text)
+        v.add_argument("--problem", required=True)
+        v.add_argument("--xml", required=True, help="the configuration that was run (for software without one, the file that defines the run)")
+        v.add_argument("--log", required=True, help="trace log: tab-separated, one row per sample, a likelihood column")
+        v.add_argument("--trees", required=True, help="tree file: NEXUS, one tree per sample")
+        v.add_argument("--screen-output", required=True, help="what the program printed")
+        if cmd == "submit":
+            v.add_argument("--name", required=True, help="a short name for this run")
+            v.add_argument("--manifest", required=True, help="what produced the run (see manifest.example.json)")
+            v.add_argument("--files-url", help="where the four files can be downloaded, e.g. a Zenodo record; needed for a verified entry")
+            v.add_argument("--to", help="file to write (default submissions/<problem>/<name>.json)")
+        else:
+            v.add_argument("--submission", required=True, help="the submitted summary")
+            v.add_argument("--records", help="if verified, add the run to this directory of records (e.g. results/records/<problem>)")
     w = sub.add_parser("site", help="write the public pages: run pages for each problem and the results block of the front page")
     w.add_argument("--problem", action="append", required=True, help="problem directory with kept records; may be repeated")
     w.add_argument("--records", default=os.path.join("results", "records"), help="directory holding one folder of records per problem")
@@ -56,7 +73,7 @@ def main():
             c.add_argument("--style", default=os.path.join("docs", "index.html"))
     args = parser.parse_args()
 
-    path = None if args.command == "site" else os.path.join(args.problem, "reference.json")
+    path = None if args.command in ("site", "submit", "verify") else os.path.join(args.problem, "reference.json")
     if args.command in ("calibrate", "run"):
         problem = os.path.basename(os.path.normpath(args.problem))
         config = runner.load_config(args.config)
@@ -79,6 +96,32 @@ def main():
         low_name, low = pages.lowest(rec)
         print(f"{args.name}: {rec['status']}; lowest ESS {low:.0f} ({low_name}); {rec['seconds']:.0f} s; page {os.path.join(pages_dir, args.name + '.html')}")
         return
+    if args.command == "submit":
+        problem = os.path.basename(os.path.normpath(args.problem))
+        summary = submission.summarise(args.problem, args.name, args.xml, args.log, args.trees, args.screen_output, args.manifest, args.files_url)
+        target = args.to or os.path.join("submissions", problem, args.name + ".json")
+        os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
+        with open(target, "w") as f:
+            json.dump(summary, f, indent=1, sort_keys=True)
+            f.write("\n")
+        low_name, low = pages.lowest(summary)
+        print(f"{args.name}: {summary['status']}; lowest ESS {low:.0f} ({low_name})" + (f"; {summary['seconds']:.0f} s" if summary["seconds"] else "; no run time found"))
+        for reason in summary["not_official_because"]:
+            print(f"  not an official score: {reason}")
+        print(f"summary written to {target}" + ("" if args.files_url else "; without --files-url it can only be listed as self-reported"))
+        return
+    if args.command == "verify":
+        submitted = json.load(open(args.submission))
+        problems, rescored = submission.verify(args.problem, submitted, args.xml, args.log, args.trees, args.screen_output)
+        for problem in problems:
+            print("  " + problem)
+        print(f"{submitted['name']}: " + ("verified" if not problems else f"NOT verified ({len(problems)} differences)"))
+        if not problems and args.records:
+            os.makedirs(args.records, exist_ok=True)
+            with open(os.path.join(args.records, submitted["name"] + ".json"), "w") as f:
+                json.dump(rescored, f, indent=1, sort_keys=True)
+                f.write("\n")
+        raise SystemExit(1 if problems else 0)
     if args.command == "site":
         notes = json.load(open(args.samplers)) if os.path.isfile(args.samplers) else {}
         style = re.search(r"<style>(.*?)</style>", open(os.path.join(args.docs, "index.html")).read(), re.S).group(1)

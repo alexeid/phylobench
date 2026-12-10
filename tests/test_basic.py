@@ -127,6 +127,35 @@ class Basic(unittest.TestCase):
             self.assertTrue(runner.source_state(d)["uncommitted_changes"])
 
 
+class Submission(unittest.TestCase):
+    def test_summary_verifies_only_against_its_own_files(self):
+        import json
+        from phylobench import submission
+        rng = np.random.default_rng(5)
+        with tempfile.TemporaryDirectory() as d:
+            problem = os.path.join(d, "toy")
+            os.makedirs(problem)
+            reference.write(reference.build([write_run(d, f"r{k}", rng, n=3000) for k in range(4)], burnin=0.0), os.path.join(problem, "reference.json"))
+            log, trees = write_run(d, "mine", rng)
+            other_log, _ = write_run(d, "other", rng)
+            xml, out, manifest = (os.path.join(d, name) for name in ("mine.xml", "mine.out", "mine.manifest.json"))
+            open(xml, "w").write("<beast><run/></beast>")
+            open(out, "w").write("a sampler that is not BEAST prints no run time\n")
+            json.dump({"sampler": "toy", "seconds": 12.0}, open(manifest, "w"))
+            summary = submission.summarise(problem, "mine", xml, log, trees, out, manifest, files_url="https://example.org/files")
+            self.assertEqual(summary["seconds"], 12.0, "run time from the manifest when the output has none")
+            self.assertTrue(summary["submission"]["verification"].startswith("self-reported"))
+            problems, rescored = submission.verify(problem, summary, xml, log, trees, out)
+            self.assertEqual(problems, [])
+            self.assertTrue(rescored["submission"]["verification"].startswith("verified"))
+            problems, _ = submission.verify(problem, summary, xml, other_log, trees, out)
+            self.assertTrue(any("is not the file the summary was made from" in p for p in problems))
+            edited = json.loads(json.dumps(summary))
+            edited["clades"]["ess_worst"] *= 2
+            problems, _ = submission.verify(problem, edited, xml, log, trees, out)
+            self.assertTrue(any(p.startswith("clades.ess_worst") for p in problems))
+
+
 class OperatorSchedule(unittest.TestCase):
     def test_switch(self):
         import tempfile, os

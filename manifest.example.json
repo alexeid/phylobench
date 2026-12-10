@@ -1,0 +1,24 @@
+{
+ "sampler": "the name of your sampler, the same for all its runs",
+ "program": "BEAST",
+ "program_version": "2.8.0",
+ "likelihood": "beagle",
+ "likelihood_version": "4.0.0",
+ "likelihood_resource": "CPU",
+ "threads": 1,
+ "hardware": "CPU model (architecture), operating system and version",
+ "java_version": "25.0.1, or the compiler and version for software that is not Java",
+ "starting_tree": "random",
+ "seed": 1,
+ "seconds": 351.0,
+ "calibration_seconds": 60.5,
+ "date": "2026-12-11",
+ "source_code": {
+  "mysampler": {
+   "commit": "full commit id",
+   "link": "https://github.com/you/mysampler/commit/<commit id>",
+   "pushed": true,
+   "uncommitted_changes": false
+  }
+ }
+}

@@ -44,9 +44,10 @@ def operator_xml(xml_text):
 
 def record(reference, name, log, trees, screen_output_path, manifest_path, xml_path=None):
     text = open(screen_output_path, errors="replace").read()
-    seconds = seconds_from(text)
-    result = score(reference, log, trees, seconds)
     manifest = man.load(manifest_path)
+    # BEAST prints its run time; for other software the manifest states it
+    seconds = seconds_from(text) or manifest.get("seconds")
+    result = score(reference, log, trees, seconds)
     reasons = man.check(manifest)
     result.update({"name": name, "manifest": manifest, "official": not reasons, "not_official_because": reasons,
                    "operators": parse_operators(text),
@@ -118,6 +119,10 @@ def render_run(rec, problem, style):
                ("Time per step", f"{_n(seconds / steps * 1e6, 1)} microseconds" if seconds else "n/a"),
                ("Burn-in", "never reached the reference range" if rec["burnin_steps"] is None else f"{_n(rec['burnin_steps'])} steps"),
                ("Official score", "yes" if rec["official"] else "no: " + esc("; ".join(rec["not_official_because"])))]
+    sub = rec.get("submission")
+    if sub:
+        where = f' Files: <a href="{esc(sub["files_url"])}">{esc(sub["files_url"])}</a>.' if sub.get("files_url") else ""
+        summary.append(("Submitted run", esc(sub.get("verification", "")) + where))
     if rec.get("bookkeeping_notes"):
         summary.append(("Checked after the run", esc("; ".join(rec["bookkeeping_notes"]))))
     if low is not None:
@@ -188,10 +193,11 @@ def render_index(problem, records, style):
         low_name, low = lowest(rec)
         pm, pmin = (None, None) if low is None else _rates(low, rec["steps"], rec["seconds"])
         rows.append((f'<a href="{esc(rec["name"])}.html">{esc(rec["name"])}</a>', esc(rec["manifest"].get("sampler", "")), _pill(rec["status"]),
-                     _n(rec["steps"]), _n(low), esc(low_name or ""), _n(pm, 1), _n(pmin, 1), "yes" if rec["official"] else "no"))
+                     _n(rec["steps"]), _n(low), esc(low_name or ""), _n(pm, 1), _n(pmin, 1), "yes" if rec["official"] else "no",
+                     esc((rec.get("submission") or {}).get("verification", "run by the maintainers").split(":")[0])))
     body = (f"<header><h1>Runs on <code>{esc(problem)}</code></h1><p>Each run links to a page with the machine, the effective sample size of every "
             "logged quantity and the exact operator mix. Ordered by lowest ESS per minute.</p></header>\n<section>"
-            + _table(("Run", "Sampler", "Agreement", "Steps", "Lowest ESS", "Of", "Per million steps", "Per minute", "Official"), rows, (3, 4, 6, 7))
+            + _table(("Run", "Sampler", "Agreement", "Steps", "Lowest ESS", "Of", "Per million steps", "Per minute", "Official", "Source"), rows, (3, 4, 6, 7))
             + "</section>")
     return _page(f"Runs on {problem}", body, style, '<a href="../index.html">phylobench</a>')
 

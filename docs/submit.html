@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submitting a run to phylobench</title>
+<meta name="claude:search" content="phylobench is a benchmark for samplers of Bayesian phylogenetic posteriors. The page lists the core suite of problems, the rule a reference posterior must pass to be called golden, how an entry is scored, and how an entry is scored. It is a plain reference page with tables, also describable as an MCMC tree sampler leaderboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  /* layout: one reading column, wide tables scroll inside their own frame */
+  --paper: #f4f6f5; --panel: #ffffff; --ink: #17232b; --muted: #5a6b73; --rule: #d5dcdb;
+  --accent: #0d6b6e; --ok: #1f7a4a; --ok-bg: #e2f1e8; --bad: #a33a2b; --bad-bg: #f6e4e0; --warn: #8a6100; --warn-bg: #f6ecd2;
+  --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+main { max-width: 980px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
+header h1 { font: 500 2.4rem/1.1 var(--display); margin: 0 0 10px; letter-spacing: -0.01em; }
+header p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 1.05rem; }
+.notice { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 12px 16px; max-width: 70ch; }
+.notice strong { color: var(--warn); }
+section { display: flex; flex-direction: column; gap: 14px; }
+h2 { font: 500 1.45rem/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--body); margin: 8px 0 0; }
+p { margin: 0; max-width: 68ch; }
+.sub { color: var(--muted); }
+.frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strong { font-weight: 500; color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.9em; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
+.ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+
+pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: pre; overflow-x: auto; }
+.crumbs { font-size: 0.9rem; color: var(--muted); } a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<div class="crumbs"><a href="index.html">phylobench</a></div>
+<header>
+<h1>Submitting a run</h1>
+<p>Anyone can submit runs of any sampler on a problem that has a golden reference. A run is scored from its trace log and tree file, so the sampler does not have to be BEAST.</p>
+</header>
+
+<section>
+<h2>Two ways to submit</h2>
+<div class="frame"><table>
+<thead><tr><th>Route</th><th>What you send</th><th>What is checked</th><th>Listed as</th></tr></thead>
+<tr><td>With files</td><td>The summary, and a link from which the four files of the run can be downloaded</td><td>The maintainers rescore the run from the files: agreement with the reference, burn-in and every effective sample size</td><td><span class="pill ok">Verified</span></td></tr>
+<tr><td>Summary only</td><td>The summary alone</td><td>Nothing beyond its own consistency</td><td><span class="pill warn">Self-reported</span></td></tr>
+</table></div>
+<p class="sub">Run time and machine are as you report them on both routes. They cannot be checked from files, which is why every entry also reports the time of the problem's fixed calibration run on the same machine.</p>
+</section>
+
+<section>
+<h2>What a run consists of</h2>
+<div class="frame"><table>
+<thead><tr><th>File</th><th>Requirement</th></tr></thead>
+<tr><td>Configuration</td><td>The file that was run (for BEAST, the XML)</td></tr>
+<tr><td>Trace log</td><td>Tab-separated, one row per sample, first column the step number, with a <code>likelihood</code> column</td></tr>
+<tr><td>Tree file</td><td>NEXUS, one tree per sample, tip names as in the problem's <code>alignment.fasta</code></td></tr>
+<tr><td>Screen output</td><td>What the program printed</td></tr>
+<tr><td>Manifest</td><td>A small JSON file saying what produced the run: program and version, likelihood library, threads, hardware, seed, run time, calibration time, and a link to the exact commit or release of the sampler. Template: <code>manifest.example.json</code></td></tr>
+</table></div>
+<p class="sub">The model each run must sample is in the problem's <code>model.md</code>. An entry is ranked only if it agrees with the reference.</p>
+</section>
+
+<section>
+<h2>Steps</h2>
+<div class="frame"><table>
+<thead><tr><th>Step</th><th>What to do</th></tr></thead>
+<tr><td>1. Get the benchmark</td><td>Clone <a href="https://github.com/alexeid/phylobench">github.com/alexeid/phylobench</a>. It needs Python 3 with numpy</td></tr>
+<tr><td>2. Calibrate</td><td>Run the problem's <code>calibration.xml</code> once on your machine with BEAST 2.8 and BEAGLE, one thread, and note the run time. With BEAST set up in <code>local.json</code>, <code>python3 -m phylobench calibrate --problem problems/rsv2</code> does this</td></tr>
+<tr><td>3. Run your sampler</td><td>On the problem's data and model, keeping the four files</td></tr>
+<tr><td>4. Make the summary</td><td>The command below scores the run and writes one JSON file</td></tr>
+<tr><td>5. Archive the files</td><td>For a verified entry, put the four files somewhere permanent (Zenodo, for example) and pass the link with <code>--files-url</code></td></tr>
+<tr><td>6. Send it</td><td>Open a pull request that adds your summary under <code>submissions/&lt;problem&gt;/</code></td></tr>
+</table></div>
+<div class="frame"><pre>python3 -m phylobench submit --problem problems/rsv2 --name mysampler.1 \
+    --xml run.xml --log run.log --trees run.trees --screen-output run.out \
+    --manifest manifest.json --files-url https://doi.org/...</pre></div>
+<p class="sub">The command prints whether the run agrees with the reference, its lowest effective sample size, and any reason the score would not count as official.</p>
+</section>
+
+<footer>phylobench, first cut.</footer>
+</main>
+</body>
+</html>

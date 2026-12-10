@@ -42,6 +42,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
 .ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
 footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+a { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -51,7 +52,7 @@ footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rul
 <p>A benchmark for samplers of Bayesian phylogenetic posteriors. Everyone runs the same few problems under the same fixed model, and is scored on how fast the worst-mixing part of the tree is sampled, provided the answer agrees with a reference.</p>
 </header>
 
-<div class="notice"><strong>First cut.</strong> Submission is not open yet. One of the three core problems has a golden reference, and the first results on it are below.</div>
+<div class="notice"><strong>First cut.</strong> One of the three core problems has a golden reference, and the first results on it are below.</div>
 
 <section>
 <h2>Core suite</h2>
@@ -102,6 +103,11 @@ footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rul
 </table></div>
 <h3>Protocol for an official score</h3>
 <p>BEAGLE likelihood, one thread, a random starting tree, and a manifest stating the program and package versions, hardware and seed.</p>
+</section>
+
+<section>
+<h2>Submitting a run</h2>
+<p>Runs of any sampler can be submitted, either with their files (verified by rescoring) or as a summary alone (listed as self-reported). <a href="submit.html">How to submit</a>. The code, problems and references are at <a href="https://github.com/alexeid/phylobench">github.com/alexeid/phylobench</a>.</p>
 </section>
 
 <footer>phylobench, first cut.</footer>
