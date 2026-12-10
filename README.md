@@ -4,7 +4,7 @@ Reference posteriors and performance measures for phylogenetic MCMC. A problem f
 priors; an entry is anything that samples that posterior (an operator schedule, a different program, a different
 algorithm). Entries are first checked against the problem's reference posterior and only then credited for speed.
 
-Status: first harness, two problems, one provisional reference. Nothing here is a website yet.
+Status: first harness, three problems with a model, ten more with data only, one provisional reference. Nothing here is a website yet.
 
 ## Layout
 
@@ -25,6 +25,16 @@ Status: first harness, two problems, one provisional reference. Nothing here is 
 | `rsv2` | 129 | 629 | Provisional (v0), eight runs of 2,000,000 steps |
 | `shankarappa-p9` | 117 | 663 | None yet |
 | `h3n2-ha-200` | 200 | 1,734 | None yet. Data and model from the TargetedBeast package's example |
+| `flu-south-america` | 191 | 1,698 | None. Data only, not yet run |
+| `flu-india` | 233 | 1,698 | None. Data only, not yet run |
+| `flu-europe` | 361 | 1,698 | None. Data only, not yet run |
+| `flu-north-china` | 384 | 1,698 | None. Data only, not yet run |
+| `flu-japan-korea` | 444 | 1,698 | None. Data only, not yet run |
+| `flu-oceania` | 461 | 1,698 | None. Data only, not yet run |
+| `flu-southeast-asia` | 494 | 1,698 | None. Data only, not yet run |
+| `flu-u-s-a-canada` | 520 | 1,698 | None. Data only, not yet run |
+| `flu-south-china` | 528 | 1,698 | None. Data only, not yet run |
+| `flu-new-york` | 709 | 1,701 | None. Data only, not yet run |
 
 ## Use
 

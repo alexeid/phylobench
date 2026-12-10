@@ -1,0 +1,12 @@
+{
+ "id": "flu-south-america",
+ "title": "Influenza A/H3N2 haemagglutinin, South America, 191 dated sequences",
+ "taxa": 191,
+ "sites": 1698,
+ "source": "github.com/mdkarcher/PhyloData, SouthAmerica.xml (BEAST 1 XML; only the alignment and dates are used). Sequence data from Zinder, Bedford, Baskerville, Woods, Roy and Pascual 2014, BMC Evolutionary Biology 14:272. The repository has no licence file.",
+ "time_unit": "year",
+ "dates": "as in the source XML, forward in time, in years",
+ "model": "model.md",
+ "reference": null,
+ "status": "data only: not yet run"
+}

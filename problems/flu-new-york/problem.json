@@ -1,0 +1,12 @@
+{
+ "id": "flu-new-york",
+ "title": "Influenza A/H3N2 haemagglutinin, New York State, 709 dated sequences",
+ "taxa": 709,
+ "sites": 1701,
+ "source": "github.com/mdkarcher/PhyloData, NewYork.xml (BEAST 1 XML; only the alignment and dates are used). Sequence data from Rambaut, Pybus, Nelson, Viboud, Taubenberger and Holmes 2008, Nature 453:615-619. The repository has no licence file.",
+ "time_unit": "day",
+ "dates": "as in the source XML, forward in time, in days",
+ "model": "model.md",
+ "reference": null,
+ "status": "data only: not yet run"
+}
