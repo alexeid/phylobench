@@ -44,6 +44,9 @@ def main():
         if cmd == "submit":
             v.add_argument("--name", required=True, help="a short name for this run")
             v.add_argument("--manifest", required=True, help="what produced the run (see manifest.example.json)")
+            v.add_argument("--submitter", help="your name, shown with the run (or \"submitter\" in the manifest)")
+            v.add_argument("--affiliation", help="your group or institution (optional)")
+            v.add_argument("--link", help="a public page for you: GitHub profile, ORCID or home page (optional; it is shown publicly)")
             v.add_argument("--files-url", help="where the four files can be downloaded, e.g. a Zenodo record; needed for a verified entry")
             v.add_argument("--to", help="file to write (default submissions/<problem>/<name>.json)")
         else:
@@ -99,7 +102,8 @@ def main():
         return
     if args.command == "submit":
         problem = os.path.basename(os.path.normpath(args.problem))
-        summary = submission.summarise(args.problem, args.name, args.xml, args.log, args.trees, args.screen_output, args.manifest, args.files_url)
+        summary = submission.summarise(args.problem, args.name, args.xml, args.log, args.trees, args.screen_output, args.manifest, args.files_url,
+                                       {"name": args.submitter, "affiliation": args.affiliation, "link": args.link})
         target = args.to or os.path.join("submissions", problem, args.name + ".json")
         os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
         with open(target, "w") as f:

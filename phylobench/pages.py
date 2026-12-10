@@ -149,6 +149,10 @@ def render_run(rec, problem, style):
     sub = rec.get("submission")
     if sub:
         where = f' Files: <a href="{esc(sub["files_url"])}">{esc(sub["files_url"])}</a>.' if sub.get("files_url") else ""
+        who = sub.get("submitter") or {}
+        if who.get("name"):
+            name = f'<a href="{esc(who["link"])}">{esc(who["name"])}</a>' if str(who.get("link", "")).startswith(("https://", "http://")) else esc(who["name"])
+            summary.append(("Submitted by", name + (f', {esc(who["affiliation"])}' if who.get("affiliation") else "")))
         summary.append(("Submitted run", esc(sub.get("verification", "")) + where))
     if rec.get("bookkeeping_notes"):
         summary.append(("Checked after the run", esc("; ".join(rec["bookkeeping_notes"]))))
@@ -213,6 +217,15 @@ def render_run(rec, problem, style):
     return _page(f"{rec['name']} on {problem}", body, style, up)
 
 
+def _run_by(rec):
+    """Who ran it, for the runs table: the submitter and whether the run was verified, or the maintainers."""
+    sub = rec.get("submission")
+    if not sub:
+        return "maintainers"
+    name = html.escape((sub.get("submitter") or {}).get("name") or "unnamed")
+    return f'{name} <span class="sub">({html.escape(sub.get("verification", "self-reported").split(":")[0])})</span>'
+
+
 def render_index(problem, records, style):
     esc = lambda x: html.escape(str(x))
     rows = []
@@ -221,7 +234,7 @@ def render_index(problem, records, style):
         pm, pmin = (None, None) if low is None else _rates(low, rec["steps"], rec["seconds"])
         rows.append((f'<a class="nw" href="{esc(rec["name"])}.html">{esc(rec["name"])}</a>', esc(rec["manifest"].get("sampler", "")), _pill(rec["status"], True),
                      _n(rec["steps"]), _n(low), f'<span class="nw">{esc(low_name or "")}</span>', _n(pm, 1), _n(pmin, 1), "yes" if rec["official"] else "no",
-                     esc((rec.get("submission") or {}).get("verification", "maintainers").split(":")[0]),
+                     _run_by(rec),
                      f'<span class="nw">{esc(rec["manifest"].get("date", ""))}</span>'))
     return _table(("Run", "Sampler", "Agreement", "Steps", "Lowest ESS", "Of", "ESS / million steps", "ESS / minute", "Official", "Run by", "Date"), rows, (3, 4, 6, 7), sortable=True)
 

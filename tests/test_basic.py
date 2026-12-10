@@ -142,7 +142,14 @@ class Submission(unittest.TestCase):
             open(xml, "w").write("<beast><run/></beast>")
             open(out, "w").write("a sampler that is not BEAST prints no run time\n")
             json.dump({"sampler": "toy", "seconds": 12.0}, open(manifest, "w"))
-            summary = submission.summarise(problem, "mine", xml, log, trees, out, manifest, files_url="https://example.org/files")
+            with self.assertRaises(ValueError):
+                submission.summarise(problem, "mine", xml, log, trees, out, manifest)
+            summary = submission.summarise(problem, "mine", xml, log, trees, out, manifest, files_url="https://example.org/files",
+                                           submitter={"name": "A Submitter", "link": "https://example.org/a"})
+            self.assertEqual(summary["submission"]["submitter"], {"name": "A Submitter", "link": "https://example.org/a"})
+            from phylobench import pages
+            self.assertIn("A Submitter", pages._run_by(summary))
+            self.assertIn('<a href="https://example.org/a">A Submitter</a>', pages.render_run({**summary, "operators": [], "operator_xml": []}, "toy", ""))
             self.assertEqual(summary["seconds"], 12.0, "run time from the manifest when the output has none")
             self.assertTrue(summary["submission"]["verification"].startswith("self-reported"))
             problems, rescored = submission.verify(problem, summary, xml, log, trees, out)

@@ -1,4 +1,9 @@
 {
+ "submitter": {
+  "name": "Your name",
+  "affiliation": "Your group or institution (optional)",
+  "link": "https://github.com/you, an ORCID or a home page (optional; shown publicly)"
+ },
  "sampler": "the name of your sampler, the same for all its runs",
  "program": "BEAST",
  "program_version": "2.8.0",

@@ -73,7 +73,7 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <tr><td>Trace log</td><td>Tab-separated, one row per sample, first column the step number, with a <code>likelihood</code> column</td></tr>
 <tr><td>Tree file</td><td>NEXUS, one tree per sample, tip names as in the problem's <code>alignment.fasta</code></td></tr>
 <tr><td>Screen output</td><td>What the program printed</td></tr>
-<tr><td>Manifest</td><td>A small JSON file saying what produced the run: program and version, likelihood library, threads, hardware, seed, run time, calibration time, and a link to the exact commit or release of the sampler. Template: <code>manifest.example.json</code></td></tr>
+<tr><td>Manifest</td><td>A small JSON file saying who submits the run and what produced it: your name (shown with the run; affiliation and a public link are optional), program and version, likelihood library, threads, hardware, seed, run time, calibration time, and a link to the exact commit or release of the sampler. Template: <code>manifest.example.json</code></td></tr>
 </table></div>
 <p class="sub">The model each run must sample is in the problem's <code>model.md</code>. An entry is ranked only if it agrees with the reference.</p>
 </section>
@@ -89,7 +89,7 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <tr><td>5. Archive the files</td><td>For a verified entry, put the four files somewhere permanent (Zenodo, for example) and pass the link with <code>--files-url</code></td></tr>
 <tr><td>6. Send it</td><td>Open a pull request that adds your summary under <code>submissions/&lt;problem&gt;/</code></td></tr>
 </table></div>
-<div class="frame"><pre>python3 -m phylobench submit --problem problems/rsv2 --name mysampler.1 \
+<div class="frame"><pre>python3 -m phylobench submit --problem problems/rsv2 --name mysampler.1 --submitter "Your Name" \
     --xml run.xml --log run.log --trees run.trees --screen-output run.out \
     --manifest manifest.json --files-url https://doi.org/...</pre></div>
 <p class="sub">The command prints whether the run agrees with the reference, its lowest effective sample size, and any reason the score would not count as official.</p>

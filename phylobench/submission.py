@@ -11,16 +11,22 @@ FILES = ("xml", "log", "trees", "screen_output")
 TOLERANCE = 1e-6
 
 
-def summarise(problem_dir, name, xml, log, trees, screen_output, manifest_path, files_url=None):
-    """Score a run from its files and return the summary to submit: the record of the run, the checksum of each file
-    it was made from, and where those files can be fetched."""
+def summarise(problem_dir, name, xml, log, trees, screen_output, manifest_path, files_url=None, submitter=None):
+    """Score a run from its files and return the summary to submit: the record of the run, who submits it, the checksum
+    of each file it was made from, and where those files can be fetched. submitter: {"name", "affiliation", "link"},
+    given here or under "submitter" in the manifest; the name is required."""
     reference = ref.load(os.path.join(problem_dir, "reference.json"))
     record = pages.record(reference, name, log, trees, screen_output, manifest_path, xml)
+    who = dict(record["manifest"].get("submitter") or {})
+    who.update({k: v for k, v in (submitter or {}).items() if v})
+    if not str(who.get("name", "")).strip():
+        raise ValueError('a submission needs the name of who submits it: --submitter, or "submitter": {"name": ...} in the manifest')
     paths = dict(zip(FILES, (xml, log, trees, screen_output)))
     record["submission"] = {
         "problem": os.path.basename(os.path.normpath(problem_dir)),
         "files": {kind: {"name": os.path.basename(path), "sha256": sha256(path), "bytes": os.path.getsize(path)} for kind, path in paths.items()},
         "files_url": files_url,
+        "submitter": {k: who[k] for k in ("name", "affiliation", "link") if who.get(k)},
         "verification": "self-reported: scored by the submitter",
     }
     return record

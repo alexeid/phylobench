@@ -113,7 +113,7 @@ Score runs against it (name, trace log, tree file, wall-clock seconds):
 Submit a run of your own (see `docs/submit.html`): score it and write the one-file summary, then open a pull request adding
 it under `submissions/<problem>/`.
 
-    python3 -m phylobench submit --problem problems/rsv2 --name mysampler.1 --xml run.xml --log run.log --trees run.trees \
+    python3 -m phylobench submit --problem problems/rsv2 --name mysampler.1 --submitter "Your Name" --xml run.xml --log run.log --trees run.trees \
         --screen-output run.out --manifest manifest.json --files-url https://doi.org/...
 
 Check a submitted summary against the raw files (maintainers); a summary that verifies can be added to the records:
