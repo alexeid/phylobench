@@ -80,12 +80,14 @@ def other_load():
         return {}
 
 
-def execute(config, xml_path, run_dir, name, seed):
+def execute(config, xml_path, run_dir, name, seed, operator_schedule=None):
     """Runs BEAST in run_dir. Returns (seconds as reported by BEAST or measured, screen output path, log, trees)."""
     os.makedirs(run_dir, exist_ok=True)
     local_xml = os.path.join(run_dir, name + ".xml")
     if os.path.abspath(xml_path) != os.path.abspath(local_xml):
         shutil.copyfile(xml_path, local_xml)
+    if operator_schedule:
+        set_operator_schedule(local_xml, operator_schedule)
     for old in os.listdir(run_dir):
         if old.endswith((".log", ".trees", ".state", ".out")):
             os.remove(os.path.join(run_dir, old))
@@ -108,6 +110,17 @@ def execute(config, xml_path, run_dir, name, seed):
     if len(logs) != 1 or len(trees) != 1:
         raise RuntimeError(f"expected one trace log and one tree file in {run_dir}, found {logs} and {trees}")
     return (float(m.group(1)) if m else wall), out_path, os.path.join(run_dir, logs[0]), os.path.join(run_dir, trees[0])
+
+
+def set_operator_schedule(xml_path, schedule_class):
+    """Replaces the class of the operator schedule in a BEAST XML, the documented way to switch a BEAUti analysis
+    to another set of operators (for example targetedbeast.operatorschedule.TargetedOperatorSchedule)."""
+    text = open(xml_path).read()
+    new, count = re.subn(r"""(<operatorschedule\b[^>]*\bspec=)(["'])[^"']*\2""", lambda m: m.group(1) + m.group(2) + schedule_class + m.group(2), text)
+    if count != 1:
+        raise ValueError(f"{xml_path}: expected one <operatorschedule> element with a spec, found {count}")
+    with open(xml_path, "w") as f:
+        f.write(new)
 
 
 def stack(config, screen_output):
@@ -151,14 +164,16 @@ def calibrate(config, problem_dir, runs_dir):
     return result
 
 
-def run(config, problem_dir, xml_path, name, sampler, seed, runs_dir, starting_tree="as in the XML"):
+def run(config, problem_dir, xml_path, name, sampler, seed, runs_dir, starting_tree="as in the XML", operator_schedule=None):
     """Runs one entry and returns (manifest, screen output, log, trees, xml copy). The manifest is also written to disk."""
     run_dir = os.path.join(runs_dir, name)
     load = other_load()
-    seconds, out, log, trees = execute(config, xml_path, run_dir, name, seed)
+    seconds, out, log, trees = execute(config, xml_path, run_dir, name, seed, operator_schedule)
     manifest = stack(config, out)
     manifest.update({"sampler": sampler, "seed": seed, "starting_tree": starting_tree, "xml_sha256": sha256(xml_path),
                      "load_at_start": load, "date": time.strftime("%Y-%m-%d"), "seconds": seconds})
+    if operator_schedule:
+        manifest["operator_schedule"] = operator_schedule
     calibration_file = os.path.join(runs_dir, "calibration.json")
     if os.path.isfile(calibration_file):
         calibration = json.load(open(calibration_file))

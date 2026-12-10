@@ -95,5 +95,18 @@ class Basic(unittest.TestCase):
         self.assertIn("missing 'seed'", check({k: v for k, v in good.items() if k != "seed"}))
 
 
+class OperatorSchedule(unittest.TestCase):
+    def test_switch(self):
+        import tempfile, os
+        from phylobench.runner import set_operator_schedule
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "a.xml")
+            open(p, "w").write('<beast><run><operatorschedule id="OperatorSchedule" spec="OperatorSchedule"/></run></beast>')
+            set_operator_schedule(p, "x.y.Z")
+            self.assertIn('<operatorschedule id="OperatorSchedule" spec="x.y.Z"/>', open(p).read())
+            open(p, "w").write("<beast/>")
+            self.assertRaises(ValueError, set_operator_schedule, p, "x.y.Z")
+
+
 if __name__ == "__main__":
     unittest.main()

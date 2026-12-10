@@ -41,6 +41,7 @@ def main():
             c.add_argument("--name", required=True, help="a short name for this run; also its page name")
             c.add_argument("--sampler", required=True, help="the name of the sampler, shared by all its runs")
             c.add_argument("--seed", type=int, required=True)
+            c.add_argument("--operator-schedule", help="class to use as the operator schedule in place of the one in the XML, e.g. targetedbeast.operatorschedule.TargetedOperatorSchedule")
             c.add_argument("--records", help="default results/records/<problem>")
             c.add_argument("--out", help="directory for pages (default preview/<problem>)")
             c.add_argument("--style", default=os.path.join("docs", "index.html"))
@@ -56,7 +57,7 @@ def main():
             c = runner.calibrate(config, args.problem, runs_dir)
             print(f"calibration for {problem}: {c['seconds']:.1f} s, final posterior {c['final_posterior']}")
             return
-        manifest, out, log, trees, xml = runner.run(config, args.problem, args.xml, args.name, args.sampler, args.seed, runs_dir)
+        manifest, out, log, trees, xml = runner.run(config, args.problem, args.xml, args.name, args.sampler, args.seed, runs_dir, operator_schedule=args.operator_schedule)
         records_dir = args.records or os.path.join("results", "records", problem)
         os.makedirs(records_dir, exist_ok=True)
         rec = pages.record(ref.load(path), args.name, log, trees, out, manifest, xml)
