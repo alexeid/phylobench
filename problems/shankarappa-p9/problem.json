@@ -1,0 +1,11 @@
+{
+ "id": "shankarappa-p9",
+ "title": "Within-host HIV-1 env, Shankarappa et al. Patient 9, 117 dated sequences",
+ "taxa": 117,
+ "sites": 663,
+ "source": "BEAST example beast-base/examples/nexus/Shankarappa.Patient9.nex; hyphens in taxon names replaced by underscores",
+ "time_unit": "year",
+ "dates": "months after seroconversion from the taxon name (p9cMMM_xx), divided by 12, forward in time",
+ "model": "model.md",
+ "reference": "reference.json"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "rsv2",
+ "title": "Respiratory syncytial virus subgroup A, 129 dated sequences",
+ "taxa": 129,
+ "sites": 629,
+ "source": "BEAST example RSV2 (beast-base/examples/nexus/RSV2.nex and legacy/parameterised/RSV2.json)",
+ "time_unit": "year",
+ "dates": "sampling year minus 1900, forward in time",
+ "model": "model.md",
+ "reference": "reference.json"
+}

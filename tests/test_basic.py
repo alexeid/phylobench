@@ -1,0 +1,63 @@
+import os
+import tempfile
+import unittest
+
+import numpy as np
+
+from phylobench import reference
+from phylobench.ess import ess
+from phylobench.io import read_trees
+from phylobench.score import burnin_state, score
+
+
+def write_run(directory, name, rng, n=600, p=0.5, start_low=0):
+    """A fake run on four taxa: the clade (a,b) is present with probability p, independently at each sample."""
+    log = os.path.join(directory, name + ".log")
+    trees = os.path.join(directory, name + ".trees")
+    with open(log, "w") as f, open(trees, "w") as t:
+        f.write("Sample\tlikelihood\n")
+        t.write("#NEXUS\nBegin trees;\n\tTranslate\n\t\t1 a,\n\t\t2 b,\n\t\t3 c,\n\t\t4 d\n;\n")
+        for k in range(n):
+            value = -100 + rng.normal() - (50 if k < start_low else 0)
+            f.write(f"{k * 1000}\t{value}\n")
+            newick = "((1:1,2:1):1,(3:1,4:1):1):0.0;" if rng.random() < p else "((1:1,3:1):1,(2:1,4:1):1):0.0;"
+            t.write(f"tree STATE_{k * 1000} = {newick}\n")
+        t.write("End;\n")
+    return log, trees
+
+
+class Basic(unittest.TestCase):
+    def test_ess_of_independent_samples(self):
+        x = np.random.default_rng(1).normal(size=4000)
+        self.assertTrue(3000 < ess(x) < 5000)
+
+    def test_clades_use_names_not_labels(self):
+        with tempfile.TemporaryDirectory() as d:
+            _, trees = write_run(d, "x", np.random.default_rng(2), n=5, p=1.0)
+            taxa, states, sets = read_trees(trees)
+            self.assertEqual(taxa, ["a", "b", "c", "d"])
+            self.assertEqual(sets[0], frozenset({0b0011, 0b1100}))
+            self.assertEqual(states[1], 1000)
+
+    def test_burnin(self):
+        states = np.arange(30) * 10.0
+        values = np.array([0.0] * 7 + [5.0] * 23)
+        self.assertEqual(burnin_state(states, values, 4, 6), 70.0)
+        self.assertIsNone(burnin_state(states, values, 8, 9))
+
+    def test_score_against_reference(self):
+        rng = np.random.default_rng(3)
+        with tempfile.TemporaryDirectory() as d:
+            ref = reference.build([write_run(d, f"r{k}", rng, n=3000) for k in range(4)], burnin=0.0)
+            good = score(ref, *write_run(d, "good", rng, start_low=40), seconds=3600)
+            self.assertEqual(good["burnin_steps"], 40000.0)
+            self.assertEqual(good["status"], "consistent with the reference")
+            self.assertTrue(good["clades"]["ess_worst"] > 300)
+            bad = score(ref, *write_run(d, "bad", rng, p=0.2), seconds=3600)
+            self.assertEqual(bad["status"], "differs from the reference")
+            stuck = score(ref, *write_run(d, "stuck", rng, n=100, start_low=100), seconds=10)
+            self.assertEqual(stuck["status"], "did not reach the reference range")
+
+
+if __name__ == "__main__":
+    unittest.main()
