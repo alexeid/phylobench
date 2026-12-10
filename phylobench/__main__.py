@@ -12,7 +12,8 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     r = sub.add_parser("reference", help="build a reference posterior from long independent runs")
     r.add_argument("--problem", required=True, help="problem directory; reference.json is written there")
-    r.add_argument("--run", action="append", nargs=2, metavar=("LOG", "TREES"), required=True)
+    r.add_argument("--run", action="append", nargs=3, metavar=("SAMPLER", "LOG", "TREES"), required=True,
+                   help="one run: the name of the sampler that made it, its trace log and its tree file")
     r.add_argument("--burnin", type=float, default=0.1)
     r.add_argument("--description", default="")
     s = sub.add_parser("score", help="score runs against a problem's reference")
@@ -24,7 +25,8 @@ def main():
 
     path = os.path.join(args.problem, "reference.json")
     if args.command == "reference":
-        reference = ref.build([tuple(x) for x in args.run], burnin=args.burnin, description=args.description)
+        reference = ref.build([(x[1], x[2]) for x in args.run], burnin=args.burnin, description=args.description,
+                              samplers=[x[0] for x in args.run])
         ref.write(reference, path)
         a = reference["agreement"]
         print(f"{path}: {reference['runs']} runs, {len(reference['clades'])} clades, "

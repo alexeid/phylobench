@@ -7,6 +7,7 @@ from .ess import ess
 from .io import read_log, read_trees
 
 GOLDEN_MIN_RUNS = 4
+GOLDEN_MIN_SAMPLERS = 2
 GOLDEN_MIN_ESS = 200.0      # smallest clade ESS, in every run
 GOLDEN_FALSE_ALARM = 0.001  # chance that a sound reference fails the agreement test
 
@@ -20,8 +21,10 @@ def _chi2_quantile(df, upper_tail):
 MIN_FREQUENCY = 0.01
 
 
-def build(runs, burnin=0.1, taxa=None, description=""):
-    """runs: list of (log_path, trees_path). Returns a dict that can be written as reference.json."""
+def build(runs, burnin=0.1, taxa=None, description="", samplers=None):
+    """runs: list of (log_path, trees_path); samplers: the name of the sampler that made each run, if known.
+    Returns a dict that can be written as reference.json."""
+    scalar_stats = {}
     freqs = []
     indicators = []
     scalars = {}
@@ -41,6 +44,7 @@ def build(runs, burnin=0.1, taxa=None, description=""):
         for name, values in columns.items():
             values = values[int(len(values) * burnin):]
             scalars.setdefault(name, []).append(float(values.mean()))
+            scalar_stats.setdefault(name, []).append((float(values.mean()), float(values.var()), float(ess(values))))
             pooled.setdefault(name, []).append(values)
     n = len(runs)
     clades = {}
@@ -86,7 +90,25 @@ def build(runs, burnin=0.1, taxa=None, description=""):
             "q005": float(np.quantile(everything, 0.005)),
             "q995": float(np.quantile(everything, 0.995)),
         }
+    # the same agreement test for the scalar parameters
+    scalars_failing = []
+    complete = {name: v for name, v in scalar_stats.items() if len(v) == n}
+    scalar_limit = _chi2_quantile(n - 1, GOLDEN_FALSE_ALARM / max(1, len(complete))) if n > 1 else float("inf")
+    for name, stats in complete.items():
+        centre = float(np.mean([m for m, _, _ in stats]))
+        terms = [(m - centre) ** 2 / (v / e) for m, v, e in stats if v > 0 and e == e and e > 0]
+        if len(terms) == n and sum(terms) > scalar_limit:
+            scalars_failing.append(name)
+    if scalars_failing:
+        reasons.append("scalars differ between runs by more than their ESS allows: " + ", ".join(sorted(scalars_failing)))
+    counts = {}
+    for name in samplers or []:
+        counts[name] = counts.get(name, 0) + 1
+    if len([k for k, v in counts.items() if v >= 2]) < GOLDEN_MIN_SAMPLERS:
+        reasons.append(f"runs must come from at least {GOLDEN_MIN_SAMPLERS} different samplers, with at least 2 runs each")
     return {
+        "samplers": counts,
+        "scalars_failing_agreement": sorted(scalars_failing),
         "description": description,
         "runs": n,
         "samples_per_run": samples,

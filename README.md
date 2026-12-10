@@ -60,18 +60,16 @@ golden only if all of the following hold; `python3 -m phylobench reference` chec
 | --- | --- |
 | Independent runs | At least 4 |
 | Every target clade well sampled | Effective sample size at least 200 in every run |
-| Runs agree | For every target clade, the spread of its frequency between runs is no larger than its effective sample sizes within runs allow (chi-square test, false alarm rate 0.001 over all clades) |
-
-Still to be added to the rule: runs from at least two different samplers or programs, and the same agreement test on
-the scalar parameters.
+| Different samplers | Runs from at least 2 different samplers, with at least 2 runs each |
+| Runs agree | For every target clade, the spread of its frequency between runs is no larger than its effective sample sizes within runs allow (chi-square test, false alarm rate 0.001 over all clades). The same test is applied to every scalar in the trace logs |
 
 ## Use
 
 Requires Python 3 with numpy.
 
-Build a reference from long independent runs (a trace log and a tree file each):
+Build a reference from long independent runs (the sampler's name, a trace log and a tree file each):
 
-    python3 -m phylobench reference --problem problems/rsv2 --run a.log a.trees --run b.log b.trees
+    python3 -m phylobench reference --problem problems/rsv2 --run samplerA a.log a.trees --run samplerB b.log b.trees
 
 Score runs against it (name, trace log, tree file, wall-clock seconds):
 

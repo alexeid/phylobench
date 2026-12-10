@@ -61,12 +61,15 @@ class Basic(unittest.TestCase):
     def test_golden_reference(self):
         rng = np.random.default_rng(5)
         with tempfile.TemporaryDirectory() as d:
-            good = reference.build([write_run(d, f"g{k}", rng, n=3000) for k in range(4)], burnin=0.0)
+            four = [write_run(d, f"g{k}", rng, n=3000) for k in range(4)]
+            good = reference.build(four, burnin=0.0, samplers=["a", "a", "b", "b"])
             self.assertTrue(good["golden"], good["not_golden_because"])
+            one_sampler = reference.build(four, burnin=0.0, samplers=["a"] * 4)
+            self.assertFalse(one_sampler["golden"])
             few = reference.build([write_run(d, f"f{k}", rng, n=3000) for k in range(2)], burnin=0.0)
             self.assertFalse(few["golden"])
             runs = [write_run(d, f"m{k}", rng, n=3000) for k in range(3)] + [write_run(d, "m3", rng, n=3000, p=0.35)]
-            mixed = reference.build(runs, burnin=0.0)
+            mixed = reference.build(runs, burnin=0.0, samplers=["a", "a", "b", "b"])
             self.assertFalse(mixed["golden"])
             self.assertTrue(any("differ between runs" in r for r in mixed["not_golden_because"]))
 
