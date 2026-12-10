@@ -18,4 +18,14 @@ def check(manifest):
         problems.append("the likelihood must be computed with BEAGLE")
     if manifest.get("threads") not in (None, "", 1):
         problems.append("threads must be 1")
+    sources = manifest.get("source_code") or {}
+    if not sources:
+        problems.append("missing 'source_code'")
+    for name, state in sources.items():
+        if state.get("error"):
+            problems.append(f"source '{name}': {state['error']}")
+        elif state.get("uncommitted_changes"):
+            problems.append(f"source '{name}' had uncommitted changes, so no commit describes the code that ran")
+        elif not state.get("pushed") or not state.get("link"):
+            problems.append(f"source '{name}': commit {state['commit'][:10]} is not on its remote, so the link would not resolve")
     return problems

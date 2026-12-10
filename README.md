@@ -69,6 +69,19 @@ options, processor, operating system and load. It then scores the run against th
 | ESS per minute | What was achieved on that machine |
 | ESS per calibration run | ESS divided by (run time / calibration time). Comparable across machines, provided the calibration was measured on the same machine and software as the run |
 
+Each run records the exact code that produced it. `sources` in `local.json` names the git checkouts the sampler was
+built from; the runner adds its own. For each it stores the commit, the release tag if the commit is one, and a link to
+that release or commit, and the run page shows them.
+
+| State of a checkout | Effect |
+| --- | --- |
+| Clean, commit on the remote | Linked from the run page |
+| Uncommitted changes to tracked files | Run is not official: no commit describes the code that ran |
+| Commit not pushed | Run is not official: the link would not resolve |
+
+The runner cannot check that the package on the module path was built from that checkout at that commit; build before
+running.
+
 Not yet checked by the runner: that the XML specifies the problem's model. An entry with a different model is scored
 all the same.
 

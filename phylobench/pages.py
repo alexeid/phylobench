@@ -130,7 +130,23 @@ def render_run(rec, problem, style):
         summary.append(("Agreement with the reference", f"largest clade z score {c['max_abs_z']:.1f}; largest frequency difference {c['max_abs_frequency_difference']:.3f} over {c['count']} clades"))
     body += "<section><h2>Summary</h2>" + _table(("", ""), summary, ()) + "</section>\n"
 
-    machine = [(k.replace("_", " ").capitalize(), esc(json.dumps(v) if isinstance(v, (dict, list)) else v)) for k, v in m.items() if k != "operators"]
+    sources = m.get("source_code") or {}
+    if sources:
+        rows = []
+        for name, state in sources.items():
+            if state.get("error"):
+                rows.append((esc(name), esc(state["error"]), ""))
+                continue
+            label = esc(state.get("release") or state["commit"][:12])
+            version = f'<a href="{esc(state["link"])}">{label}</a>' if state.get("link") and state.get("pushed") else label
+            note = ("uncommitted changes on top of this commit" if state.get("uncommitted_changes")
+                    else "" if state.get("pushed") else "commit not on the remote")
+            rows.append((esc(name), version + ("" if state.get("release") is None else f' (commit <code>{esc(state["commit"][:12])}</code>)'), esc(note)))
+        body += ("<section><h2>Source code</h2><p class=\"sub\">The release or commit of each checkout when the run started.</p>"
+                 + _table(("Code", "Release or commit", "Note"), rows, ()) + "</section>\n")
+
+    machine = [(k.replace("_", " ").capitalize(), esc(json.dumps(v) if isinstance(v, (dict, list)) else v)) for k, v in m.items()
+               if k not in ("operators", "source_code")]
     body += "<section><h2>Machine and software</h2>" + _table(("Item", "Value"), machine, ()) + "</section>\n"
 
     if "scalars" in rec:

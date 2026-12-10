@@ -1,4 +1,5 @@
 import os
+import os
 import tempfile
 import unittest
 
@@ -88,11 +89,42 @@ class Basic(unittest.TestCase):
     def test_manifest_protocol(self):
         from phylobench.manifest import check
         good = {"program": "BEAST", "program_version": "2.8.0", "likelihood": "beagle-cpu-sse", "likelihood_version": "4.0",
-                "threads": 1, "hardware": "x", "starting_tree": "random", "seed": 1, "java_version": "25", "calibration_seconds": 60.0}
+                "threads": 1, "hardware": "x", "starting_tree": "random", "seed": 1, "java_version": "25", "calibration_seconds": 60.0,
+                "source_code": {"sampler": {"commit": "a" * 40, "uncommitted_changes": False, "pushed": True,
+                                            "link": "https://example.org/o/r/commit/" + "a" * 40}}}
         self.assertEqual(check(good), [])
         self.assertIn("the likelihood must be computed with BEAGLE", check({**good, "likelihood": "java"}))
         self.assertIn("threads must be 1", check({**good, "threads": 4}))
         self.assertIn("missing 'seed'", check({k: v for k, v in good.items() if k != "seed"}))
+        source = good["source_code"]["sampler"]
+        self.assertIn("missing 'source_code'", check({k: v for k, v in good.items() if k != "source_code"}))
+        self.assertTrue(any("uncommitted changes" in r for r in check({**good, "source_code": {"sampler": {**source, "uncommitted_changes": True}}})))
+        self.assertTrue(any("not on its remote" in r for r in check({**good, "source_code": {"sampler": {**source, "pushed": False}}})))
+
+    def test_source_state(self):
+        import subprocess, tempfile
+        from phylobench import runner
+        self.assertEqual(runner._web_url("git@github.com:o/r.git"), "https://github.com/o/r")
+        self.assertEqual(runner._web_url("https://github.com/o/r.git"), "https://github.com/o/r")
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(runner.source_state(d), {"error": "not a git checkout"})
+            git = lambda *a: subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@example.org"] + list(a), check=True, capture_output=True)
+            git("init", "-q")
+            open(os.path.join(d, "f"), "w").write("1\n")
+            git("add", "f")
+            git("commit", "-q", "-m", "one")
+            git("remote", "add", "origin", "git@example.org:o/r.git")
+            state = runner.source_state(d)
+            self.assertEqual(len(state["commit"]), 40)
+            self.assertFalse(state["uncommitted_changes"])
+            self.assertFalse(state["pushed"])
+            self.assertEqual(state["link"], "https://example.org/o/r/commit/" + state["commit"])
+            git("tag", "v1.0")
+            self.assertEqual(runner.source_state(d)["link"], "https://example.org/o/r/releases/tag/v1.0")
+            open(os.path.join(d, "untracked"), "w").write("x")
+            self.assertFalse(runner.source_state(d)["uncommitted_changes"])
+            open(os.path.join(d, "f"), "w").write("2\n")
+            self.assertTrue(runner.source_state(d)["uncommitted_changes"])
 
 
 class OperatorSchedule(unittest.TestCase):

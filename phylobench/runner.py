@@ -72,6 +72,48 @@ def packages(config):
     return found
 
 
+def _git(directory, *args):
+    try:
+        return subprocess.run(["git", "-C", directory] + list(args), capture_output=True, text=True, check=True).stdout.strip()
+    except (subprocess.CalledProcessError, OSError):
+        return None
+
+
+def _web_url(remote):
+    """https address of a git remote, or None: git@host:owner/repo.git and https://host/owner/repo.git both give https://host/owner/repo."""
+    if not remote:
+        return None
+    m = re.match(r"(?:git@|ssh://git@)([^:/]+)[:/](.+?)(?:\.git)?$", remote) or re.match(r"https?://(?:[^@/]+@)?([^/]+)/(.+?)(?:\.git)?$", remote)
+    return f"https://{m.group(1)}/{m.group(2)}" if m else None
+
+
+def source_state(directory):
+    """The exact state of a git checkout: commit, release tag if the commit is one, link, and whether that link shows the code that ran."""
+    commit = _git(directory, "rev-parse", "HEAD")
+    if commit is None:
+        return {"error": "not a git checkout"}
+    state = {"commit": commit}
+    tag = _git(directory, "describe", "--tags", "--exact-match", "HEAD")
+    if tag:
+        state["release"] = tag
+    # changes to tracked files only: run output and other untracked files do not change the code that ran
+    state["uncommitted_changes"] = bool(_git(directory, "status", "--porcelain", "--untracked-files=no"))
+    state["pushed"] = bool(_git(directory, "branch", "-r", "--contains", commit))
+    url = _web_url(_git(directory, "remote", "get-url", "origin"))
+    if url:
+        state["repository"] = url
+        state["link"] = f"{url}/releases/tag/{tag}" if tag else f"{url}/commit/{commit}"
+    return state
+
+
+def source_code(config):
+    """State of the benchmark's own code and of every checkout named under "sources" in the configuration."""
+    found = {"phylobench": source_state(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))}
+    for name, directory in (config.get("sources") or {}).items():
+        found[name] = source_state(directory)
+    return found
+
+
 def other_load():
     """A rough statement of what else the machine was doing when the run started."""
     try:
@@ -168,10 +210,11 @@ def run(config, problem_dir, xml_path, name, sampler, seed, runs_dir, starting_t
     """Runs one entry and returns (manifest, screen output, log, trees, xml copy). The manifest is also written to disk."""
     run_dir = os.path.join(runs_dir, name)
     load = other_load()
+    sources = source_code(config)     # before the run: this is the code that is about to run
     seconds, out, log, trees = execute(config, xml_path, run_dir, name, seed, operator_schedule)
     manifest = stack(config, out)
     manifest.update({"sampler": sampler, "seed": seed, "starting_tree": starting_tree, "xml_sha256": sha256(xml_path),
-                     "load_at_start": load, "date": time.strftime("%Y-%m-%d"), "seconds": seconds})
+                     "load_at_start": load, "date": time.strftime("%Y-%m-%d"), "seconds": seconds, "source_code": sources})
     if operator_schedule:
         manifest["operator_schedule"] = operator_schedule
     calibration_file = os.path.join(runs_dir, "calibration.json")
