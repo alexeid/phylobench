@@ -4,7 +4,7 @@ Reference posteriors and performance measures for phylogenetic MCMC. A problem f
 priors; an entry is anything that samples that posterior (an operator schedule, a different program, a different
 algorithm). Entries are first checked against the problem's reference posterior and only then credited for speed.
 
-Status: first harness; a core suite of three problems, none with a golden reference yet; eleven candidate data sets. Nothing here is a website yet.
+Status: first harness; a core suite of three problems, one with a golden reference (`rsv2`); eleven candidate data sets. Nothing here is a website yet.
 
 ## Layout
 
@@ -30,7 +30,7 @@ golden reference in place first.
 | Id | Taxa | Sites | Role | Reference |
 | --- | --- | --- | --- | --- |
 | `shankarappa-p9` | 117 | 663 | Hard posterior at the same size | Provisional, not golden: smallest clade ESS in a run is 1; at least 200 is required; 3 of 171 target clades differ between runs by more than their ESS allows |
-| `rsv2` | 129 | 629 | Easy posterior | Provisional, not golden: smallest clade ESS in a run is 38; at least 200 is required |
+| `rsv2` | 129 | 629 | Easy posterior | Golden (v1: 8 runs, 2 samplers, BEAGLE) |
 | `h3n2-ha-200` | 200 | 1,734 | Mid-sized; the example analysis of the TargetedBeast package | None |
 
 ### Candidates (data only, not scored)

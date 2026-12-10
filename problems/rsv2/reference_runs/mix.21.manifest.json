@@ -1,0 +1,15 @@
+{
+ "sampler": "beast-legacy-schedule",
+ "program": "BEAST",
+ "program_version": "2.8.0-rc4",
+ "packages": {},
+ "likelihood": "beagle-cpu-sse",
+ "likelihood_version": "4.0.0 (PRE-RELEASE), CPU (arm64), double precision",
+ "threads": 1,
+ "hardware": "Apple M5 Pro laptop, four chains at a time alongside other work; times not for comparison",
+ "starting_tree": "random",
+ "seed": 21,
+ "steps": 25000000,
+ "log_every": 1000,
+ "operators": "the operator schedule of BEAST's parameterised RSV2 example"
+}
