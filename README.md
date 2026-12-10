@@ -24,6 +24,7 @@ Status: first harness, two problems, one provisional reference. Nothing here is 
 | --- | --- | --- | --- |
 | `rsv2` | 129 | 629 | Provisional (v0), eight runs of 2,000,000 steps |
 | `shankarappa-p9` | 117 | 663 | None yet |
+| `h3n2-ha-200` | 200 | 1,734 | None yet. Data and model from the TargetedBeast package's example |
 
 ## Use
 
