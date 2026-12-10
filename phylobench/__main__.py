@@ -36,6 +36,8 @@ def main():
     w.add_argument("--problem", action="append", required=True, help="problem directory with kept records; may be repeated")
     w.add_argument("--records", default=os.path.join("results", "records"), help="directory holding one folder of records per problem")
     w.add_argument("--docs", default="docs")
+    w.add_argument("--source", action="append", nargs=2, default=[], metavar=("NAME", "CHECKOUT"),
+                   help="checkout of a source named in the manifests, to check whether its recorded commit is on its remote now")
     w.add_argument("--samplers", default="samplers.json", help="titles and notes for samplers, shown on the front page")
     for cmd, text in (("calibrate", "time the problem's fixed calibration configuration on this machine"),
                       ("run", "run an XML on a problem under the protocol, score it, and write its record and page")):
@@ -54,7 +56,7 @@ def main():
             c.add_argument("--style", default=os.path.join("docs", "index.html"))
     args = parser.parse_args()
 
-    path = os.path.join(args.problem, "reference.json")
+    path = None if args.command == "site" else os.path.join(args.problem, "reference.json")
     if args.command in ("calibrate", "run"):
         problem = os.path.basename(os.path.normpath(args.problem))
         config = runner.load_config(args.config)
@@ -83,7 +85,14 @@ def main():
         blocks = []
         for problem_dir in args.problem:
             problem = os.path.basename(os.path.normpath(problem_dir))
-            records = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(args.records, problem, "*.json")))]
+            records = []
+            for f in sorted(glob.glob(os.path.join(args.records, problem, "*.json"))):
+                rec = json.load(open(f))
+                if runner.refresh(rec, os.path.join("runs", problem, "calibration.json"), dict(args.source)):
+                    with open(f, "w") as out:
+                        json.dump(rec, out, indent=1, sort_keys=True)
+                        out.write("\n")
+                records.append(rec)
             if not records:
                 continue
             pages.write_pages(problem, records, os.path.join(args.docs, problem), style)

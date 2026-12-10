@@ -217,7 +217,10 @@ def run(config, problem_dir, xml_path, name, sampler, seed, runs_dir, starting_t
                      "load_at_start": load, "date": time.strftime("%Y-%m-%d"), "seconds": seconds, "source_code": sources})
     if operator_schedule:
         manifest["operator_schedule"] = operator_schedule
+    # the calibration is kept with the problem's runs, wherever this run's own output goes
     calibration_file = os.path.join(runs_dir, "calibration.json")
+    if not os.path.isfile(calibration_file):
+        calibration_file = os.path.join("runs", os.path.basename(os.path.normpath(problem_dir)), "calibration.json")
     if os.path.isfile(calibration_file):
         calibration = json.load(open(calibration_file))
         if calibration["stack"] == stack_key(manifest):
@@ -229,3 +232,30 @@ def run(config, problem_dir, xml_path, name, sampler, seed, runs_dir, starting_t
         json.dump(manifest, f, indent=1, sort_keys=True)
         f.write("\n")
     return manifest_path, out, log, trees, os.path.join(run_dir, name + ".xml")
+
+
+def refresh(record, calibration_file=None, checkouts=None):
+    """Bring the bookkeeping of a kept record up to date without touching its results. A run is a run: what can change
+    after it are facts about the world, not about the run. Two such facts are checked again: whether each recorded
+    commit is now on its remote (a commit pushed after the run started links to exactly the code that ran), and the
+    calibration time of the same machine and software stack, if the run did not find it. Returns the notes of what changed."""
+    from . import manifest as man
+    manifest, notes = record["manifest"], []
+    checkouts = dict(checkouts or {})
+    checkouts.setdefault("phylobench", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    for name, state in (manifest.get("source_code") or {}).items():
+        directory = checkouts.get(name)
+        if directory and state.get("commit") and not state.get("pushed") and _git(directory, "branch", "-r", "--contains", state["commit"]):
+            state["pushed"] = True
+            notes.append(f"source '{name}': commit {state['commit'][:10]} was pushed after the run started")
+    if manifest.get("calibration_seconds") in (None, "") and calibration_file and os.path.isfile(calibration_file):
+        calibration = json.load(open(calibration_file))
+        if calibration["stack"] == stack_key(manifest):
+            manifest["calibration_seconds"] = calibration["seconds"]
+            manifest.pop("calibration_note", None)
+            notes.append("calibration time of the same machine and software stack attached after the run")
+    if notes:
+        record["bookkeeping_notes"] = sorted(set(record.get("bookkeeping_notes", []) + notes))
+        reasons = man.check(manifest)
+        record["official"], record["not_official_because"] = not reasons, reasons
+    return notes

@@ -118,6 +118,8 @@ def render_run(rec, problem, style):
                ("Time per step", f"{_n(seconds / steps * 1e6, 1)} microseconds" if seconds else "n/a"),
                ("Burn-in", "never reached the reference range" if rec["burnin_steps"] is None else f"{_n(rec['burnin_steps'])} steps"),
                ("Official score", "yes" if rec["official"] else "no: " + esc("; ".join(rec["not_official_because"])))]
+    if rec.get("bookkeeping_notes"):
+        summary.append(("Checked after the run", esc("; ".join(rec["bookkeeping_notes"]))))
     if low is not None:
         pm, pmin = _rates(low, steps, seconds)
         summary.insert(0, ("Lowest ESS of anything logged", f"{_n(low)} ({esc(low_name)}): {_n(pm, 1)} per million steps, {_n(pmin, 1)} per minute"))
@@ -238,7 +240,7 @@ def render_summary(problem, records, notes):
         label = esc(note.get("title", row["sampler"]))
         if note.get("note"):
             used.append((label, note))
-        status = (_pill("consistent") if row["consistent"] == row["runs"] else f'<span class="pill bad">{row["consistent"]} of {row["runs"]} consistent</span>')
+        status = (_pill("consistent with the reference") if row["consistent"] == row["runs"] else f'<span class="pill bad">{row["consistent"]} of {row["runs"]} consistent</span>')
         rows.append((label + (" *" if note.get("note") else ""), str(row["runs"]), status,
                      _n(row.get("steps")), _n(row.get("seconds")), _n(row.get("worst_clade_per_hour")), _n(row.get("median_clade_per_hour")),
                      _n(row.get("lowest_per_hour")), _n(row.get("lowest_per_calibration"), 1),
