@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>phylobench</title>
+<meta name="claude:search" content="phylobench is a benchmark for samplers of Bayesian phylogenetic posteriors. The page lists the core suite of problems, the rule a reference posterior must pass to be called golden, how an entry is scored, and how an entry is scored. It is a plain reference page with tables, also describable as an MCMC tree sampler leaderboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  /* layout: one reading column, wide tables scroll inside their own frame */
+  --paper: #f4f6f5; --panel: #ffffff; --ink: #17232b; --muted: #5a6b73; --rule: #d5dcdb;
+  --accent: #0d6b6e; --ok: #1f7a4a; --ok-bg: #e2f1e8; --bad: #a33a2b; --bad-bg: #f6e4e0; --warn: #8a6100; --warn-bg: #f6ecd2;
+  --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+main { max-width: 980px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
+header h1 { font: 500 2.4rem/1.1 var(--display); margin: 0 0 10px; letter-spacing: -0.01em; }
+header p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 1.05rem; }
+.notice { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 12px 16px; max-width: 70ch; }
+.notice strong { color: var(--warn); }
+section { display: flex; flex-direction: column; gap: 14px; }
+h2 { font: 500 1.45rem/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--body); margin: 8px 0 0; }
+p { margin: 0; max-width: 68ch; }
+.sub { color: var(--muted); }
+.frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strong { font-weight: 500; color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.9em; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
+.ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>phylobench</h1>
+<p>A benchmark for samplers of Bayesian phylogenetic posteriors. Everyone runs the same few problems under the same fixed model, and is scored on how fast the worst-mixing part of the tree is sampled, provided the answer agrees with a reference.</p>
+</header>
+
+<div class="notice"><strong>First cut.</strong> Submission is not open yet. One of the three core problems has a golden reference; no scores have been published.</div>
+
+<section>
+<h2>Core suite</h2>
+<p class="sub">An entry runs all of these. The suite is kept small on purpose, so that results from different samplers are on the same data.</p>
+<div class="frame"><table>
+<thead><tr><th>Problem</th><th class="num">Taxa</th><th class="num">Sites</th><th>Role</th><th>Model</th><th>Reference</th></tr></thead>
+<tr><td><code>rsv2</code></td><td class="num">129</td><td class="num">629</td><td>Easy posterior</td><td>HKY + gamma, strict clock, constant-size coalescent, dated tips</td><td><span class="pill ok">Golden</span></td></tr>
+<tr><td><code>shankarappa-p9</code></td><td class="num">117</td><td class="num">663</td><td>Hard posterior at the same size</td><td>Same model as <code>rsv2</code></td><td><span class="pill warn">In progress</span></td></tr>
+<tr><td><code>h3n2-ha-200</code></td><td class="num">200</td><td class="num">1,734</td><td>Mid-sized; the TargetedBeast example analysis</td><td>HKY + gamma, strict clock, constant-size coalescent, dated tips</td><td><span class="pill bad">None yet</span></td></tr>
+</table></div>
+<p class="sub">The <code>rsv2</code> reference is built from eight independent chains from two samplers that share no topology move. Ten influenza A data sets of 191 to 709 taxa are held as candidates. They have data but are not scored.</p>
+</section>
+
+<section>
+<h2>What makes a reference golden</h2>
+<p>Entries are compared with a reference posterior that phylobench provides. A reference is golden only if it passes all five rules. A problem without one cannot be scored.</p>
+<div class="frame"><table>
+<thead><tr><th>Requirement</th><th>Rule</th></tr></thead>
+<tr><td>Independent runs</td><td>At least 4</td></tr>
+<tr><td>Different samplers</td><td>At least 2 samplers, with at least 2 runs each</td></tr>
+<tr><td>Every uncertain clade well sampled</td><td>Effective sample size at least 200 in every run, for every clade with frequency between 0.1 and 0.9</td></tr>
+<tr><td>Clades agree between runs</td><td>For every such clade, the spread of its frequency between runs is no larger than its effective sample sizes allow</td></tr>
+<tr><td>Scalars agree between runs</td><td>The same test, applied to every logged parameter and statistic</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>How an entry is scored</h2>
+<div class="frame"><table>
+<thead><tr><th>Measure</th><th>Meaning</th></tr></thead>
+<tr><td>Burn-in</td><td>The first step from which ten consecutive log-likelihood samples lie in the reference's central 99% range</td></tr>
+<tr><td>Agreement</td><td>Every clade frequency after burn-in is compared with the reference. An entry that differs is not ranked</td></tr>
+<tr><td>Worst clade ESS</td><td>The smallest effective sample size over the uncertain clades. A clade that never changes during the run scores 1</td></tr>
+<tr><td>Worst ESS per hour</td><td>The ranking figure: worst clade ESS divided by wall-clock hours</td></tr>
+</table></div>
+<h3>Protocol for an official score</h3>
+<p>BEAGLE likelihood, one thread, a random starting tree, and a manifest stating the program and package versions, hardware and seed.</p>
+</section>
+
+<footer>phylobench, first cut.</footer>
+</main>
+</body>
+</html>

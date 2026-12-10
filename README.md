@@ -4,7 +4,7 @@ Reference posteriors and performance measures for phylogenetic MCMC. A problem f
 priors; an entry is anything that samples that posterior (an operator schedule, a different program, a different
 algorithm). Entries are first checked against the problem's reference posterior and only then credited for speed.
 
-Status: first harness; a core suite of three problems, one with a golden reference (`rsv2`); eleven candidate data sets. Nothing here is a website yet.
+Status: first harness; a core suite of three problems, one with a golden reference (`rsv2`); eleven candidate data sets. The page in `docs/` is the first cut of the website.
 
 ## Layout
 
