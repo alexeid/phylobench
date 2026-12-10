@@ -18,5 +18,6 @@ youngest tip.
 Differences from the `rsv2` and `shankarappa-p9` problems: the Dirichlet prior on base frequencies, the upper bound on
 the clock rate and the lower bound on the gamma shape.
 
-The source XML converts dates with its own date parser; the decimal years in `dates.tsv` may differ from it by a
-fraction of a day, which shifts all tips together by at most that much.
+The decimal years in `dates.tsv` use the same rule as BEAST's `TraitSet` with a `dateFormat`: year + (day of year - 1)
+divided by 365, or by 366 in a leap year. The source XML reads its dates through `feast.fileio.TraitSetFromTaxonSet`;
+that class has not been read, so its agreement with this rule is assumed, not checked.
