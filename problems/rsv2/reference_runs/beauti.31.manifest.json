@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-11",
+ "hardware": "Apple M5 Pro (arm64), Darwin 25.6.0",
+ "hardware_details": {
+  "architecture": "arm64",
+  "cpu": "Apple M5 Pro",
+  "logical_cores": 18,
+  "os": "Darwin 25.6.0"
+ },
+ "java_options": [
+  "-Djava.library.path=/usr/local/lib",
+  "--enable-native-access=beagle"
+ ],
+ "java_vendor": "Homebrew",
+ "java_version": "27.0.1.0.3",
+ "java_vm": "OpenJDK 64-Bit Server VM",
+ "likelihood": "beagle",
+ "likelihood_flags": "PRECISION_DOUBLE COMPUTATION_SYNCH EIGEN_REAL SCALING_MANUAL SCALERS_RAW VECTOR_SSE THREADING_NONE PROCESSOR_CPU FRAMEWORK_CPU",
+ "likelihood_resource": "CPU (arm64)",
+ "likelihood_version": "4.0.0 (PRE-RELEASE)",
+ "load_at_start": {
+  "load_average_1min": 1.62
+ },
+ "packages": {},
+ "program": "BEAST",
+ "program_version": "2.8.0 rc4",
+ "sampler": "BEAUti 2.8 standard operators",
+ "seconds": 912.413,
+ "seed": 31,
+ "source_code": {
+  "phylobench": {
+   "commit": "02a6905c8844c9edc841a70c7111406b081f15ff",
+   "link": "https://github.com/alexeid/phylobench/commit/02a6905c8844c9edc841a70c7111406b081f15ff",
+   "pushed": false,
+   "repository": "https://github.com/alexeid/phylobench",
+   "uncommitted_changes": false
+  }
+ },
+ "starting_tree": "as in the XML",
+ "threads": 1,
+ "xml_sha256": "de7259decae68615f3ed11101474ed5ba7681a9d237be24c5bf371629fffcbc7"
+}

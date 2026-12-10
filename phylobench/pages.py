@@ -191,7 +191,7 @@ def render_index(problem, records, style):
             "logged quantity and the exact operator mix. Ordered by lowest ESS per minute.</p></header>\n<section>"
             + _table(("Run", "Sampler", "Agreement", "Steps", "Lowest ESS", "Of", "Per million steps", "Per minute", "Official"), rows, (3, 4, 6, 7))
             + "</section>")
-    return _page(f"Runs on {problem}", body, style, "phylobench")
+    return _page(f"Runs on {problem}", body, style, '<a href="../index.html">phylobench</a>')
 
 
 def write_pages(problem, records, out_dir, style):
@@ -201,3 +201,69 @@ def write_pages(problem, records, out_dir, style):
             f.write(render_run(rec, problem, style))
     with open(os.path.join(out_dir, "index.html"), "w") as f:
         f.write(render_index(problem, records, style))
+
+
+def summarise(records):
+    """One row per sampler: medians over its runs. Returns a list of dicts, best ranking figure first."""
+    by = {}
+    for rec in records:
+        by.setdefault(rec["manifest"].get("sampler", "unnamed"), []).append(rec)
+    med = lambda xs: float(sorted(xs)[len(xs) // 2] if len(xs) % 2 else sum(sorted(xs)[len(xs) // 2 - 1:len(xs) // 2 + 1]) / 2)
+    rows = []
+    for sampler, recs in by.items():
+        scored = [r for r in recs if "clades" in r and r.get("seconds")]
+        row = {"sampler": sampler, "runs": len(recs), "scored": len(scored),
+               "consistent": sum(1 for r in recs if r["status"].startswith("consistent")),
+               "official": sum(1 for r in recs if r["official"])}
+        if scored:
+            row["worst_clade_per_hour"] = med([r["clades"]["ess_worst"] / (r["seconds"] / 3600) for r in scored])
+            row["median_clade_per_hour"] = med([r["clades"]["ess_median"] / (r["seconds"] / 3600) for r in scored])
+            lows = [lowest(r)[1] for r in scored]
+            row["lowest_per_hour"] = med([l / (r["seconds"] / 3600) for l, r in zip(lows, scored)])
+            cal = [l / (r["seconds"] / r["manifest"]["calibration_seconds"]) for l, r in zip(lows, scored) if r["manifest"].get("calibration_seconds")]
+            row["lowest_per_calibration"] = med(cal) if len(cal) == len(scored) else None
+            row["seconds"] = med([r["seconds"] for r in scored])
+            row["steps"] = med([r["steps"] for r in scored])
+        rows.append(row)
+    rows.sort(key=lambda r: -r.get("worst_clade_per_hour", -1))
+    return rows
+
+
+def render_summary(problem, records, notes):
+    """The results block for the front page: a table with one row per sampler, and the notes that go with the samplers."""
+    esc = lambda x: html.escape(str(x))
+    rows, used = [], []
+    for row in summarise(records):
+        note = notes.get(row["sampler"], {})
+        label = esc(note.get("title", row["sampler"]))
+        if note.get("note"):
+            used.append((label, note))
+        status = (_pill("consistent") if row["consistent"] == row["runs"] else f'<span class="pill bad">{row["consistent"]} of {row["runs"]} consistent</span>')
+        rows.append((label + (" *" if note.get("note") else ""), str(row["runs"]), status,
+                     _n(row.get("steps")), _n(row.get("seconds")), _n(row.get("worst_clade_per_hour")), _n(row.get("median_clade_per_hour")),
+                     _n(row.get("lowest_per_hour")), _n(row.get("lowest_per_calibration"), 1),
+                     "yes" if row["official"] == row["runs"] else f'{row["official"]} of {row["runs"]}'))
+    out = (f'<h3><code>{esc(problem)}</code></h3>\n'
+           + _table(("Sampler", "Runs", "Agreement", "Steps", "Seconds", "Worst clade ESS per hour", "Median clade ESS per hour",
+                     "Lowest ESS per hour", "Lowest ESS per calibration run", "Official"), rows, (1, 3, 4, 5, 6, 7, 8))
+           + f'\n<p class="sub">Medians over the runs of each sampler, ordered by the ranking figure. "Lowest ESS" is the smallest over every logged '
+             f'quantity and the worst clade. <a href="{esc(problem)}/index.html">Every run, with its machine, software, operator mix and effective sample sizes</a>.</p>\n')
+    for label, note in used:
+        link = f' <a href="{esc(note["link"])}">{esc(note.get("link_text", "source"))}</a>.' if note.get("link") else ""
+        out += f'<p class="sub">* <strong>{label}</strong>: {esc(note["note"])}{link}</p>\n'
+    return out
+
+
+START, END = "<!-- results:start -->", "<!-- results:end -->"
+
+
+def write_site(docs_dir, blocks):
+    """Replace the results block of the front page (between the two markers) with the given per-problem blocks."""
+    path = os.path.join(docs_dir, "index.html")
+    page = open(path).read()
+    if START not in page or END not in page:
+        raise ValueError(f"{path} has no results markers")
+    body = '<section>\n<h2>Results</h2>\n' + "".join(blocks) + '</section>\n'
+    page = page[:page.index(START) + len(START)] + "\n" + body + page[page.index(END):]
+    with open(path, "w") as f:
+        f.write(page)

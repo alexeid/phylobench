@@ -20,4 +20,5 @@ the clock rate and the lower bound on the gamma shape.
 
 The decimal years in `dates.tsv` use the same rule as BEAST's `TraitSet` with a `dateFormat`: year + (day of year - 1)
 divided by 365, or by 366 in a leap year. The source XML reads its dates through `feast.fileio.TraitSetFromTaxonSet`;
-that class has not been read, so its agreement with this rule is assumed, not checked.
+this was checked by running the source XML with feast 11.0.1 on BEAST 2.8: the dates it gives the 200 tips are the
+values in `dates.tsv`.

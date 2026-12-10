@@ -1,6 +1,8 @@
 import argparse
+import glob
 import json
 import os
+import re
 
 from . import reference as ref
 from .score import score
@@ -30,6 +32,11 @@ def main():
     g.add_argument("--records", required=True, help="directory of run records (one JSON file per run)")
     g.add_argument("--out", required=True, help="directory to write the pages to")
     g.add_argument("--style", default=os.path.join("docs", "index.html"), help="page to take the stylesheet from")
+    w = sub.add_parser("site", help="write the public pages: run pages for each problem and the results block of the front page")
+    w.add_argument("--problem", action="append", required=True, help="problem directory with kept records; may be repeated")
+    w.add_argument("--records", default=os.path.join("results", "records"), help="directory holding one folder of records per problem")
+    w.add_argument("--docs", default="docs")
+    w.add_argument("--samplers", default="samplers.json", help="titles and notes for samplers, shown on the front page")
     for cmd, text in (("calibrate", "time the problem's fixed calibration configuration on this machine"),
                       ("run", "run an XML on a problem under the protocol, score it, and write its record and page")):
         c = sub.add_parser(cmd, help=text)
@@ -49,7 +56,6 @@ def main():
 
     path = os.path.join(args.problem, "reference.json")
     if args.command in ("calibrate", "run"):
-        import glob, re
         problem = os.path.basename(os.path.normpath(args.problem))
         config = runner.load_config(args.config)
         runs_dir = args.runs or os.path.join("runs", problem)
@@ -71,6 +77,20 @@ def main():
         low_name, low = pages.lowest(rec)
         print(f"{args.name}: {rec['status']}; lowest ESS {low:.0f} ({low_name}); {rec['seconds']:.0f} s; page {os.path.join(pages_dir, args.name + '.html')}")
         return
+    if args.command == "site":
+        notes = json.load(open(args.samplers)) if os.path.isfile(args.samplers) else {}
+        style = re.search(r"<style>(.*?)</style>", open(os.path.join(args.docs, "index.html")).read(), re.S).group(1)
+        blocks = []
+        for problem_dir in args.problem:
+            problem = os.path.basename(os.path.normpath(problem_dir))
+            records = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(args.records, problem, "*.json")))]
+            if not records:
+                continue
+            pages.write_pages(problem, records, os.path.join(args.docs, problem), style)
+            blocks.append(pages.render_summary(problem, records, notes))
+            print(f"{problem}: {len(records)} runs written to {os.path.join(args.docs, problem)}")
+        pages.write_site(args.docs, blocks)
+        return
     if args.command == "reference":
         reference = ref.build([(x[1], x[2]) for x in args.run], burnin=args.burnin, description=args.description,
                               samplers=[x[0] for x in args.run])
@@ -83,7 +103,6 @@ def main():
         print("golden reference" if reference["golden"] else "NOT a golden reference: " + "; ".join(reference["not_golden_because"]))
         return
     if args.command == "pages":
-        import glob, re
         os.makedirs(args.records, exist_ok=True)
         if args.run:
             reference = ref.load(path)
