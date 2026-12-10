@@ -182,7 +182,7 @@ def render_run(rec, problem, style):
     if rec["operator_xml"]:
         body += ("<section><h2>Operator configuration</h2><p class=\"sub\">The operator elements of the submitted XML, unchanged.</p>"
                  '<div class="frame"><pre>' + esc("\n".join(rec["operator_xml"])) + "</pre></div></section>\n")
-    up = f'<a href="index.html">All runs on {esc(problem)}</a>'
+    up = f'<a href="../index.html">phylobench</a> / <a href="index.html">{esc(problem)}</a>'
     return _page(f"{rec['name']} on {problem}", body, style, up)
 
 
@@ -195,20 +195,104 @@ def render_index(problem, records, style):
         rows.append((f'<a href="{esc(rec["name"])}.html">{esc(rec["name"])}</a>', esc(rec["manifest"].get("sampler", "")), _pill(rec["status"]),
                      _n(rec["steps"]), _n(low), esc(low_name or ""), _n(pm, 1), _n(pmin, 1), "yes" if rec["official"] else "no",
                      esc((rec.get("submission") or {}).get("verification", "run by the maintainers").split(":")[0])))
-    body = (f"<header><h1>Runs on <code>{esc(problem)}</code></h1><p>Each run links to a page with the machine, the effective sample size of every "
-            "logged quantity and the exact operator mix. Ordered by lowest ESS per minute.</p></header>\n<section>"
-            + _table(("Run", "Sampler", "Agreement", "Steps", "Lowest ESS", "Of", "Per million steps", "Per minute", "Official", "Source"), rows, (3, 4, 6, 7))
-            + "</section>")
-    return _page(f"Runs on {problem}", body, style, '<a href="../index.html">phylobench</a>')
+    return _table(("Run", "Sampler", "Agreement", "Steps", "Lowest ESS", "Of", "Per million steps", "Per minute", "Official", "Source"), rows, (3, 4, 6, 7))
 
 
-def write_pages(problem, records, out_dir, style):
+def _markdown(text):
+    """The small part of Markdown the problem descriptions use: paragraphs, one-level tables and `code`."""
+    code = lambda t: re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(t))
+    out, lines, k = [], text.strip().split("\n"), 0
+    while k < len(lines):
+        line = lines[k]
+        if line.startswith("|"):
+            block = []
+            while k < len(lines) and lines[k].startswith("|"):
+                block.append([c.strip() for c in lines[k].strip().strip("|").split("|")])
+                k += 1
+            out.append(_table([code(c) for c in block[0]], [[code(c) for c in row] for row in block[2:]], ()))
+        elif line.startswith("#") or not line.strip():
+            k += 1
+        else:
+            para = []
+            while k < len(lines) and lines[k].strip() and not lines[k].startswith(("|", "#")):
+                para.append(lines[k])
+                k += 1
+            out.append("<p>" + code(" ".join(para)) + "</p>")
+    return "\n".join(out)
+
+
+def render_problem(problem_dir, records, notes, style, repository=None):
+    """The page of one benchmark problem: its data, the model to sample, its reference, its files and every run on it."""
+    esc = lambda x: html.escape(str(x))
+    info = json.load(open(os.path.join(problem_dir, "problem.json")))
+    problem = info["id"]
+    reference_path = os.path.join(problem_dir, "reference.json")
+    reference = json.load(open(reference_path)) if os.path.isfile(reference_path) else None
+    golden = bool(reference and reference.get("golden"))
+    pill = ('<span class="pill ok">Golden reference</span>' if golden else
+            '<span class="pill warn">Reference in progress</span>' if reference else '<span class="pill bad">No reference yet</span>')
+    body = f'<header><h1>{esc(info["title"])}</h1><p>Problem <code>{esc(problem)}</code>. {pill}</p></header>\n'
+
+    facts = [("Taxa", _n(info.get("taxa"))), ("Sites", _n(info.get("sites"))), ("Time unit", esc(info.get("time_unit", ""))),
+             ("Dates", esc(info.get("dates", ""))), ("Source", esc(info.get("source", "")))]
+    body += "<section><h2>Data</h2>" + _table(("", ""), facts, ()) + "</section>\n"
+
+    model = os.path.join(problem_dir, info.get("model") or "model.md")
+    if os.path.isfile(model):
+        body += "<section><h2>Model</h2>" + _markdown(open(model).read()) + "</section>\n"
+
+    body += "<section><h2>Reference</h2>"
+    if golden:
+        a = reference["agreement"]
+        low, high = a.get("target_window", (0.1, 0.9))
+        rows = [("Runs", f'{reference["runs"]}, from ' + ", ".join(f"{count} of {esc(name)}" for name, count in (reference.get("samplers") or {}).items())),
+                ("Samples per run after burn-in", _n(min(reference["samples_per_run"]))),
+                (f"Scored clades (frequency {low} to {high})", _n(a["target_clades"])),
+                ("Smallest clade ESS in any run", _n(reference["smallest_clade_ess_in_a_run"])),
+                ("Spread of clade frequencies between runs", f'mean sd {a["mean_sd_of_clade_frequencies"]:.4f}, largest {a["max_sd_of_clade_frequencies"]:.4f}')]
+        body += f'<p>{esc(reference.get("description", ""))}</p>' + _table(("", ""), rows, ())
+    elif reference:
+        body += ("<p>A provisional reference exists but does not meet the rules for a golden one, so runs on this problem are not ranked yet.</p>"
+                 + _table(("Not golden because",), [(esc(reason),) for reason in reference.get("not_golden_because", [])], ()))
+    else:
+        body += "<p>No reference has been built for this problem yet, so runs on it cannot be scored.</p>"
+    body += "</section>\n"
+
+    if repository:
+        present = [(name, what) for name, what in (
+            ("alignment.fasta", "The sequences"), ("dates.tsv", "Sampling date of each sequence"), ("model.md", "The model, as on this page"),
+            ("calibration.xml", "The fixed calibration configuration; for a problem defined by a BEAUti file, also the definition of the model"),
+            ("reference.json", "The reference posterior: clade frequencies and the range of every logged quantity"),
+            ("reference_runs", "Manifest, screen output and configuration of each reference run"))
+                   if os.path.exists(os.path.join(problem_dir, name))]
+        base = f"{repository}/tree/main/problems/{problem}"
+        body += ("<section><h2>Files</h2>" + _table(("File", "What it is"), [(f'<a href="{esc(base)}/{esc(name)}"><code>{esc(name)}</code></a>', esc(what)) for name, what in present], ())
+                 + "</section>\n")
+
+    if records:
+        summary = render_summary(problem, records, notes)
+        summary = summary[summary.index("</h3>") + 5:].replace(f'<a href="{esc(problem)}/index.html">The problem, its reference and every run</a>.', "")
+        body += "<section><h2>Results</h2>" + summary + "</section>\n"
+        body += ('<section><h2>Runs</h2><p class="sub">Each run links to a page with the machine, the effective sample size of every logged quantity '
+                 "and the exact operator mix. Ordered by lowest ESS per minute.</p>" + render_index(problem, records, style) + "</section>\n")
+    elif golden:
+        body += "<section><h2>Results</h2><p>No runs yet.</p></section>\n"
+    body += '<section><h2>Submitting a run</h2><p>See <a href="../submit.html">how to submit</a>.</p></section>\n'
+    return _page(f"{problem}: {info['title']}", body, style, '<a href="../index.html">phylobench</a>')
+
+
+def write_pages(problem, records, out_dir, style, problem_dir=None, notes=None, repository=None):
+    """One page per run, and the problem's page as the index (a bare table of runs when the problem directory is not given)."""
     os.makedirs(out_dir, exist_ok=True)
     for rec in records:
         with open(os.path.join(out_dir, rec["name"] + ".html"), "w") as f:
             f.write(render_run(rec, problem, style))
     with open(os.path.join(out_dir, "index.html"), "w") as f:
-        f.write(render_index(problem, records, style))
+        if problem_dir:
+            f.write(render_problem(problem_dir, records, notes or {}, style, repository))
+        else:
+            f.write(_page(f"Runs on {problem}", f"<header><h1>Runs on <code>{html.escape(problem)}</code></h1></header>\n<section>"
+                          + render_index(problem, records, style) + "</section>", style, "phylobench"))
 
 
 def summarise(records):
@@ -255,7 +339,7 @@ def render_summary(problem, records, notes):
            + _table(("Sampler", "Runs", "Agreement", "Steps", "Seconds", "Worst clade ESS per hour", "Median clade ESS per hour",
                      "Lowest ESS per hour", "Official"), rows, (1, 3, 4, 5, 6, 7))
            + f'\n<p class="sub">Medians over the runs of each sampler, ordered by the ranking figure. "Lowest ESS" is the smallest over every logged '
-             f'quantity and the worst clade. <a href="{esc(problem)}/index.html">Every run, with its machine, software, operator mix and effective sample sizes</a>.</p>\n')
+             f'quantity and the worst clade. <a href="{esc(problem)}/index.html">The problem, its reference and every run</a>.</p>\n')
     for label, note in used:
         link = f' <a href="{esc(note["link"])}">{esc(note.get("link_text", "source"))}</a>.' if note.get("link") else ""
         out += f'<p class="sub">* <strong>{label}</strong>: {esc(note["note"])}{link}</p>\n'

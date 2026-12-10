@@ -55,6 +55,7 @@ def main():
     w.add_argument("--docs", default="docs")
     w.add_argument("--source", action="append", nargs=2, default=[], metavar=("NAME", "CHECKOUT"),
                    help="checkout of a source named in the manifests, to check whether its recorded commit is on its remote now")
+    w.add_argument("--repository", default="https://github.com/alexeid/phylobench", help="where the problem files can be browsed")
     w.add_argument("--samplers", default="samplers.json", help="titles and notes for samplers, shown on the front page")
     for cmd, text in (("calibrate", "time the problem's fixed calibration configuration on this machine"),
                       ("run", "run an XML on a problem under the protocol, score it, and write its record and page")):
@@ -136,11 +137,10 @@ def main():
                         json.dump(rec, out, indent=1, sort_keys=True)
                         out.write("\n")
                 records.append(rec)
-            if not records:
-                continue
-            pages.write_pages(problem, records, os.path.join(args.docs, problem), style)
-            blocks.append(pages.render_summary(problem, records, notes))
-            print(f"{problem}: {len(records)} runs written to {os.path.join(args.docs, problem)}")
+            pages.write_pages(problem, records, os.path.join(args.docs, problem), style, problem_dir, notes, args.repository)
+            if records:
+                blocks.append(pages.render_summary(problem, records, notes))
+            print(f"{problem}: problem page and {len(records)} run pages written to {os.path.join(args.docs, problem)}")
         pages.write_site(args.docs, blocks)
         return
     if args.command == "reference":

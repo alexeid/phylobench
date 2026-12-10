@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>h3n2-ha-200: Influenza A/H3N2 haemagglutinin, 200 dated sequences, 1980 to 2019</title>
+<style>
+:root {
+  /* layout: one reading column, wide tables scroll inside their own frame */
+  --paper: #f4f6f5; --panel: #ffffff; --ink: #17232b; --muted: #5a6b73; --rule: #d5dcdb;
+  --accent: #0d6b6e; --ok: #1f7a4a; --ok-bg: #e2f1e8; --bad: #a33a2b; --bad-bg: #f6e4e0; --warn: #8a6100; --warn-bg: #f6ecd2;
+  --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+main { max-width: 980px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
+header h1 { font: 500 2.4rem/1.1 var(--display); margin: 0 0 10px; letter-spacing: -0.01em; }
+header p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 1.05rem; }
+.notice { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 12px 16px; max-width: 70ch; }
+.notice strong { color: var(--warn); }
+section { display: flex; flex-direction: column; gap: 14px; }
+h2 { font: 500 1.45rem/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--body); margin: 8px 0 0; }
+p { margin: 0; max-width: 68ch; }
+.sub { color: var(--muted); }
+.frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strong { font-weight: 500; color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.9em; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
+.ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+a { color: var(--accent); }
+
+pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: pre; }
+.crumbs { font-size: 0.9rem; color: var(--muted); } a { color: var(--accent); }
+.low td { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<div class="crumbs"><a href="../index.html">phylobench</a></div>
+<header><h1>Influenza A/H3N2 haemagglutinin, 200 dated sequences, 1980 to 2019</h1><p>Problem <code>h3n2-ha-200</code>. <span class="pill bad">No reference yet</span></p></header>
+<section><h2>Data</h2><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Taxa</td><td>200</td></tr>
+<tr><td>Sites</td><td>1,734</td></tr>
+<tr><td>Time unit</td><td>year</td></tr>
+<tr><td>Dates</td><td>sampling date from the taxon name after the last &#x27;|&#x27;; decimal year = year + (day of year - 1) / days in year (BEAST&#x27;s TraitSet rule), forward in time; the ISO date is kept in the third column</td></tr>
+<tr><td>Source</td><td>Example analysis of the TargetedBeast package (github.com/nicfel/targetedbeast, examples/h3n2_HA_Default_200.xml and h3n2_HA_Targeted_200.xml, LGPL 2.1), which hold the same alignment; described in Bouckaert, Weidemueller, Esquivel Gomez and Mueller 2025 (bioRxiv 10.1101/2025.06.18.660471) as compiled from fludb</td></tr>
+</table></div></section>
+<section><h2>Model</h2><p>The posterior every entry must sample, as in the source analysis. Times are in years, measured backwards from the youngest tip.</p>
+<div class="frame"><table><thead><tr><th>Component</th><th>Specification</th></tr></thead>
+<tr><td>Tree</td><td>Rooted time tree, tips fixed at their sampling dates</td></tr>
+<tr><td>Tree prior</td><td>Kingman coalescent, constant population size N (a pair of lineages coalesces at rate 1/N)</td></tr>
+<tr><td>Population size</td><td>Prior density proportional to 1/N on N &gt; 0</td></tr>
+<tr><td>Clock</td><td>Strict; rate r substitutions per site per year; uniform prior on 0 &lt; r &lt;= 0.01</td></tr>
+<tr><td>Substitution model</td><td>HKY with estimated base frequencies</td></tr>
+<tr><td>Kappa</td><td>Log-normal prior, M = 1, S = 1.25</td></tr>
+<tr><td>Base frequencies</td><td>Dirichlet(4, 4, 4, 4)</td></tr>
+<tr><td>Site rates</td><td>Discrete gamma, 4 categories, shape &gt;= 0.1 with an exponential prior of mean 1 (truncated at 0.1); no invariant sites</td></tr>
+<tr><td>Data</td><td><code>alignment.fasta</code> with dates in <code>dates.tsv</code>; gaps and the ambiguity codes K, R, Y as in the usual likelihood</td></tr>
+</table></div>
+<p>Differences from the <code>rsv2</code> and <code>shankarappa-p9</code> problems: the Dirichlet prior on base frequencies, the upper bound on the clock rate and the lower bound on the gamma shape.</p>
+<p>The decimal years in <code>dates.tsv</code> use the same rule as BEAST&#x27;s <code>TraitSet</code> with a <code>dateFormat</code>: year + (day of year - 1) divided by 365, or by 366 in a leap year. The source XML reads its dates through <code>feast.fileio.TraitSetFromTaxonSet</code>; this was checked by running the source XML with feast 11.0.1 on BEAST 2.8: the dates it gives the 200 tips are the values in <code>dates.tsv</code>.</p></section>
+<section><h2>Reference</h2><p>No reference has been built for this problem yet, so runs on it cannot be scored.</p></section>
+<section><h2>Files</h2><div class="frame"><table><thead><tr><th>File</th><th>What it is</th></tr></thead>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/h3n2-ha-200/alignment.fasta"><code>alignment.fasta</code></a></td><td>The sequences</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/h3n2-ha-200/dates.tsv"><code>dates.tsv</code></a></td><td>Sampling date of each sequence</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/h3n2-ha-200/model.md"><code>model.md</code></a></td><td>The model, as on this page</td></tr>
+</table></div></section>
+<section><h2>Submitting a run</h2><p>See <a href="../submit.html">how to submit</a>.</p></section>
+
+</main>
+</body>
+</html>

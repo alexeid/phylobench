@@ -59,9 +59,9 @@ a { color: var(--accent); }
 <p class="sub">An entry runs all of these. The suite is kept small on purpose, so that results from different samplers are on the same data.</p>
 <div class="frame"><table>
 <thead><tr><th>Problem</th><th class="num">Taxa</th><th class="num">Sites</th><th>Role</th><th>Model</th><th>Reference</th></tr></thead>
-<tr><td><code>rsv2</code></td><td class="num">129</td><td class="num">629</td><td>Easy posterior</td><td>HKY + gamma, strict clock, constant-size coalescent, dated tips</td><td><span class="pill ok">Golden</span></td></tr>
-<tr><td><code>shankarappa-p9</code></td><td class="num">117</td><td class="num">663</td><td>Hard posterior at the same size</td><td>Same model family as <code>rsv2</code></td><td><span class="pill warn">In progress</span></td></tr>
-<tr><td><code>h3n2-ha-200</code></td><td class="num">200</td><td class="num">1,734</td><td>Mid-sized; the TargetedBeast example analysis</td><td>HKY + gamma, strict clock, constant-size coalescent, dated tips</td><td><span class="pill bad">None yet</span></td></tr>
+<tr><td><a href="rsv2/index.html"><code>rsv2</code></a></td><td class="num">129</td><td class="num">629</td><td>Easy posterior</td><td>HKY + gamma, strict clock, constant-size coalescent, dated tips</td><td><span class="pill ok">Golden</span></td></tr>
+<tr><td><a href="shankarappa-p9/index.html"><code>shankarappa-p9</code></a></td><td class="num">117</td><td class="num">663</td><td>Hard posterior at the same size</td><td>Same model family as <code>rsv2</code></td><td><span class="pill warn">In progress</span></td></tr>
+<tr><td><a href="h3n2-ha-200/index.html"><code>h3n2-ha-200</code></a></td><td class="num">200</td><td class="num">1,734</td><td>Mid-sized; the TargetedBeast example analysis</td><td>HKY + gamma, strict clock, constant-size coalescent, dated tips</td><td><span class="pill bad">None yet</span></td></tr>
 </table></div>
 <p class="sub">The model of <code>rsv2</code> is exactly the file BEAUti 2.8 writes with its default priors. Its reference is built from eight independent chains of 12 million steps, four from each of the two samplers in the results below. Ten influenza A data sets of 191 to 709 taxa are held as candidates. They have data but are not scored.</p>
 </section>
@@ -74,7 +74,7 @@ a { color: var(--accent); }
 <tr><td>TargetedBeast operator schedule *</td><td class="num">4</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">340</td><td class="num">3,927</td><td class="num">21,001</td><td class="num">3,927</td><td>yes</td></tr>
 <tr><td>BEAST 2.8, BEAUti standard operators</td><td class="num">4</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">373</td><td class="num">2,091</td><td class="num">23,247</td><td class="num">2,091</td><td>yes</td></tr>
 </table></div>
-<p class="sub">Medians over the runs of each sampler, ordered by the ranking figure. "Lowest ESS" is the smallest over every logged quantity and the worst clade. <a href="rsv2/index.html">Every run, with its machine, software, operator mix and effective sample sizes</a>.</p>
+<p class="sub">Medians over the runs of each sampler, ordered by the ranking figure. "Lowest ESS" is the smallest over every logged quantity and the worst clade. <a href="rsv2/index.html">The problem, its reference and every run</a>.</p>
 <p class="sub">* <strong>TargetedBeast operator schedule</strong>: TargetedBeast has no release for BEAST 2.8. These runs use an unofficial port of version 2.2.0 that its authors have not yet reviewed, set up as their documentation says: the unedited BEAUti file with the operator schedule switched to TargetedOperatorSchedule. The figures are provisional until the authors confirm the port. <a href="https://github.com/nicfel/targetedbeast/pull/4">The port</a>.</p>
 </section>
 <!-- results:end -->

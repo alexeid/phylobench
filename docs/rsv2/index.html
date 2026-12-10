@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Runs on rsv2</title>
+<title>rsv2: Respiratory syncytial virus subgroup A, 129 dated sequences</title>
 <style>
 :root {
   /* layout: one reading column, wide tables scroll inside their own frame */
@@ -50,8 +50,53 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <body>
 <main>
 <div class="crumbs"><a href="../index.html">phylobench</a></div>
-<header><h1>Runs on <code>rsv2</code></h1><p>Each run links to a page with the machine, the effective sample size of every logged quantity and the exact operator mix. Ordered by lowest ESS per minute.</p></header>
-<section><div class="frame"><table><thead><tr><th>Run</th><th>Sampler</th><th>Agreement</th><th class="num">Steps</th><th class="num">Lowest ESS</th><th>Of</th><th class="num">Per million steps</th><th class="num">Per minute</th><th>Official</th><th>Source</th></tr></thead>
+<header><h1>Respiratory syncytial virus subgroup A, 129 dated sequences</h1><p>Problem <code>rsv2</code>. <span class="pill ok">Golden reference</span></p></header>
+<section><h2>Data</h2><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Taxa</td><td>129</td></tr>
+<tr><td>Sites</td><td>629</td></tr>
+<tr><td>Time unit</td><td>year</td></tr>
+<tr><td>Dates</td><td>sampling year minus 1900, forward in time</td></tr>
+<tr><td>Source</td><td>BEAST example RSV2 (beast-base/examples/nexus/RSV2.nex and legacy/parameterised/RSV2.json)</td></tr>
+</table></div></section>
+<section><h2>Model</h2><p>The posterior every entry must sample. Times are in the problem&#x27;s time unit, measured backwards from the youngest tip.</p>
+<div class="frame"><table><thead><tr><th>Component</th><th>Specification</th></tr></thead>
+<tr><td>Tree</td><td>Rooted time tree, tips fixed at their sampling dates</td></tr>
+<tr><td>Tree prior</td><td>Kingman coalescent, constant population size N (a pair of lineages coalesces at rate 1/N)</td></tr>
+<tr><td>Population size</td><td>Log-normal prior, M = 0, S = 8 (parameters of the logarithm)</td></tr>
+<tr><td>Clock</td><td>Strict; rate r substitutions per site per time unit; log-normal prior, M = 0, S = 8</td></tr>
+<tr><td>Substitution model</td><td>HKY with estimated base frequencies</td></tr>
+<tr><td>Kappa</td><td>Log-normal prior, M = 1, S = 1.25</td></tr>
+<tr><td>Base frequencies</td><td>Dirichlet(4, 4, 4, 4)</td></tr>
+<tr><td>Site rates</td><td>Discrete gamma, 4 categories; shape with an exponential prior of mean 1 truncated below at 0.1; no invariant sites</td></tr>
+<tr><td>Data</td><td><code>alignment.fasta</code> with dates in <code>dates.tsv</code>; gaps and ambiguity codes as missing data in the usual way</td></tr>
+</table></div>
+<p>The model is exactly what BEAUti 2.8.0 writes for this alignment with tip dates, HKY with four gamma categories and estimated frequencies, a strict clock with estimated rate, and a constant-population coalescent, all priors left at their defaults. <code>calibration.xml</code> is that file, unedited, and is the definition: where this table and the file disagree, the file is right. BEAUti writes the M of the two log-normal priors with no value, which BEAST reads as 0.</p>
+<p>Version 1 of this problem used the priors of the BEAST 2.7 template (1/N on population size, uniform on the clock rate, flat base frequencies). Those cannot be written with the typed classes of BEAST 2.8, so a file saved from BEAUti 2.8 sampled a different posterior from the reference. Version 2 (December 2026) makes the BEAUti 2.8 file the definition and rebuilds the reference on it.</p>
+<p><code>reference.json</code> records which runs the reference posterior was built from.</p></section>
+<section><h2>Reference</h2><p>RSV2 reference v2, for the model of the unedited BEAUti 2.8 file (calibration.xml): eight chains of 12 million steps sampled every 2000, four with BEAUti&#x27;s standard operators (seeds 31-34) and four with the TargetedBeast operator schedule (BEAST 2.8 port, seeds 41-44), BEAGLE likelihood, random starting trees, 10% burn-in. Manifests and screen output in reference_runs.</p><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Runs</td><td>8, from 4 of beauti-standard, 4 of targetedbeast</td></tr>
+<tr><td>Samples per run after burn-in</td><td>5,401</td></tr>
+<tr><td>Scored clades (frequency 0.05 to 0.95)</td><td>172</td></tr>
+<tr><td>Smallest clade ESS in any run</td><td>271</td></tr>
+<tr><td>Spread of clade frequencies between runs</td><td>mean sd 0.0059, largest 0.0186</td></tr>
+</table></div></section>
+<section><h2>Files</h2><div class="frame"><table><thead><tr><th>File</th><th>What it is</th></tr></thead>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2/alignment.fasta"><code>alignment.fasta</code></a></td><td>The sequences</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2/dates.tsv"><code>dates.tsv</code></a></td><td>Sampling date of each sequence</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2/model.md"><code>model.md</code></a></td><td>The model, as on this page</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2/calibration.xml"><code>calibration.xml</code></a></td><td>The fixed calibration configuration; for a problem defined by a BEAUti file, also the definition of the model</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2/reference.json"><code>reference.json</code></a></td><td>The reference posterior: clade frequencies and the range of every logged quantity</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2/reference_runs"><code>reference_runs</code></a></td><td>Manifest, screen output and configuration of each reference run</td></tr>
+</table></div></section>
+<section><h2>Results</h2>
+<div class="frame"><table><thead><tr><th>Sampler</th><th class="num">Runs</th><th>Agreement</th><th class="num">Steps</th><th class="num">Seconds</th><th class="num">Worst clade ESS per hour</th><th class="num">Median clade ESS per hour</th><th class="num">Lowest ESS per hour</th><th>Official</th></tr></thead>
+<tr><td>TargetedBeast operator schedule *</td><td class="num">4</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">340</td><td class="num">3,927</td><td class="num">21,001</td><td class="num">3,927</td><td>yes</td></tr>
+<tr><td>BEAST 2.8, BEAUti standard operators</td><td class="num">4</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">373</td><td class="num">2,091</td><td class="num">23,247</td><td class="num">2,091</td><td>yes</td></tr>
+</table></div>
+<p class="sub">Medians over the runs of each sampler, ordered by the ranking figure. "Lowest ESS" is the smallest over every logged quantity and the worst clade. </p>
+<p class="sub">* <strong>TargetedBeast operator schedule</strong>: TargetedBeast has no release for BEAST 2.8. These runs use an unofficial port of version 2.2.0 that its authors have not yet reviewed, set up as their documentation says: the unedited BEAUti file with the operator schedule switched to TargetedOperatorSchedule. The figures are provisional until the authors confirm the port. <a href="https://github.com/nicfel/targetedbeast/pull/4">The port</a>.</p>
+</section>
+<section><h2>Runs</h2><p class="sub">Each run links to a page with the machine, the effective sample size of every logged quantity and the exact operator mix. Ordered by lowest ESS per minute.</p><div class="frame"><table><thead><tr><th>Run</th><th>Sampler</th><th>Agreement</th><th class="num">Steps</th><th class="num">Lowest ESS</th><th>Of</th><th class="num">Per million steps</th><th class="num">Per minute</th><th>Official</th><th>Source</th></tr></thead>
 <tr><td><a href="targetedbeast.203.html">targetedbeast.203</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">448</td><td>worst clade</td><td class="num">89.7</td><td class="num">79.7</td><td>yes</td><td>run by the maintainers</td></tr>
 <tr><td><a href="targetedbeast.204.html">targetedbeast.204</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">403</td><td>worst clade</td><td class="num">80.6</td><td class="num">71.7</td><td>yes</td><td>run by the maintainers</td></tr>
 <tr><td><a href="targetedbeast.201.html">targetedbeast.201</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">339</td><td>worst clade</td><td class="num">67.7</td><td class="num">59.2</td><td>yes</td><td>run by the maintainers</td></tr>
@@ -61,6 +106,8 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <tr><td><a href="beauti-standard.103.html">beauti-standard.103</a></td><td>BEAUti 2.8 standard operators</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">211</td><td>worst clade</td><td class="num">42.2</td><td class="num">34.3</td><td>yes</td><td>run by the maintainers</td></tr>
 <tr><td><a href="beauti-standard.102.html">beauti-standard.102</a></td><td>BEAUti 2.8 standard operators</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">171</td><td>worst clade</td><td class="num">34.2</td><td class="num">27.3</td><td>yes</td><td>run by the maintainers</td></tr>
 </table></div></section>
+<section><h2>Submitting a run</h2><p>See <a href="../submit.html">how to submit</a>.</p></section>
+
 </main>
 </body>
 </html>
