@@ -23,7 +23,7 @@ Status: first harness, three problems with a model, ten more with data only, one
 | Id | Taxa | Sites | Reference |
 | --- | --- | --- | --- |
 | `rsv2` | 129 | 629 | Provisional (v0), eight runs of 2,000,000 steps |
-| `shankarappa-p9` | 117 | 663 | None yet |
+| `shankarappa-p9` | 117 | 663 | Provisional (v0), four runs of 10,000,000 steps |
 | `h3n2-ha-200` | 200 | 1,734 | None yet. Data and model from the TargetedBeast package's example |
 | `flu-south-america` | 191 | 1,698 | None. Data only, not yet run |
 | `flu-india` | 233 | 1,698 | None. Data only, not yet run |
