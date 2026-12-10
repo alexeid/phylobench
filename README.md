@@ -32,7 +32,7 @@ Status: first harness, three problems with a model, ten more with data only, one
 | `flu-japan-korea` | 444 | 1,698 | None. Data only, not yet run |
 | `flu-oceania` | 461 | 1,698 | None. Data only, not yet run |
 | `flu-southeast-asia` | 494 | 1,698 | None. Data only, not yet run |
-| `flu-u-s-a-canada` | 520 | 1,698 | None. Data only, not yet run |
+| `flu-usa-canada` | 520 | 1,698 | None. Data only, not yet run |
 | `flu-south-china` | 528 | 1,698 | None. Data only, not yet run |
 | `flu-new-york` | 709 | 1,701 | None. Data only, not yet run |
 
