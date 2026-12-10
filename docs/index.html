@@ -21,7 +21,7 @@
   --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
-main { max-width: 980px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
+main { max-width: 1320px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
 header h1 { font: 500 2.4rem/1.1 var(--display); margin: 0 0 10px; letter-spacing: -0.01em; }
 header p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 1.05rem; }
 .notice { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 12px 16px; max-width: 70ch; }
@@ -33,11 +33,13 @@ p { margin: 0; max-width: 68ch; }
 .sub { color: var(--muted); }
 .frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
 table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
-th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
-th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: bottom; }
 .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .strong { font-weight: 500; color: var(--accent); }
+.nw { white-space: nowrap; }
+th.num { white-space: normal; }
 code { font-family: var(--mono); font-size: 0.9em; }
 .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
 .ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
@@ -52,7 +54,20 @@ a { color: var(--accent); }
 <p>A benchmark for samplers of Bayesian phylogenetic posteriors. Everyone runs the same few problems under the same fixed model, and is scored on how fast the worst-mixing part of the tree is sampled, provided the answer agrees with a reference.</p>
 </header>
 
-<div class="notice"><strong>First cut.</strong> One of the three core problems has a golden reference, and the first results on it are below.</div>
+<div class="notice"><strong>First cut.</strong> One of the three core problems has a golden reference so far.</div>
+
+<!-- results:start -->
+<section>
+<h2>Results</h2>
+<h3><code>rsv2</code></h3>
+<div class="frame"><table><thead><tr><th>Sampler</th><th class="num">Runs</th><th>Agreement</th><th class="num">Steps</th><th class="num">Seconds</th><th class="num">Worst clade ESS / hour</th><th class="num">Median clade ESS / hour</th><th class="num">Lowest ESS / hour</th><th>Official</th></tr></thead>
+<tr><td>TargetedBeast operator schedule&nbsp;*</td><td class="num">4</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">340</td><td class="num">3,927</td><td class="num">21,001</td><td class="num">3,927</td><td>yes</td></tr>
+<tr><td>BEAST 2.8, BEAUti standard operators</td><td class="num">4</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">373</td><td class="num">2,091</td><td class="num">23,247</td><td class="num">2,091</td><td>yes</td></tr>
+</table></div>
+<p class="sub">Medians over each sampler's runs, best first. <a href="rsv2/index.html">The problem, its reference and every run</a>.</p>
+<p class="sub">* <strong>TargetedBeast operator schedule</strong>: an unofficial BEAST 2.8 port of TargetedBeast 2.2.0, not yet reviewed by its authors and set up as they document. Figures are provisional. <a href="https://github.com/nicfel/targetedbeast/pull/4">The port</a>.</p>
+</section>
+<!-- results:end -->
 
 <section>
 <h2>Core suite</h2>
@@ -63,21 +78,8 @@ a { color: var(--accent); }
 <tr><td><a href="shankarappa-p9/index.html"><code>shankarappa-p9</code></a></td><td class="num">117</td><td class="num">663</td><td>Hard posterior at the same size</td><td>Same model family as <code>rsv2</code></td><td><span class="pill warn">In progress</span></td></tr>
 <tr><td><a href="h3n2-ha-200/index.html"><code>h3n2-ha-200</code></a></td><td class="num">200</td><td class="num">1,734</td><td>Mid-sized; the TargetedBeast example analysis</td><td>HKY + gamma, strict clock, constant-size coalescent, dated tips</td><td><span class="pill bad">None yet</span></td></tr>
 </table></div>
-<p class="sub">The model of <code>rsv2</code> is exactly the file BEAUti 2.8 writes with its default priors. Its reference is built from eight independent chains of 12 million steps, four from each of the two samplers in the results below. Ten influenza A data sets of 191 to 709 taxa are held as candidates. They have data but are not scored.</p>
+<p class="sub">The model of <code>rsv2</code> is exactly the file BEAUti 2.8 writes with its default priors. Its reference is built from eight independent chains of 12 million steps, four from each of the two samplers in the results above. Ten influenza A data sets of 191 to 709 taxa are held as candidates. They have data but are not scored.</p>
 </section>
-
-<!-- results:start -->
-<section>
-<h2>Results</h2>
-<h3><code>rsv2</code></h3>
-<div class="frame"><table><thead><tr><th>Sampler</th><th class="num">Runs</th><th>Agreement</th><th class="num">Steps</th><th class="num">Seconds</th><th class="num">Worst clade ESS per hour</th><th class="num">Median clade ESS per hour</th><th class="num">Lowest ESS per hour</th><th>Official</th></tr></thead>
-<tr><td>TargetedBeast operator schedule *</td><td class="num">4</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">340</td><td class="num">3,927</td><td class="num">21,001</td><td class="num">3,927</td><td>yes</td></tr>
-<tr><td>BEAST 2.8, BEAUti standard operators</td><td class="num">4</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">373</td><td class="num">2,091</td><td class="num">23,247</td><td class="num">2,091</td><td>yes</td></tr>
-</table></div>
-<p class="sub">Medians over the runs of each sampler, ordered by the ranking figure. "Lowest ESS" is the smallest over every logged quantity and the worst clade. <a href="rsv2/index.html">The problem, its reference and every run</a>.</p>
-<p class="sub">* <strong>TargetedBeast operator schedule</strong>: TargetedBeast has no release for BEAST 2.8. These runs use an unofficial port of version 2.2.0 that its authors have not yet reviewed, set up as their documentation says: the unedited BEAUti file with the operator schedule switched to TargetedOperatorSchedule. The figures are provisional until the authors confirm the port. <a href="https://github.com/nicfel/targetedbeast/pull/4">The port</a>.</p>
-</section>
-<!-- results:end -->
 
 <section>
 <h2>What makes a reference golden</h2>

@@ -4,7 +4,7 @@
  },
  "TargetedBeast schedule (BEAST 2.8 port)": {
   "title": "TargetedBeast operator schedule",
-  "note": "TargetedBeast has no release for BEAST 2.8. These runs use an unofficial port of version 2.2.0 that its authors have not yet reviewed, set up as their documentation says: the unedited BEAUti file with the operator schedule switched to TargetedOperatorSchedule. The figures are provisional until the authors confirm the port.",
+  "note": "an unofficial BEAST 2.8 port of TargetedBeast 2.2.0, not yet reviewed by its authors and set up as they document. Figures are provisional.",
   "link": "https://github.com/nicfel/targetedbeast/pull/4",
   "link_text": "The port"
  }
