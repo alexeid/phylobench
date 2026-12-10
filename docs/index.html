@@ -71,8 +71,8 @@ a { color: var(--accent); }
 <h2>Results</h2>
 <h3><code>rsv2</code></h3>
 <div class="frame"><table><thead><tr><th>Sampler</th><th class="num">Runs</th><th>Agreement</th><th class="num">Steps</th><th class="num">Seconds</th><th class="num">Worst clade ESS per hour</th><th class="num">Median clade ESS per hour</th><th class="num">Lowest ESS per hour</th><th>Official</th></tr></thead>
-<tr><td>TargetedBeast operator schedule *</td><td class="num">4</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">340</td><td class="num">3,927</td><td class="num">19,228</td><td class="num">3,927</td><td>yes</td></tr>
-<tr><td>BEAST 2.8, BEAUti standard operators</td><td class="num">4</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">373</td><td class="num">2,091</td><td class="num">24,551</td><td class="num">2,091</td><td>yes</td></tr>
+<tr><td>TargetedBeast operator schedule *</td><td class="num">4</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">340</td><td class="num">3,927</td><td class="num">21,001</td><td class="num">3,927</td><td>yes</td></tr>
+<tr><td>BEAST 2.8, BEAUti standard operators</td><td class="num">4</td><td><span class="pill ok">Consistent with the reference</span></td><td class="num">5,000,000</td><td class="num">373</td><td class="num">2,091</td><td class="num">23,247</td><td class="num">2,091</td><td>yes</td></tr>
 </table></div>
 <p class="sub">Medians over the runs of each sampler, ordered by the ranking figure. "Lowest ESS" is the smallest over every logged quantity and the worst clade. <a href="rsv2/index.html">Every run, with its machine, software, operator mix and effective sample sizes</a>.</p>
 <p class="sub">* <strong>TargetedBeast operator schedule</strong>: TargetedBeast has no release for BEAST 2.8. These runs use an unofficial port of version 2.2.0 that its authors have not yet reviewed, set up as their documentation says: the unedited BEAUti file with the operator schedule switched to TargetedOperatorSchedule. The figures are provisional until the authors confirm the port. <a href="https://github.com/nicfel/targetedbeast/pull/4">The port</a>.</p>
@@ -86,7 +86,7 @@ a { color: var(--accent); }
 <thead><tr><th>Requirement</th><th>Rule</th></tr></thead>
 <tr><td>Independent runs</td><td>At least 4</td></tr>
 <tr><td>Different samplers</td><td>At least 2 samplers, with at least 2 runs each</td></tr>
-<tr><td>Every uncertain clade well sampled</td><td>Effective sample size at least 200 in every run, for every clade with frequency between 0.1 and 0.9</td></tr>
+<tr><td>Every uncertain clade well sampled</td><td>Effective sample size at least 200 in every run, for every clade with frequency between 0.05 and 0.95</td></tr>
 <tr><td>Clades agree between runs</td><td>For every such clade, the spread of its frequency between runs is no larger than its effective sample sizes allow</td></tr>
 <tr><td>Scalars agree between runs</td><td>The same test, applied to every logged parameter and statistic</td></tr>
 </table></div>

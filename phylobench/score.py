@@ -1,6 +1,8 @@
 """Score one run against a problem's reference posterior."""
 import numpy as np
 
+from . import reference as _reference
+
 from .ess import ess
 from .io import read_log, read_trees
 
@@ -51,7 +53,7 @@ def score(reference, log_path, trees_path, seconds=None, variable="likelihood"):
     if len(clade_sets) < 50:
         result["status"] = "fewer than 50 trees after burn-in"
         return result
-    target = {int(k, 16): v for k, v in reference["clades"].items() if 0.1 <= v["mean"] <= 0.9}
+    target = {int(k, 16): v for k, v in reference["clades"].items() if _reference.TARGET_LOW <= v["mean"] <= _reference.TARGET_HIGH}
     esses, zs, diffs = [], [], []
     for clade, r in target.items():
         indicator = np.array([clade in cs for cs in clade_sets], float)

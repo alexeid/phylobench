@@ -6,6 +6,8 @@ import numpy as np
 from .ess import ess
 from .io import read_log, read_trees
 
+# the uncertain clades: those whose reference frequency lies in this window are the ones scored
+TARGET_LOW, TARGET_HIGH = 0.05, 0.95
 GOLDEN_MIN_RUNS = 4
 GOLDEN_MIN_SAMPLERS = 2
 GOLDEN_MIN_ESS = 200.0      # smallest clade ESS, in every run
@@ -52,11 +54,11 @@ def build(runs, burnin=0.1, taxa=None, description="", samplers=None):
         values = np.array([f.get(c, 0.0) for f in freqs])
         if values.mean() >= MIN_FREQUENCY:
             clades[format(c, "x")] = {"mean": float(values.mean()), "sd": float(values.std(ddof=1)) if n > 1 else None}
-    mid = [v for v in clades.values() if 0.1 <= v["mean"] <= 0.9]
+    mid = [v for v in clades.values() if TARGET_LOW <= v["mean"] <= TARGET_HIGH]
 
     # Is this a golden reference? Every target clade must be well sampled in every run, and the spread of its frequency
     # between runs must be no larger than its effective sample sizes within runs allow.
-    targets = [int(k, 16) for k, v in clades.items() if 0.1 <= v["mean"] <= 0.9]
+    targets = [int(k, 16) for k, v in clades.items() if TARGET_LOW <= v["mean"] <= TARGET_HIGH]
     worst_ess = float("inf")
     failing = []
     limit = _chi2_quantile(n - 1, GOLDEN_FALSE_ALARM / max(1, len(targets))) if n > 1 else float("inf")
@@ -119,7 +121,8 @@ def build(runs, burnin=0.1, taxa=None, description="", samplers=None):
         "smallest_clade_ess_in_a_run": None if not targets else float(worst_ess),
         "clades_failing_agreement": failing,
         "agreement": {
-            "clades_between_0.1_and_0.9": len(mid),
+            "target_clades": len(mid),
+            "target_window": [TARGET_LOW, TARGET_HIGH],
             "mean_sd_of_clade_frequencies": float(np.mean([v["sd"] for v in mid])) if n > 1 and mid else None,
             "max_sd_of_clade_frequencies": float(np.max([v["sd"] for v in mid])) if n > 1 and mid else None,
         },

@@ -126,7 +126,7 @@ Check a submitted summary against the raw files (maintainers); a summary that ve
 | Measure | Definition |
 | --- | --- |
 | Burn-in | The first sample that starts ten consecutive samples with log likelihood inside the reference's central 99% range. Everything before it is discarded |
-| Target clades | Clades with reference frequency between 0.1 and 0.9 |
+| Target clades | Clades with reference frequency between 0.05 and 0.95 |
 | Correctness | For each target clade, the difference between the run's frequency and the reference's, divided by its standard error (from the reference's between-run spread and the run's own effective sample size). A run is consistent if the largest absolute value is at most 4.5 |
 | Clade ESS | Effective sample size of each target clade's presence indicator after burn-in: worst, 10th percentile, median. A clade that never changes state in a run gets 1 |
 | Rate | Worst clade ESS per hour of the whole run, burn-in included |

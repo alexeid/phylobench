@@ -60,13 +60,12 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <tr><td>Burn-in</td><td>39,000 steps</td></tr>
 <tr><td>Official score</td><td>yes</td></tr>
 <tr><td>Checked after the run</td><td>calibration time of the same machine and software stack attached after the run; source &#x27;phylobench&#x27;: commit 16eb1b026c was pushed after the run started</td></tr>
-<tr><td>Agreement with the reference</td><td>largest clade z score 2.5; largest frequency difference 0.044 over 116 clades</td></tr>
+<tr><td>Agreement with the reference</td><td>largest clade z score 2.5; largest frequency difference 0.044 over 172 clades</td></tr>
 </table></div></section>
 <section><h2>Source code</h2><p class="sub">The release or commit of each checkout when the run started.</p><div class="frame"><table><thead><tr><th>Code</th><th>Release or commit</th><th>Note</th></tr></thead>
 <tr><td>phylobench</td><td><a href="https://github.com/alexeid/phylobench/commit/16eb1b026c1b0c9270a117dde79d228083ec1ce0">16eb1b026c1b</a></td><td></td></tr>
 </table></div></section>
 <section><h2>Machine and software</h2><div class="frame"><table><thead><tr><th>Item</th><th>Value</th></tr></thead>
-<tr><td>Calibration seconds</td><td>60.518</td></tr>
 <tr><td>Date</td><td>2026-12-11</td></tr>
 <tr><td>Hardware</td><td>Apple M5 Pro (arm64), Darwin 25.6.0</td></tr>
 <tr><td>Hardware details</td><td>{&quot;architecture&quot;: &quot;arm64&quot;, &quot;cpu&quot;: &quot;Apple M5 Pro&quot;, &quot;logical_cores&quot;: 18, &quot;os&quot;: &quot;Darwin 25.6.0&quot;}</td></tr>
@@ -88,10 +87,11 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <tr><td>Starting tree</td><td>as in the XML</td></tr>
 <tr><td>Threads</td><td>1</td></tr>
 <tr><td>Xml sha256</td><td>2fa2e1078cd7b26a1d585dcad1c1f9d5d01952f8b5cdcb972024b5e2d9fda4b3</td></tr>
+<tr><td>Calibration seconds</td><td>60.518</td></tr>
 </table></div></section>
 <section><h2>Effective sample size</h2><p class="sub">After burn-in, lowest first. Rates use the whole run, burn-in included. z compares the mean with the reference.</p><div class="frame"><table><thead><tr><th>Quantity</th><th class="num">ESS</th><th class="num">ESS per million steps</th><th class="num">ESS per minute</th><th class="num">Mean</th><th class="num">z</th></tr></thead>
 <tr><td>Clades: worst</td><td class="num">171</td><td class="num">34.2</td><td class="num">27.3</td><td class="num"></td><td class="num"></td></tr>
-<tr><td>Clades: 10th percentile</td><td class="num">1,227</td><td class="num">245.5</td><td class="num">195.7</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Clades: 10th percentile</td><td class="num">1,358</td><td class="num">271.6</td><td class="num">216.6</td><td class="num"></td><td class="num"></td></tr>
 <tr><td>kappa</td><td class="num">1,517</td><td class="num">303.5</td><td class="num">242.0</td><td class="num">11.9377</td><td class="num">-0.0</td></tr>
 <tr><td>CoalescentConstant</td><td class="num">1,618</td><td class="num">323.7</td><td class="num">258.0</td><td class="num">-585.1</td><td class="num">1.5</td></tr>
 <tr><td>prior</td><td class="num">1,630</td><td class="num">325.9</td><td class="num">259.8</td><td class="num">-592.126</td><td class="num">1.5</td></tr>
@@ -104,9 +104,9 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <tr><td>freqParameter.1</td><td class="num">2,158</td><td class="num">431.7</td><td class="num">344.2</td><td class="num">0.386198</td><td class="num">-0.2</td></tr>
 <tr><td>freqParameter.4</td><td class="num">2,284</td><td class="num">456.8</td><td class="num">364.2</td><td class="num">0.176595</td><td class="num">0.6</td></tr>
 <tr><td>popSize</td><td class="num">2,355</td><td class="num">471.0</td><td class="num">375.5</td><td class="num">35.8158</td><td class="num">-1.1</td></tr>
+<tr><td>Clades: median</td><td class="num">2,457</td><td class="num">491.4</td><td class="num">391.8</td><td class="num"></td><td class="num"></td></tr>
 <tr><td>freqParameter.3</td><td class="num">2,463</td><td class="num">492.7</td><td class="num">392.8</td><td class="num">0.0822896</td><td class="num">-1.3</td></tr>
 <tr><td>freqParameter.2</td><td class="num">2,518</td><td class="num">503.6</td><td class="num">401.5</td><td class="num">0.354917</td><td class="num">0.4</td></tr>
-<tr><td>Clades: median</td><td class="num">2,557</td><td class="num">511.4</td><td class="num">407.7</td><td class="num"></td><td class="num"></td></tr>
 <tr><td>clockRate</td><td class="num">2,804</td><td class="num">560.9</td><td class="num">447.1</td><td class="num">0.00243118</td><td class="num">1.5</td></tr>
 </table></div></section>
 <section><h2>Operator mix</h2><p class="sub">As reported by the program at the end of the run.</p><div class="frame"><table><thead><tr><th>Operator</th><th class="num">Share of steps</th><th class="num">Final tuning</th><th class="num">Accepted</th><th class="num">Rejected</th><th class="num">Acceptance</th></tr></thead>

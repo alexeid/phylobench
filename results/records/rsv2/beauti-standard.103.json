@@ -6,13 +6,13 @@
  "burnin_steps": 36000.0,
  "burnin_variable": "likelihood",
  "clades": {
-  "count": 116,
-  "ess_median": 2545.242207706803,
-  "ess_p10": 1139.4604890548053,
+  "count": 172,
+  "ess_median": 2433.8338237763137,
+  "ess_p10": 1243.639543373235,
   "ess_worst": 211.11782520582227,
   "max_abs_frequency_difference": 0.02775868778170021,
   "max_abs_z": 3.2563004774391224,
-  "rms_frequency_difference": 0.009014196252493762
+  "rms_frequency_difference": 0.008236336422610329
  },
  "manifest": {
   "calibration_seconds": 60.518,
@@ -201,8 +201,8 @@
   }
  ],
  "per_hour": {
-  "clade_ess_median": 24805.54849574023,
-  "clade_ess_p10": 11105.01088448271,
+  "clade_ess_median": 23719.779109215055,
+  "clade_ess_p10": 12120.324309787125,
   "clade_ess_worst": 2057.5226340351073
  },
  "scalars": {

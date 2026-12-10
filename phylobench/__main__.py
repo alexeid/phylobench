@@ -149,7 +149,7 @@ def main():
         ref.write(reference, path)
         a = reference["agreement"]
         print(f"{path}: {reference['runs']} runs, {len(reference['clades'])} clades, "
-              f"{a['clades_between_0.1_and_0.9']} between 0.1 and 0.9, "
+              f"{a['target_clades']} between {a['target_window'][0]} and {a['target_window'][1]}, "
               f"sd of their frequencies between runs: mean {a['mean_sd_of_clade_frequencies']:.4f}, "
               f"max {a['max_sd_of_clade_frequencies']:.4f}")
         print("golden reference" if reference["golden"] else "NOT a golden reference: " + "; ".join(reference["not_golden_because"]))
