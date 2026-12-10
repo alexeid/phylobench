@@ -48,6 +48,20 @@ Score runs against it (name, trace log, tree file, wall-clock seconds):
 | Clade ESS | Effective sample size of each target clade's presence indicator after burn-in: worst, 10th percentile, median. A clade that never changes state in a run gets 1 |
 | Rate | Worst clade ESS per hour of the whole run, burn-in included |
 
+## Protocol for official scores
+
+A score is official only if the run comes with a manifest (JSON, passed with `--manifest NAME FILE`) that meets these
+rules. Anything else is scored and shown, but marked as not official.
+
+| Rule | Requirement |
+| --- | --- |
+| Likelihood | Computed with the BEAGLE library; the manifest names the resource (for example `beagle-cpu-sse`) and its version |
+| Threads | One thread per chain |
+| Manifest fields | `program`, `program_version`, `likelihood`, `likelihood_version`, `threads`, `hardware`, `starting_tree`, `seed` |
+| Starting tree | Stated: `random`, or the method used to build it |
+
+Every score in `results/` so far was made with BEAST's Java likelihood and has no manifest, so none is official.
+
 ## Known weaknesses
 
 | Issue | Consequence |

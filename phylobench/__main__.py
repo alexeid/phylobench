@@ -4,6 +4,7 @@ import os
 
 from . import reference as ref
 from .score import score
+from . import manifest as man
 
 
 def main():
@@ -17,6 +18,7 @@ def main():
     s = sub.add_parser("score", help="score runs against a problem's reference")
     s.add_argument("--problem", required=True)
     s.add_argument("--run", action="append", nargs=4, metavar=("NAME", "LOG", "TREES", "SECONDS"), required=True)
+    s.add_argument("--manifest", action="append", nargs=2, metavar=("NAME", "FILE"), default=[], help="run manifest for an entry")
     s.add_argument("--json", help="write the full results to this file")
     args = parser.parse_args()
 
@@ -32,13 +34,17 @@ def main():
         return
     reference = ref.load(path)
     results = {}
-    header = ("entry", "status", "burn-in steps", "clade ESS worst", "p10", "median", "max |z|", "worst per hour", "seconds")
+    manifests = dict(args.manifest)
+    header = ("entry", "official", "status", "burn-in steps", "clade ESS worst", "p10", "median", "max |z|", "worst per hour", "seconds")
     rows = []
     for name, log, trees, seconds in args.run:
         res = score(reference, log, trees, float(seconds))
+        reasons = man.check(man.load(manifests[name])) if name in manifests else ["no manifest"]
+        res["official"] = not reasons
+        res["not_official_because"] = reasons
         results[name] = res
         c = res.get("clades")
-        rows.append((name, res["status"], "-" if res["burnin_steps"] is None else f"{res['burnin_steps']:.0f}",
+        rows.append((name, "yes" if res["official"] else "no", res["status"], "-" if res["burnin_steps"] is None else f"{res['burnin_steps']:.0f}",
                      *(("-",) * 4 if c is None else (f"{c['ess_worst']:.0f}", f"{c['ess_p10']:.0f}", f"{c['ess_median']:.0f}", f"{c['max_abs_z']:.1f}")),
                      "-" if "per_hour" not in res else f"{res['per_hour']['clade_ess_worst']:.0f}", f"{float(seconds):.0f}"))
     widths = [max(len(str(x[k])) for x in [header] + rows) for k in range(len(header))]
