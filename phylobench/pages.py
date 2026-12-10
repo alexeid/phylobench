@@ -151,9 +151,10 @@ def render_run(rec, problem, style):
         where = f' Files: <a href="{esc(sub["files_url"])}">{esc(sub["files_url"])}</a>.' if sub.get("files_url") else ""
         who = sub.get("submitter") or {}
         if who.get("name"):
-            name = f'<a href="{esc(who["link"])}">{esc(who["name"])}</a>' if str(who.get("link", "")).startswith(("https://", "http://")) else esc(who["name"])
-            summary.append(("Submitted by", name + (f', {esc(who["affiliation"])}' if who.get("affiliation") else "")))
+            summary.append(("Submitted by", _person(who) + (f', {esc(who["affiliation"])}' if who.get("affiliation") else "")))
         summary.append(("Submitted run", esc(sub.get("verification", "")) + where))
+    if not sub and MAINTAINER.get("name"):
+        summary.append(("Run by", _person(MAINTAINER) + " (benchmark maintainer)"))
     if rec.get("bookkeeping_notes"):
         summary.append(("Checked after the run", esc("; ".join(rec["bookkeeping_notes"]))))
     if low is not None:
@@ -217,13 +218,21 @@ def render_run(rec, problem, style):
     return _page(f"{rec['name']} on {problem}", body, style, up)
 
 
+# who runs the benchmark's own entries: {"name", "link"}, set from site.json when the site is built
+MAINTAINER = {}
+
+
+def _person(who):
+    name = html.escape(who.get("name") or "unnamed")
+    return f'<a href="{html.escape(who["link"])}">{name}</a>' if str(who.get("link", "")).startswith(("https://", "http://")) else name
+
+
 def _run_by(rec):
-    """Who ran it, for the runs table: the submitter and whether the run was verified, or the maintainers."""
+    """Who ran it, for the runs table: the submitter and whether the run was verified, or the maintainer."""
     sub = rec.get("submission")
     if not sub:
-        return "maintainers"
-    name = html.escape((sub.get("submitter") or {}).get("name") or "unnamed")
-    return f'{name} <span class="sub">({html.escape(sub.get("verification", "self-reported").split(":")[0])})</span>'
+        return _person(MAINTAINER) if MAINTAINER.get("name") else "maintainers"
+    return f'{_person(sub.get("submitter") or {})} <span class="sub">({html.escape(sub.get("verification", "self-reported").split(":")[0])})</span>'
 
 
 def render_index(problem, records, style):

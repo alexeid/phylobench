@@ -129,6 +129,8 @@ def main():
         raise SystemExit(1 if problems else 0)
     if args.command == "site":
         notes = json.load(open(args.samplers)) if os.path.isfile(args.samplers) else {}
+        if os.path.isfile("site.json"):
+            pages.MAINTAINER = json.load(open("site.json")).get("maintainer") or {}
         style = re.search(r"<style>(.*?)</style>", open(os.path.join(args.docs, "index.html")).read(), re.S).group(1)
         blocks = []
         for problem_dir in args.problem:
