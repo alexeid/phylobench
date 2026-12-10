@@ -73,6 +73,18 @@ class Basic(unittest.TestCase):
             self.assertFalse(mixed["golden"])
             self.assertTrue(any("differ between runs" in r for r in mixed["not_golden_because"]))
 
+    def test_operator_table(self):
+        from phylobench import pages
+        text = ("Operator                              Tuning    #accept    #reject      Pr(m)  Pr(acc|m)\n"
+                "ScaleOperator(KappaScaler.s:x)       0.62545       3732       9194    0.00128    0.28872 \n"
+                "pkg.GibbsPopSize(PopSizeGibbs.t:x)         -     383700          0    0.03831    1.00000 \n"
+                "\n     Tuning: ...\nTotal calculation time: 914.236 seconds\n")
+        ops = pages.parse_operators(text)
+        self.assertEqual(2, len(ops))
+        self.assertEqual(3732, ops[0]["accepted"])
+        self.assertIsNone(ops[1]["tuning"])
+        self.assertAlmostEqual(914.236, pages.seconds_from(text))
+
     def test_manifest_protocol(self):
         from phylobench.manifest import check
         good = {"program": "BEAST", "program_version": "2.8.0", "likelihood": "beagle-cpu-sse", "likelihood_version": "4.0",

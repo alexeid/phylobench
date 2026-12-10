@@ -5,6 +5,7 @@ import os
 from . import reference as ref
 from .score import score
 from . import manifest as man
+from . import pages
 
 
 def main():
@@ -21,6 +22,13 @@ def main():
     s.add_argument("--run", action="append", nargs=4, metavar=("NAME", "LOG", "TREES", "SECONDS"), required=True)
     s.add_argument("--manifest", action="append", nargs=2, metavar=("NAME", "FILE"), default=[], help="run manifest for an entry")
     s.add_argument("--json", help="write the full results to this file")
+    g = sub.add_parser("pages", help="score runs, keep a record of each, and write one page per run plus an index")
+    g.add_argument("--problem", required=True)
+    g.add_argument("--run", action="append", nargs=6, default=[], metavar=("NAME", "LOG", "TREES", "SCREEN_OUTPUT", "MANIFEST", "XML"),
+                   help="a run to score and record; without any, pages are rebuilt from the records already kept")
+    g.add_argument("--records", required=True, help="directory of run records (one JSON file per run)")
+    g.add_argument("--out", required=True, help="directory to write the pages to")
+    g.add_argument("--style", default=os.path.join("docs", "index.html"), help="page to take the stylesheet from")
     args = parser.parse_args()
 
     path = os.path.join(args.problem, "reference.json")
@@ -34,6 +42,21 @@ def main():
               f"sd of their frequencies between runs: mean {a['mean_sd_of_clade_frequencies']:.4f}, "
               f"max {a['max_sd_of_clade_frequencies']:.4f}")
         print("golden reference" if reference["golden"] else "NOT a golden reference: " + "; ".join(reference["not_golden_because"]))
+        return
+    if args.command == "pages":
+        import glob, re
+        os.makedirs(args.records, exist_ok=True)
+        if args.run:
+            reference = ref.load(path)
+        for name, log, trees, out, manifest, xml in args.run:
+            rec = pages.record(reference, name, log, trees, out, manifest, xml)
+            with open(os.path.join(args.records, name + ".json"), "w") as f:
+                json.dump(rec, f, indent=1, sort_keys=True)
+                f.write("\n")
+        records = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(args.records, "*.json")))]
+        style = re.search(r"<style>(.*?)</style>", open(args.style).read(), re.S).group(1)
+        pages.write_pages(os.path.basename(os.path.normpath(args.problem)), records, args.out, style)
+        print(f"{len(records)} run pages and an index written to {args.out}")
         return
     reference = ref.load(path)
     results = {}

@@ -1,0 +1,183 @@
+"""One page for every scored run, with everything needed to judge and repeat it, and an index of runs for each problem."""
+import html
+import json
+import os
+import re
+import xml.etree.ElementTree as ET
+
+from . import manifest as man
+from .score import score
+
+
+def parse_operators(screen_output):
+    """The operator table BEAST prints at the end of a run: name, tuning, accepted, rejected, share of steps, acceptance."""
+    rows, inside = [], False
+    for line in screen_output.splitlines():
+        if line.startswith("Operator") and "Tuning" in line and "#accept" in line:
+            inside = True
+            continue
+        if inside:
+            m = re.match(r"^(.*?)\s+(-|[0-9.eE+-]+)\s+(\d+)\s+(\d+)\s+([0-9.]+)\s+([0-9.]+)\s*(.*)$", line)
+            if not m:
+                if rows:
+                    break
+                continue
+            rows.append({"operator": m.group(1).strip(), "tuning": None if m.group(2) == "-" else float(m.group(2)),
+                         "accepted": int(m.group(3)), "rejected": int(m.group(4)), "share": float(m.group(5)),
+                         "acceptance": float(m.group(6)), "note": m.group(7).strip()})
+    return rows
+
+
+def seconds_from(screen_output):
+    m = re.search(r"Total calculation time: ([0-9.]+) seconds", screen_output)
+    return float(m.group(1)) if m else None
+
+
+def operator_xml(xml_text):
+    """The operator elements of a BEAST XML, as text."""
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return []
+    return [ET.tostring(e, encoding="unicode").strip() for e in root.iter("operator") if e.get("idref") is None]
+
+
+def record(reference, name, log, trees, screen_output_path, manifest_path, xml_path=None):
+    text = open(screen_output_path, errors="replace").read()
+    seconds = seconds_from(text)
+    result = score(reference, log, trees, seconds)
+    manifest = man.load(manifest_path)
+    reasons = man.check(manifest)
+    result.update({"name": name, "manifest": manifest, "official": not reasons, "not_official_because": reasons,
+                   "operators": parse_operators(text),
+                   "operator_xml": operator_xml(open(xml_path).read()) if xml_path else []})
+    return result
+
+
+def _rates(value, steps, seconds):
+    per_million = value / (steps / 1e6)
+    per_minute = None if not seconds else value / (seconds / 60.0)
+    return per_million, per_minute
+
+
+def _n(x, digits=0):
+    return "n/a" if x is None else f"{x:,.{digits}f}"
+
+
+def _table(header, rows, numeric):
+    cls = lambda k: ' class="num"' if k in numeric else ""
+    out = '<div class="frame"><table><thead><tr>' + "".join(f"<th{cls(k)}>{h}</th>" for k, h in enumerate(header)) + "</tr></thead>\n"
+    for row in rows:
+        out += "<tr>" + "".join(f"<td{cls(k)}>{v}</td>" for k, v in enumerate(row)) + "</tr>\n"
+    return out + "</table></div>"
+
+
+def _pill(status):
+    kind = "ok" if status == "consistent with the reference" else "bad"
+    return f'<span class="pill {kind}">{html.escape(status[0].upper() + status[1:])}</span>'
+
+
+def _page(title, body, style, up):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<style>{style}
+pre {{ margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: pre; }}
+.crumbs {{ font-size: 0.9rem; color: var(--muted); }} a {{ color: var(--accent); }}
+.low td {{ font-weight: 600; }}
+</style>
+</head>
+<body>
+<main>
+<div class="crumbs">{up}</div>
+{body}
+</main>
+</body>
+</html>
+"""
+
+
+def lowest(rec):
+    """(name, ESS) of the worst-mixing quantity of a run: any logged scalar, or the worst clade."""
+    items = [(k, v["ess"]) for k, v in rec.get("scalars", {}).items() if v["ess"] == v["ess"]]
+    if "clades" in rec:
+        items.append(("worst clade", rec["clades"]["ess_worst"]))
+    return min(items, key=lambda kv: kv[1]) if items else (None, None)
+
+
+def render_run(rec, problem, style):
+    m, steps, seconds = rec["manifest"], rec["steps"], rec["seconds"]
+    esc = lambda x: html.escape(str(x))
+    body = f'<header><h1>{esc(rec["name"])}</h1><p>Run of <code>{esc(m.get("sampler", "unnamed sampler"))}</code> on <code>{esc(problem)}</code>. {_pill(rec["status"])}</p></header>\n'
+
+    low_name, low = lowest(rec)
+    summary = [("Steps", _n(steps)), ("Wall-clock time", f"{_n(seconds)} s" if seconds else "n/a"),
+               ("Time per step", f"{_n(seconds / steps * 1e6, 1)} microseconds" if seconds else "n/a"),
+               ("Burn-in", "never reached the reference range" if rec["burnin_steps"] is None else f"{_n(rec['burnin_steps'])} steps"),
+               ("Official score", "yes" if rec["official"] else "no: " + esc("; ".join(rec["not_official_because"])))]
+    if low is not None:
+        pm, pmin = _rates(low, steps, seconds)
+        summary.insert(0, ("Lowest ESS of anything logged", f"{_n(low)} ({esc(low_name)}): {_n(pm, 1)} per million steps, {_n(pmin, 1)} per minute"))
+    if "clades" in rec:
+        c = rec["clades"]
+        summary.append(("Agreement with the reference", f"largest clade z score {c['max_abs_z']:.1f}; largest frequency difference {c['max_abs_frequency_difference']:.3f} over {c['count']} clades"))
+    body += "<section><h2>Summary</h2>" + _table(("", ""), summary, ()) + "</section>\n"
+
+    machine = [(k.replace("_", " ").capitalize(), esc(json.dumps(v) if isinstance(v, (dict, list)) else v)) for k, v in m.items() if k != "operators"]
+    body += "<section><h2>Machine and software</h2>" + _table(("Item", "Value"), machine, ()) + "</section>\n"
+
+    if "scalars" in rec:
+        rows = []
+        if "clades" in rec:
+            c = rec["clades"]
+            for label, key in (("Clades: worst", "ess_worst"), ("Clades: 10th percentile", "ess_p10"), ("Clades: median", "ess_median")):
+                rows.append((label, c[key], None, None))
+        for k, v in rec["scalars"].items():
+            if v["ess"] == v["ess"]:
+                rows.append((k, v["ess"], v["mean"], v.get("z")))
+        rows.sort(key=lambda r: r[1])
+        cells = []
+        for label, e, mean, z in rows:
+            pm, pmin = _rates(e, steps, seconds)
+            cells.append((esc(label), _n(e), _n(pm, 1), _n(pmin, 1), "" if mean is None else f"{mean:.6g}", "" if z is None else f"{z:.1f}"))
+        body += ("<section><h2>Effective sample size</h2><p class=\"sub\">After burn-in, lowest first. Rates use the whole run, burn-in included. "
+                 "z compares the mean with the reference.</p>"
+                 + _table(("Quantity", "ESS", "ESS per million steps", "ESS per minute", "Mean", "z"), cells, (1, 2, 3, 4, 5)) + "</section>\n")
+
+    if rec["operators"]:
+        cells = [(esc(o["operator"]), f"{100 * o['share']:.3f}%", "" if o["tuning"] is None else f"{o['tuning']:.5g}",
+                  _n(o["accepted"]), _n(o["rejected"]), f"{100 * o['acceptance']:.1f}%") for o in sorted(rec["operators"], key=lambda o: -o["share"])]
+        body += ("<section><h2>Operator mix</h2><p class=\"sub\">As reported by the program at the end of the run.</p>"
+                 + _table(("Operator", "Share of steps", "Final tuning", "Accepted", "Rejected", "Acceptance"), cells, (1, 2, 3, 4, 5)) + "</section>\n")
+    if rec["operator_xml"]:
+        body += ("<section><h2>Operator configuration</h2><p class=\"sub\">The operator elements of the submitted XML, unchanged.</p>"
+                 '<div class="frame"><pre>' + esc("\n".join(rec["operator_xml"])) + "</pre></div></section>\n")
+    up = f'<a href="index.html">All runs on {esc(problem)}</a>'
+    return _page(f"{rec['name']} on {problem}", body, style, up)
+
+
+def render_index(problem, records, style):
+    esc = lambda x: html.escape(str(x))
+    rows = []
+    for rec in sorted(records, key=lambda r: -((lowest(r)[1] or 0) / (r["seconds"] or 1e30))):
+        low_name, low = lowest(rec)
+        pm, pmin = (None, None) if low is None else _rates(low, rec["steps"], rec["seconds"])
+        rows.append((f'<a href="{esc(rec["name"])}.html">{esc(rec["name"])}</a>', esc(rec["manifest"].get("sampler", "")), _pill(rec["status"]),
+                     _n(rec["steps"]), _n(low), esc(low_name or ""), _n(pm, 1), _n(pmin, 1), "yes" if rec["official"] else "no"))
+    body = (f"<header><h1>Runs on <code>{esc(problem)}</code></h1><p>Each run links to a page with the machine, the effective sample size of every "
+            "logged quantity and the exact operator mix. Ordered by lowest ESS per minute.</p></header>\n<section>"
+            + _table(("Run", "Sampler", "Agreement", "Steps", "Lowest ESS", "Of", "Per million steps", "Per minute", "Official"), rows, (3, 4, 6, 7))
+            + "</section>")
+    return _page(f"Runs on {problem}", body, style, "phylobench")
+
+
+def write_pages(problem, records, out_dir, style):
+    os.makedirs(out_dir, exist_ok=True)
+    for rec in records:
+        with open(os.path.join(out_dir, rec["name"] + ".html"), "w") as f:
+            f.write(render_run(rec, problem, style))
+    with open(os.path.join(out_dir, "index.html"), "w") as f:
+        f.write(render_index(problem, records, style))

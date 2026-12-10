@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mix.24 on rsv2</title>
+<style>
+:root {
+  /* layout: one reading column, wide tables scroll inside their own frame */
+  --paper: #f4f6f5; --panel: #ffffff; --ink: #17232b; --muted: #5a6b73; --rule: #d5dcdb;
+  --accent: #0d6b6e; --ok: #1f7a4a; --ok-bg: #e2f1e8; --bad: #a33a2b; --bad-bg: #f6e4e0; --warn: #8a6100; --warn-bg: #f6ecd2;
+  --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+main { max-width: 980px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
+header h1 { font: 500 2.4rem/1.1 var(--display); margin: 0 0 10px; letter-spacing: -0.01em; }
+header p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 1.05rem; }
+.notice { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 12px 16px; max-width: 70ch; }
+.notice strong { color: var(--warn); }
+section { display: flex; flex-direction: column; gap: 14px; }
+h2 { font: 500 1.45rem/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--body); margin: 8px 0 0; }
+p { margin: 0; max-width: 68ch; }
+.sub { color: var(--muted); }
+.frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strong { font-weight: 500; color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.9em; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
+.ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+
+pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: pre; }
+.crumbs { font-size: 0.9rem; color: var(--muted); } a { color: var(--accent); }
+.low td { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<div class="crumbs"><a href="index.html">All runs on rsv2</a></div>
+<header><h1>mix.24</h1><p>Run of <code>beast-legacy-schedule</code> on <code>rsv2</code>. <span class="pill ok">Consistent with the reference</span></p></header>
+<section><h2>Summary</h2><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Lowest ESS of anything logged</td><td>703 (worst clade): 28.1 per million steps, 21.3 per minute</td></tr>
+<tr><td>Steps</td><td>25,000,000</td></tr>
+<tr><td>Wall-clock time</td><td>1,980 s</td></tr>
+<tr><td>Time per step</td><td>79.2 microseconds</td></tr>
+<tr><td>Burn-in</td><td>128,000 steps</td></tr>
+<tr><td>Official score</td><td>yes</td></tr>
+<tr><td>Agreement with the reference</td><td>largest clade z score 2.4; largest frequency difference 0.012 over 115 clades</td></tr>
+</table></div></section>
+<section><h2>Machine and software</h2><div class="frame"><table><thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tr><td>Hardware</td><td>Apple M5 Pro laptop, four chains at a time alongside other work; times not for comparison</td></tr>
+<tr><td>Likelihood</td><td>beagle-cpu-sse</td></tr>
+<tr><td>Likelihood version</td><td>4.0.0 (PRE-RELEASE), CPU (arm64), double precision</td></tr>
+<tr><td>Log every</td><td>1000</td></tr>
+<tr><td>Packages</td><td>{}</td></tr>
+<tr><td>Program</td><td>BEAST</td></tr>
+<tr><td>Program version</td><td>2.8.0-rc4</td></tr>
+<tr><td>Sampler</td><td>beast-legacy-schedule</td></tr>
+<tr><td>Seed</td><td>24</td></tr>
+<tr><td>Starting tree</td><td>random</td></tr>
+<tr><td>Steps</td><td>25000000</td></tr>
+<tr><td>Threads</td><td>1</td></tr>
+</table></div></section>
+<section><h2>Effective sample size</h2><p class="sub">After burn-in, lowest first. Rates use the whole run, burn-in included. z compares the mean with the reference.</p><div class="frame"><table><thead><tr><th>Quantity</th><th class="num">ESS</th><th class="num">ESS per million steps</th><th class="num">ESS per minute</th><th class="num">Mean</th><th class="num">z</th></tr></thead>
+<tr><td>Clades: worst</td><td class="num">703</td><td class="num">28.1</td><td class="num">21.3</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>freqParameter.2</td><td class="num">1,451</td><td class="num">58.1</td><td class="num">44.0</td><td class="num">0.355555</td><td class="num">0.5</td></tr>
+<tr><td>freqParameter.1</td><td class="num">1,459</td><td class="num">58.4</td><td class="num">44.2</td><td class="num">0.387852</td><td class="num">0.0</td></tr>
+<tr><td>freqParameter.4</td><td class="num">1,829</td><td class="num">73.2</td><td class="num">55.4</td><td class="num">0.175454</td><td class="num">-0.6</td></tr>
+<tr><td>freqParameter.3</td><td class="num">2,117</td><td class="num">84.7</td><td class="num">64.2</td><td class="num">0.0811381</td><td class="num">-0.6</td></tr>
+<tr><td>kappa</td><td class="num">3,859</td><td class="num">154.3</td><td class="num">117.0</td><td class="num">12.0053</td><td class="num">0.1</td></tr>
+<tr><td>gammaShape</td><td class="num">4,398</td><td class="num">175.9</td><td class="num">133.3</td><td class="num">0.933402</td><td class="num">0.1</td></tr>
+<tr><td>Clades: 10th percentile</td><td class="num">5,904</td><td class="num">236.1</td><td class="num">178.9</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>likelihood</td><td class="num">6,495</td><td class="num">259.8</td><td class="num">196.9</td><td class="num">-5445.47</td><td class="num">-1.4</td></tr>
+<tr><td>treeLikelihood</td><td class="num">6,495</td><td class="num">259.8</td><td class="num">196.9</td><td class="num">-5445.47</td><td class="num">-1.4</td></tr>
+<tr><td>posterior</td><td class="num">7,655</td><td class="num">306.2</td><td class="num">232.0</td><td class="num">-6039.12</td><td class="num">-0.7</td></tr>
+<tr><td>CoalescentConstant</td><td class="num">7,908</td><td class="num">316.3</td><td class="num">239.7</td><td class="num">-584.824</td><td class="num">0.5</td></tr>
+<tr><td>prior</td><td class="num">7,920</td><td class="num">316.8</td><td class="num">240.0</td><td class="num">-593.654</td><td class="num">0.5</td></tr>
+<tr><td>Tree.treeLength</td><td class="num">8,257</td><td class="num">330.3</td><td class="num">250.3</td><td class="num">545.641</td><td class="num">-0.3</td></tr>
+<tr><td>Tree.height</td><td class="num">10,606</td><td class="num">424.2</td><td class="num">321.5</td><td class="num">56.0175</td><td class="num">0.2</td></tr>
+<tr><td>popSize</td><td class="num">11,690</td><td class="num">467.6</td><td class="num">354.3</td><td class="num">35.7717</td><td class="num">-0.3</td></tr>
+<tr><td>clockRate</td><td class="num">11,729</td><td class="num">469.2</td><td class="num">355.5</td><td class="num">0.00243918</td><td class="num">1.2</td></tr>
+<tr><td>Clades: median</td><td class="num">12,444</td><td class="num">497.8</td><td class="num">377.2</td><td class="num"></td><td class="num"></td></tr>
+</table></div></section>
+<section><h2>Operator mix</h2><p class="sub">As reported by the program at the end of the run.</p><div class="frame"><table><thead><tr><th>Operator</th><th class="num">Share of steps</th><th class="num">Final tuning</th><th class="num">Accepted</th><th class="num">Rejected</th><th class="num">Acceptance</th></tr></thead>
+<tr><td>Uniform(CoalescentConstantUniformOperator.t:RSV2)</td><td class="num">36.900%</td><td class="num"></td><td class="num">4,978,354</td><td class="num">4,248,178</td><td class="num">54.0%</td></tr>
+<tr><td>SubtreeSlide(CoalescentConstantSubtreeSlide.t:RSV2)</td><td class="num">18.450%</td><td class="num">1.767</td><td class="num">1,385,025</td><td class="num">3,229,520</td><td class="num">30.0%</td></tr>
+<tr><td>Exchange(CoalescentConstantNarrow.t:RSV2)</td><td class="num">18.450%</td><td class="num"></td><td class="num">1,196,234</td><td class="num">3,413,389</td><td class="num">26.0%</td></tr>
+<tr><td>ScaleOperator(StrictClockRateScaler.c:RSV2)</td><td class="num">3.690%</td><td class="num">0.76668</td><td class="num">276,929</td><td class="num">646,158</td><td class="num">30.0%</td></tr>
+<tr><td>beast.base.inference.operator.UpDownOperator(strictClockUpDownOperator.c:RSV2)</td><td class="num">3.690%</td><td class="num">0.79416</td><td class="num">211,058</td><td class="num">712,175</td><td class="num">22.9%</td></tr>
+<tr><td>ScaleOperator(CoalescentConstantTreeScaler.t:RSV2)</td><td class="num">3.690%</td><td class="num">0.83427</td><td class="num">237,532</td><td class="num">683,876</td><td class="num">25.8%</td></tr>
+<tr><td>ScaleOperator(CoalescentConstantTreeRootScaler.t:RSV2)</td><td class="num">3.690%</td><td class="num">0.86132</td><td class="num">242,088</td><td class="num">679,457</td><td class="num">26.3%</td></tr>
+<tr><td>Exchange(CoalescentConstantWide.t:RSV2)</td><td class="num">3.690%</td><td class="num"></td><td class="num">2,130</td><td class="num">919,211</td><td class="num">0.2%</td></tr>
+<tr><td>WilsonBalding(CoalescentConstantWilsonBalding.t:RSV2)</td><td class="num">3.690%</td><td class="num"></td><td class="num">5,001</td><td class="num">918,515</td><td class="num">0.5%</td></tr>
+<tr><td>ScaleOperator(PopSizeScaler.t:RSV2)</td><td class="num">3.690%</td><td class="num">0.64317</td><td class="num">283,243</td><td class="num">639,132</td><td class="num">30.7%</td></tr>
+<tr><td>ScaleOperator(KappaScaler.s:RSV2)</td><td class="num">0.123%</td><td class="num">0.61876</td><td class="num">8,880</td><td class="num">21,917</td><td class="num">28.8%</td></tr>
+<tr><td>ScaleOperator(gammaShapeScaler.s:RSV2)</td><td class="num">0.123%</td><td class="num">0.54694</td><td class="num">9,052</td><td class="num">22,031</td><td class="num">29.1%</td></tr>
+<tr><td>beast.base.inference.operator.DeltaExchangeOperator(FrequenciesExchanger.s:RSV2)</td><td class="num">0.123%</td><td class="num">0.07511</td><td class="num">11,380</td><td class="num">19,536</td><td class="num">36.8%</td></tr>
+</table></div></section>
+<section><h2>Operator configuration</h2><p class="sub">The operator elements of the submitted XML, unchanged.</p><div class="frame"><pre>&lt;operator id=&quot;StrictClockRateScaler.c:RSV2&quot; spec=&quot;ScaleOperator&quot; parameter=&quot;@clockRate.c:RSV2&quot; scaleFactor=&quot;0.75&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;strictClockUpDownOperator.c:RSV2&quot; spec=&quot;UpDownOperator&quot; scaleFactor=&quot;0.75&quot; weight=&quot;3.0&quot;&gt;
+        &lt;up idref=&quot;clockRate.c:RSV2&quot; /&gt;
+        &lt;down idref=&quot;Tree.t:RSV2&quot; /&gt;
+    &lt;/operator&gt;
+&lt;operator id=&quot;KappaScaler.s:RSV2&quot; spec=&quot;ScaleOperator&quot; parameter=&quot;@kappa.s:RSV2&quot; scaleFactor=&quot;0.5&quot; weight=&quot;0.1&quot; /&gt;
+&lt;operator id=&quot;gammaShapeScaler.s:RSV2&quot; spec=&quot;ScaleOperator&quot; parameter=&quot;@gammaShape.s:RSV2&quot; scaleFactor=&quot;0.5&quot; weight=&quot;0.1&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantTreeScaler.t:RSV2&quot; spec=&quot;ScaleOperator&quot; scaleFactor=&quot;0.5&quot; tree=&quot;@Tree.t:RSV2&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantTreeRootScaler.t:RSV2&quot; spec=&quot;ScaleOperator&quot; rootOnly=&quot;true&quot; scaleFactor=&quot;0.5&quot; tree=&quot;@Tree.t:RSV2&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantUniformOperator.t:RSV2&quot; spec=&quot;Uniform&quot; tree=&quot;@Tree.t:RSV2&quot; weight=&quot;30.0&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantSubtreeSlide.t:RSV2&quot; spec=&quot;SubtreeSlide&quot; tree=&quot;@Tree.t:RSV2&quot; weight=&quot;15.0&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantNarrow.t:RSV2&quot; spec=&quot;Exchange&quot; tree=&quot;@Tree.t:RSV2&quot; weight=&quot;15.0&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantWide.t:RSV2&quot; spec=&quot;Exchange&quot; isNarrow=&quot;false&quot; tree=&quot;@Tree.t:RSV2&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantWilsonBalding.t:RSV2&quot; spec=&quot;WilsonBalding&quot; tree=&quot;@Tree.t:RSV2&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;PopSizeScaler.t:RSV2&quot; spec=&quot;ScaleOperator&quot; parameter=&quot;@popSize.t:RSV2&quot; scaleFactor=&quot;0.75&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;FrequenciesExchanger.s:RSV2&quot; spec=&quot;DeltaExchangeOperator&quot; delta=&quot;0.01&quot; weight=&quot;0.1&quot;&gt;
+        &lt;parameter idref=&quot;freqParameter.s:RSV2&quot; /&gt;
+    &lt;/operator&gt;</pre></div></section>
+
+</main>
+</body>
+</html>

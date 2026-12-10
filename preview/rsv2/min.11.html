@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>min.11 on rsv2</title>
+<style>
+:root {
+  /* layout: one reading column, wide tables scroll inside their own frame */
+  --paper: #f4f6f5; --panel: #ffffff; --ink: #17232b; --muted: #5a6b73; --rule: #d5dcdb;
+  --accent: #0d6b6e; --ok: #1f7a4a; --ok-bg: #e2f1e8; --bad: #a33a2b; --bad-bg: #f6e4e0; --warn: #8a6100; --warn-bg: #f6ecd2;
+  --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+main { max-width: 980px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
+header h1 { font: 500 2.4rem/1.1 var(--display); margin: 0 0 10px; letter-spacing: -0.01em; }
+header p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 1.05rem; }
+.notice { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 12px 16px; max-width: 70ch; }
+.notice strong { color: var(--warn); }
+section { display: flex; flex-direction: column; gap: 14px; }
+h2 { font: 500 1.45rem/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--body); margin: 8px 0 0; }
+p { margin: 0; max-width: 68ch; }
+.sub { color: var(--muted); }
+.frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strong { font-weight: 500; color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.9em; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
+.ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+
+pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: pre; }
+.crumbs { font-size: 0.9rem; color: var(--muted); } a { color: var(--accent); }
+.low td { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<div class="crumbs"><a href="index.html">All runs on rsv2</a></div>
+<header><h1>min.11</h1><p>Run of <code>heatbath-parsimony-minimal</code> on <code>rsv2</code>. <span class="pill ok">Consistent with the reference</span></p></header>
+<section><h2>Summary</h2><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Lowest ESS of anything logged</td><td>582 (freqParameter.4): 58.2 per million steps, 38.2 per minute</td></tr>
+<tr><td>Steps</td><td>10,000,000</td></tr>
+<tr><td>Wall-clock time</td><td>914 s</td></tr>
+<tr><td>Time per step</td><td>91.4 microseconds</td></tr>
+<tr><td>Burn-in</td><td>151,000 steps</td></tr>
+<tr><td>Official score</td><td>yes</td></tr>
+<tr><td>Agreement with the reference</td><td>largest clade z score 2.6; largest frequency difference 0.018 over 115 clades</td></tr>
+</table></div></section>
+<section><h2>Machine and software</h2><div class="frame"><table><thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tr><td>Hardware</td><td>Apple M5 Pro laptop, four chains at a time alongside other work; times not for comparison</td></tr>
+<tr><td>Likelihood</td><td>beagle-cpu-sse</td></tr>
+<tr><td>Likelihood version</td><td>4.0.0 (PRE-RELEASE), CPU (arm64), double precision</td></tr>
+<tr><td>Log every</td><td>1000</td></tr>
+<tr><td>Packages</td><td>{&quot;heat-bath-spr&quot;: &quot;0.1.0-SNAPSHOT (commit 1262ff4 or later)&quot;}</td></tr>
+<tr><td>Program</td><td>BEAST</td></tr>
+<tr><td>Program version</td><td>2.8.0-rc4</td></tr>
+<tr><td>Sampler</td><td>heatbath-parsimony-minimal</td></tr>
+<tr><td>Seed</td><td>11</td></tr>
+<tr><td>Starting tree</td><td>random</td></tr>
+<tr><td>Steps</td><td>10000000</td></tr>
+<tr><td>Threads</td><td>1</td></tr>
+</table></div></section>
+<section><h2>Effective sample size</h2><p class="sub">After burn-in, lowest first. Rates use the whole run, burn-in included. z compares the mean with the reference.</p><div class="frame"><table><thead><tr><th>Quantity</th><th class="num">ESS</th><th class="num">ESS per million steps</th><th class="num">ESS per minute</th><th class="num">Mean</th><th class="num">z</th></tr></thead>
+<tr><td>freqParameter.4</td><td class="num">582</td><td class="num">58.2</td><td class="num">38.2</td><td class="num">0.175843</td><td class="num">0.6</td></tr>
+<tr><td>freqParameter.3</td><td class="num">630</td><td class="num">63.0</td><td class="num">41.4</td><td class="num">0.0815967</td><td class="num">1.3</td></tr>
+<tr><td>freqParameter.1</td><td class="num">721</td><td class="num">72.1</td><td class="num">47.3</td><td class="num">0.387132</td><td class="num">-1.1</td></tr>
+<tr><td>freqParameter.2</td><td class="num">727</td><td class="num">72.7</td><td class="num">47.7</td><td class="num">0.355428</td><td class="num">0.2</td></tr>
+<tr><td>kappa</td><td class="num">1,411</td><td class="num">141.1</td><td class="num">92.6</td><td class="num">11.9695</td><td class="num">-1.0</td></tr>
+<tr><td>gammaShape</td><td class="num">1,652</td><td class="num">165.2</td><td class="num">108.4</td><td class="num">0.932908</td><td class="num">-0.1</td></tr>
+<tr><td>Tree.height</td><td class="num">2,323</td><td class="num">232.3</td><td class="num">152.5</td><td class="num">56.0013</td><td class="num">-0.2</td></tr>
+<tr><td>Clades: worst</td><td class="num">2,582</td><td class="num">258.2</td><td class="num">169.4</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Tree.treeLength</td><td class="num">3,025</td><td class="num">302.5</td><td class="num">198.5</td><td class="num">545.733</td><td class="num">0.0</td></tr>
+<tr><td>CoalescentConstant</td><td class="num">3,029</td><td class="num">302.9</td><td class="num">198.8</td><td class="num">-584.916</td><td class="num">-0.1</td></tr>
+<tr><td>prior</td><td class="num">3,030</td><td class="num">303.0</td><td class="num">198.9</td><td class="num">-593.742</td><td class="num">-0.1</td></tr>
+<tr><td>posterior</td><td class="num">3,556</td><td class="num">355.6</td><td class="num">233.4</td><td class="num">-6038.84</td><td class="num">0.8</td></tr>
+<tr><td>likelihood</td><td class="num">3,819</td><td class="num">381.9</td><td class="num">250.6</td><td class="num">-5445.1</td><td class="num">1.2</td></tr>
+<tr><td>treeLikelihood</td><td class="num">3,819</td><td class="num">381.9</td><td class="num">250.6</td><td class="num">-5445.1</td><td class="num">1.2</td></tr>
+<tr><td>Clades: 10th percentile</td><td class="num">4,435</td><td class="num">443.5</td><td class="num">291.1</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>clockRate</td><td class="num">4,597</td><td class="num">459.7</td><td class="num">301.7</td><td class="num">0.00243606</td><td class="num">-0.4</td></tr>
+<tr><td>popSize</td><td class="num">4,691</td><td class="num">469.1</td><td class="num">307.9</td><td class="num">35.8444</td><td class="num">0.9</td></tr>
+<tr><td>Clades: median</td><td class="num">7,451</td><td class="num">745.1</td><td class="num">489.0</td><td class="num"></td><td class="num"></td></tr>
+</table></div></section>
+<section><h2>Operator mix</h2><p class="sub">As reported by the program at the end of the run.</p><div class="frame"><table><thead><tr><th>Operator</th><th class="num">Share of steps</th><th class="num">Final tuning</th><th class="num">Accepted</th><th class="num">Rejected</th><th class="num">Acceptance</th></tr></thead>
+<tr><td>heatbathspr.operator.HeatBathSPR(HeatBathSPR.t:RSV2)</td><td class="num">88.123%</td><td class="num"></td><td class="num">2,058,550</td><td class="num">6,753,395</td><td class="num">23.4%</td></tr>
+<tr><td>ScaleOperator(StrictClockRateScaler.c:RSV2)</td><td class="num">3.831%</td><td class="num">0.76735</td><td class="num">115,321</td><td class="num">267,820</td><td class="num">30.1%</td></tr>
+<tr><td>beast.base.inference.operator.UpDownOperator(strictClockUpDownOperator.c:RSV2)</td><td class="num">3.831%</td><td class="num">0.79777</td><td class="num">89,887</td><td class="num">292,807</td><td class="num">23.5%</td></tr>
+<tr><td>heatbathspr.operator.GibbsPopSize(PopSizeGibbs.t:RSV2)</td><td class="num">3.831%</td><td class="num"></td><td class="num">383,700</td><td class="num">0</td><td class="num">100.0%</td></tr>
+<tr><td>ScaleOperator(KappaScaler.s:RSV2)</td><td class="num">0.128%</td><td class="num">0.62545</td><td class="num">3,732</td><td class="num">9,194</td><td class="num">28.9%</td></tr>
+<tr><td>ScaleOperator(gammaShapeScaler.s:RSV2)</td><td class="num">0.128%</td><td class="num">0.54426</td><td class="num">3,579</td><td class="num">9,192</td><td class="num">28.0%</td></tr>
+<tr><td>beast.base.inference.operator.DeltaExchangeOperator(FrequenciesExchanger.s:RSV2)</td><td class="num">0.128%</td><td class="num">0.07168</td><td class="num">4,866</td><td class="num">7,958</td><td class="num">37.9%</td></tr>
+</table></div></section>
+<section><h2>Operator configuration</h2><p class="sub">The operator elements of the submitted XML, unchanged.</p><div class="frame"><pre>&lt;operator id=&quot;StrictClockRateScaler.c:RSV2&quot; spec=&quot;ScaleOperator&quot; parameter=&quot;@clockRate.c:RSV2&quot; scaleFactor=&quot;0.75&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;strictClockUpDownOperator.c:RSV2&quot; spec=&quot;UpDownOperator&quot; scaleFactor=&quot;0.75&quot; weight=&quot;3.0&quot;&gt;
+        &lt;up idref=&quot;clockRate.c:RSV2&quot; /&gt;
+        &lt;down idref=&quot;Tree.t:RSV2&quot; /&gt;
+    &lt;/operator&gt;
+&lt;operator id=&quot;KappaScaler.s:RSV2&quot; spec=&quot;ScaleOperator&quot; parameter=&quot;@kappa.s:RSV2&quot; scaleFactor=&quot;0.5&quot; weight=&quot;0.1&quot; /&gt;
+&lt;operator id=&quot;gammaShapeScaler.s:RSV2&quot; spec=&quot;ScaleOperator&quot; parameter=&quot;@gammaShape.s:RSV2&quot; scaleFactor=&quot;0.5&quot; weight=&quot;0.1&quot; /&gt;
+&lt;operator id=&quot;HeatBathSPR.t:RSV2&quot; spec=&quot;heatbathspr.operator.HeatBathSPR&quot; sameBranchFactor=&quot;0.1&quot; tree=&quot;@Tree.t:RSV2&quot; populationModel=&quot;@ConstantPopulation.t:RSV2&quot; weight=&quot;69.0&quot; data=&quot;@RSV2&quot; power=&quot;2&quot; parsimony=&quot;true&quot; /&gt;
+&lt;operator id=&quot;PopSizeGibbs.t:RSV2&quot; spec=&quot;heatbathspr.operator.GibbsPopSize&quot; tree=&quot;@Tree.t:RSV2&quot; popSize=&quot;@popSize.t:RSV2&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;FrequenciesExchanger.s:RSV2&quot; spec=&quot;DeltaExchangeOperator&quot; delta=&quot;0.01&quot; weight=&quot;0.1&quot;&gt;
+        &lt;parameter idref=&quot;freqParameter.s:RSV2&quot; /&gt;
+    &lt;/operator&gt;</pre></div></section>
+
+</main>
+</body>
+</html>

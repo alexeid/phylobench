@@ -1,0 +1,209 @@
+{
+ "burnin_seconds": 13.1638685,
+ "burnin_steps": 145000.0,
+ "burnin_variable": "likelihood",
+ "clades": {
+  "count": 115,
+  "ess_median": 7447.692581060243,
+  "ess_p10": 4239.949971399507,
+  "ess_worst": 2743.608550981556,
+  "max_abs_frequency_difference": 0.014239738483287578,
+  "max_abs_z": 2.236845076697304,
+  "rms_frequency_difference": 0.005573054527559916
+ },
+ "manifest": {
+  "hardware": "Apple M5 Pro laptop, four chains at a time alongside other work; times not for comparison",
+  "likelihood": "beagle-cpu-sse",
+  "likelihood_version": "4.0.0 (PRE-RELEASE), CPU (arm64), double precision",
+  "log_every": 1000,
+  "operators": "HeatBathSPR (parsimony, power 2, sameBranchFactor 0.1) 69; up-down 3; clock rate scaler 3; GibbsPopSize 3; kappa, gamma shape, frequencies 0.1 each",
+  "packages": {
+   "heat-bath-spr": "0.1.0-SNAPSHOT (commit 1262ff4 or later)"
+  },
+  "program": "BEAST",
+  "program_version": "2.8.0-rc4",
+  "sampler": "heatbath-parsimony-minimal",
+  "seed": 14,
+  "starting_tree": "random",
+  "steps": 10000000,
+  "threads": 1
+ },
+ "name": "min.14",
+ "not_official_because": [],
+ "official": true,
+ "operator_xml": [
+  "<operator id=\"StrictClockRateScaler.c:RSV2\" spec=\"ScaleOperator\" parameter=\"@clockRate.c:RSV2\" scaleFactor=\"0.75\" weight=\"3.0\" />",
+  "<operator id=\"strictClockUpDownOperator.c:RSV2\" spec=\"UpDownOperator\" scaleFactor=\"0.75\" weight=\"3.0\">\n        <up idref=\"clockRate.c:RSV2\" />\n        <down idref=\"Tree.t:RSV2\" />\n    </operator>",
+  "<operator id=\"KappaScaler.s:RSV2\" spec=\"ScaleOperator\" parameter=\"@kappa.s:RSV2\" scaleFactor=\"0.5\" weight=\"0.1\" />",
+  "<operator id=\"gammaShapeScaler.s:RSV2\" spec=\"ScaleOperator\" parameter=\"@gammaShape.s:RSV2\" scaleFactor=\"0.5\" weight=\"0.1\" />",
+  "<operator id=\"HeatBathSPR.t:RSV2\" spec=\"heatbathspr.operator.HeatBathSPR\" sameBranchFactor=\"0.1\" tree=\"@Tree.t:RSV2\" populationModel=\"@ConstantPopulation.t:RSV2\" weight=\"69.0\" data=\"@RSV2\" power=\"2\" parsimony=\"true\" />",
+  "<operator id=\"PopSizeGibbs.t:RSV2\" spec=\"heatbathspr.operator.GibbsPopSize\" tree=\"@Tree.t:RSV2\" popSize=\"@popSize.t:RSV2\" weight=\"3.0\" />",
+  "<operator id=\"FrequenciesExchanger.s:RSV2\" spec=\"DeltaExchangeOperator\" delta=\"0.01\" weight=\"0.1\">\n        <parameter idref=\"freqParameter.s:RSV2\" />\n    </operator>"
+ ],
+ "operators": [
+  {
+   "acceptance": 0.29297,
+   "accepted": 112362,
+   "note": "",
+   "operator": "ScaleOperator(StrictClockRateScaler.c:RSV2)",
+   "rejected": 271164,
+   "share": 0.03831,
+   "tuning": 0.76406
+  },
+  {
+   "acceptance": 0.2293,
+   "accepted": 87683,
+   "note": "",
+   "operator": "beast.base.inference.operator.UpDownOperator(strictClockUpDownOperator.c:RSV2)",
+   "rejected": 294703,
+   "share": 0.03831,
+   "tuning": 0.79503
+  },
+  {
+   "acceptance": 0.28367,
+   "accepted": 3619,
+   "note": "",
+   "operator": "ScaleOperator(KappaScaler.s:RSV2)",
+   "rejected": 9139,
+   "share": 0.00128,
+   "tuning": 0.60634
+  },
+  {
+   "acceptance": 0.30465,
+   "accepted": 3877,
+   "note": "",
+   "operator": "ScaleOperator(gammaShapeScaler.s:RSV2)",
+   "rejected": 8849,
+   "share": 0.00128,
+   "tuning": 0.55907
+  },
+  {
+   "acceptance": 0.2336,
+   "accepted": 2058696,
+   "note": "",
+   "operator": "heatbathspr.operator.HeatBathSPR(HeatBathSPR.t:RSV2)",
+   "rejected": 6754273,
+   "share": 0.88123,
+   "tuning": null
+  },
+  {
+   "acceptance": 1.0,
+   "accepted": 382861,
+   "note": "",
+   "operator": "heatbathspr.operator.GibbsPopSize(PopSizeGibbs.t:RSV2)",
+   "rejected": 0,
+   "share": 0.03831,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.36626,
+   "accepted": 4679,
+   "note": "",
+   "operator": "beast.base.inference.operator.DeltaExchangeOperator(FrequenciesExchanger.s:RSV2)",
+   "rejected": 8096,
+   "share": 0.00128,
+   "tuning": 0.07384
+  }
+ ],
+ "per_hour": {
+  "clade_ess_median": 29533.077813056607,
+  "clade_ess_p10": 16813.096279946454,
+  "clade_ess_worst": 10879.504483141658
+ },
+ "scalars": {
+  "CoalescentConstant": {
+   "ess": 3015.0939115876995,
+   "mean": -585.0940130001562,
+   "reference": -584.890619886017,
+   "z": -0.9847566250927487
+  },
+  "Tree.height": {
+   "ess": 2684.0625094236684,
+   "mean": 56.03840606497532,
+   "reference": 56.01234381024115,
+   "z": 0.546036809887393
+  },
+  "Tree.treeLength": {
+   "ess": 3189.2466504110375,
+   "mean": 546.1603857801914,
+   "reference": 545.7300308549861,
+   "z": 0.8721947423627929
+  },
+  "clockRate": {
+   "ess": 4562.609491813989,
+   "mean": 0.0024356585378218706,
+   "reference": 0.0024371726346521854,
+   "z": -0.5648975107415818
+  },
+  "freqParameter.1": {
+   "ess": 514.4216624020218,
+   "mean": 0.38855271077962905,
+   "reference": 0.38784657470807177,
+   "z": 0.8865755240538151
+  },
+  "freqParameter.2": {
+   "ess": 666.2018927979163,
+   "mean": 0.3543315294101112,
+   "reference": 0.35532001601611685,
+   "z": -1.6433872335717203
+  },
+  "freqParameter.3": {
+   "ess": 776.3212781014188,
+   "mean": 0.08112692040185344,
+   "reference": 0.08122880880907102,
+   "z": -0.40809704584908213
+  },
+  "freqParameter.4": {
+   "ess": 643.1408555422961,
+   "mean": 0.17598883940840562,
+   "reference": 0.17560460046673987,
+   "z": 0.8707491310154978
+  },
+  "gammaShape": {
+   "ess": 2078.510808921386,
+   "mean": 0.9346354428868897,
+   "reference": 0.933266883559827,
+   "z": 0.5251871901298092
+  },
+  "kappa": {
+   "ess": 1620.3973176515046,
+   "mean": 11.971018193367184,
+   "reference": 12.002474279427275,
+   "z": -0.9830040823305515
+  },
+  "likelihood": {
+   "ess": 2992.442140879024,
+   "mean": -5445.348978791056,
+   "reference": -5445.29171612933,
+   "z": -0.3273137550481615
+  },
+  "popSize": {
+   "ess": 4341.8134176691665,
+   "mean": 35.85189103703024,
+   "reference": 35.782992115047065,
+   "z": 0.9772078162075707
+  },
+  "posterior": {
+   "ess": 3185.2958783728045,
+   "mean": -6039.270660505375,
+   "reference": -6039.012264672148,
+   "z": -1.1527173078371105
+  },
+  "prior": {
+   "ess": 3017.070268992101,
+   "mean": -593.9216817143198,
+   "reference": -593.7205485428174,
+   "z": -0.9667756524336023
+  },
+  "treeLikelihood": {
+   "ess": 2992.442140879024,
+   "mean": -5445.348978791056,
+   "reference": -5445.29171612933,
+   "z": -0.3273137550481615
+  }
+ },
+ "seconds": 907.853,
+ "status": "consistent with the reference",
+ "steps": 10000000.0,
+ "trees_after_burnin": 9856
+}
