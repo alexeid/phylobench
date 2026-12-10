@@ -29,8 +29,8 @@ golden reference in place first.
 
 | Id | Taxa | Sites | Role | Reference |
 | --- | --- | --- | --- | --- |
-| `shankarappa-p9` | 117 | 663 | Easy posterior | Provisional, not golden: smallest clade ESS in a run is 1; at least 200 is required; 3 of 171 target clades differ between runs by more than their ESS allows |
-| `rsv2` | 129 | 629 | Hard posterior at the same size | Provisional, not golden: smallest clade ESS in a run is 38; at least 200 is required |
+| `shankarappa-p9` | 117 | 663 | Hard posterior at the same size | Provisional, not golden: smallest clade ESS in a run is 1; at least 200 is required; 3 of 171 target clades differ between runs by more than their ESS allows |
+| `rsv2` | 129 | 629 | Easy posterior | Provisional, not golden: smallest clade ESS in a run is 38; at least 200 is required |
 | `h3n2-ha-200` | 200 | 1,734 | Mid-sized; the example analysis of the TargetedBeast package | None |
 
 ### Candidates (data only, not scored)
