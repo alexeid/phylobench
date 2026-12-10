@@ -8,5 +8,6 @@
  "dates": "as in the source XML, forward in time, in years",
  "model": "model.md",
  "reference": null,
- "status": "data only: not yet run"
+ "status": "data only: not yet run",
+ "suite": "candidate"
 }

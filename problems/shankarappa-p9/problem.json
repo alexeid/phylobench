@@ -7,5 +7,6 @@
  "time_unit": "year",
  "dates": "months after seroconversion from the taxon name (p9cMMM_xx), divided by 12, forward in time",
  "model": "model.md",
- "reference": "reference.json"
+ "reference": "reference.json",
+ "suite": "core"
 }

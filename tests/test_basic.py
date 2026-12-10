@@ -58,6 +58,18 @@ class Basic(unittest.TestCase):
             stuck = score(ref, *write_run(d, "stuck", rng, n=100, start_low=100), seconds=10)
             self.assertEqual(stuck["status"], "did not reach the reference range")
 
+    def test_golden_reference(self):
+        rng = np.random.default_rng(5)
+        with tempfile.TemporaryDirectory() as d:
+            good = reference.build([write_run(d, f"g{k}", rng, n=3000) for k in range(4)], burnin=0.0)
+            self.assertTrue(good["golden"], good["not_golden_because"])
+            few = reference.build([write_run(d, f"f{k}", rng, n=3000) for k in range(2)], burnin=0.0)
+            self.assertFalse(few["golden"])
+            runs = [write_run(d, f"m{k}", rng, n=3000) for k in range(3)] + [write_run(d, "m3", rng, n=3000, p=0.35)]
+            mixed = reference.build(runs, burnin=0.0)
+            self.assertFalse(mixed["golden"])
+            self.assertTrue(any("differ between runs" in r for r in mixed["not_golden_because"]))
+
     def test_manifest_protocol(self):
         from phylobench.manifest import check
         good = {"program": "BEAST", "program_version": "2.8.0", "likelihood": "beagle-cpu-sse", "likelihood_version": "4.0",

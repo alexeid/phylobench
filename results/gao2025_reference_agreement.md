@@ -24,5 +24,8 @@ Range = largest minus smallest frequency of a clade across chains.
 | `hiv_far14` | 927 | 438 | 4,636 | 526 | 1,996 | 1.00 | Skygrid, relaxed clock |
 | `fluH3L_bed15` | 4,006 | 1,698 | 7,305 | 535 | 1,560 | 1.00 | Constant size |
 
-Only the first three have replicate chains that agree closely enough to serve as a reference. For the rest no reference
-posterior exists: a billion iterations in five chains did not produce one.
+Only `fluPb2_wor14` and `ebov_mba21` have replicate chains that agree closely enough to serve as a reference (no
+clade differs by more than 0.03 across ten chains). `zikv_gru19` and `mumps_mon21` each have a small region that most
+chains never leave: in Zika a clade of 9 taxa has frequency 0.00 in six chains and 0.06 to 0.18 in the other four, so
+25 clades differ by more than 0.05 and 11 by more than 0.1. For the remaining eleven no reference posterior exists: a
+billion iterations in five chains did not produce one.

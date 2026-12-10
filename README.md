@@ -4,7 +4,7 @@ Reference posteriors and performance measures for phylogenetic MCMC. A problem f
 priors; an entry is anything that samples that posterior (an operator schedule, a different program, a different
 algorithm). Entries are first checked against the problem's reference posterior and only then credited for speed.
 
-Status: first harness, three problems with a model, ten more with data only, one provisional reference. Nothing here is a website yet.
+Status: first harness; a core suite of three problems, none with a golden reference yet; eleven candidate data sets. Nothing here is a website yet.
 
 ## Layout
 
@@ -20,21 +20,50 @@ Status: first harness, three problems with a model, ten more with data only, one
 
 ## Problems
 
-| Id | Taxa | Sites | Reference |
-| --- | --- | --- | --- |
-| `rsv2` | 129 | 629 | Provisional (v0), eight runs of 2,000,000 steps |
-| `shankarappa-p9` | 117 | 663 | Provisional (v0), four runs of 10,000,000 steps |
-| `h3n2-ha-200` | 200 | 1,734 | None yet. Data and model from the TargetedBeast package's example |
-| `flu-south-america` | 191 | 1,698 | None. Data only, not yet run |
-| `flu-india` | 233 | 1,698 | None. Data only, not yet run |
-| `flu-europe` | 361 | 1,698 | None. Data only, not yet run |
-| `flu-north-china` | 384 | 1,698 | None. Data only, not yet run |
-| `flu-japan-korea` | 444 | 1,698 | None. Data only, not yet run |
-| `flu-oceania` | 461 | 1,698 | None. Data only, not yet run |
-| `flu-southeast-asia` | 494 | 1,698 | None. Data only, not yet run |
-| `flu-usa-canada` | 520 | 1,698 | None. Data only, not yet run |
-| `flu-south-china` | 528 | 1,698 | None. Data only, not yet run |
-| `flu-new-york` | 709 | 1,701 | None. Data only, not yet run |
+The benchmark is a small fixed core suite. A sampler is compared with others only on the core problems, and an entry
+is expected to run all of them, so that everyone runs the same data. Other data sets are kept as candidates: they have
+data but are not scored, and one moves into the core suite only by replacing or extending it deliberately, with a
+golden reference in place first.
+
+### Core suite
+
+| Id | Taxa | Sites | Role | Reference |
+| --- | --- | --- | --- | --- |
+| `shankarappa-p9` | 117 | 663 | Easy posterior | Provisional, not golden: smallest clade ESS in a run is 1; at least 200 is required; 3 of 171 target clades differ between runs by more than their ESS allows |
+| `rsv2` | 129 | 629 | Hard posterior at the same size | Provisional, not golden: smallest clade ESS in a run is 38; at least 200 is required |
+| `h3n2-ha-200` | 200 | 1,734 | Mid-sized; the example analysis of the TargetedBeast package | None |
+
+### Candidates (data only, not scored)
+
+| Id | Taxa | Sites |
+| --- | --- | --- |
+| `flu-south-america` | 191 | 1,698 |
+| `flu-india` | 233 | 1,698 |
+| `flu-europe` | 361 | 1,698 |
+| `flu-north-china` | 384 | 1,698 |
+| `flu-japan-korea` | 444 | 1,698 |
+| `flu-oceania` | 461 | 1,698 |
+| `flu-southeast-asia` | 494 | 1,698 |
+| `flu-usa-canada` | 520 | 1,698 |
+| `flu-south-china` | 528 | 1,698 |
+| `flu-new-york` | 709 | 1,701 |
+
+The data sets of Gao et al. 2025 are assessed in `results/gao2025_reference_agreement.md`; none is a candidate yet.
+
+## Golden references
+
+Entries are compared against a reference posterior that phylobench provides for each core problem. A reference is
+golden only if all of the following hold; `python3 -m phylobench reference` checks them and records the outcome in
+`reference.json`.
+
+| Requirement | Rule |
+| --- | --- |
+| Independent runs | At least 4 |
+| Every target clade well sampled | Effective sample size at least 200 in every run |
+| Runs agree | For every target clade, the spread of its frequency between runs is no larger than its effective sample sizes within runs allow (chi-square test, false alarm rate 0.001 over all clades) |
+
+Still to be added to the rule: runs from at least two different samplers or programs, and the same agreement test on
+the scalar parameters.
 
 ## Use
 

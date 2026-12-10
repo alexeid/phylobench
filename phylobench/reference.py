@@ -3,7 +3,19 @@ import json
 
 import numpy as np
 
+from .ess import ess
 from .io import read_log, read_trees
+
+GOLDEN_MIN_RUNS = 4
+GOLDEN_MIN_ESS = 200.0      # smallest clade ESS, in every run
+GOLDEN_FALSE_ALARM = 0.001  # chance that a sound reference fails the agreement test
+
+
+def _chi2_quantile(df, upper_tail):
+    """Wilson-Hilferty approximation to the chi-square quantile with the given upper tail probability."""
+    from statistics import NormalDist
+    z = NormalDist().inv_cdf(1 - upper_tail)
+    return df * (1 - 2 / (9 * df) + z * (2 / (9 * df)) ** 0.5) ** 3
 
 MIN_FREQUENCY = 0.01
 
@@ -11,6 +23,7 @@ MIN_FREQUENCY = 0.01
 def build(runs, burnin=0.1, taxa=None, description=""):
     """runs: list of (log_path, trees_path). Returns a dict that can be written as reference.json."""
     freqs = []
+    indicators = []
     scalars = {}
     pooled = {}
     samples = []
@@ -22,6 +35,7 @@ def build(runs, burnin=0.1, taxa=None, description=""):
             for c in cs:
                 count[c] = count.get(c, 0) + 1
         freqs.append({c: k / len(clade_sets) for c, k in count.items()})
+        indicators.append(clade_sets)
         samples.append(len(clade_sets))
         _, columns = read_log(log_path)
         for name, values in columns.items():
@@ -35,6 +49,32 @@ def build(runs, burnin=0.1, taxa=None, description=""):
         if values.mean() >= MIN_FREQUENCY:
             clades[format(c, "x")] = {"mean": float(values.mean()), "sd": float(values.std(ddof=1)) if n > 1 else None}
     mid = [v for v in clades.values() if 0.1 <= v["mean"] <= 0.9]
+
+    # Is this a golden reference? Every target clade must be well sampled in every run, and the spread of its frequency
+    # between runs must be no larger than its effective sample sizes within runs allow.
+    targets = [int(k, 16) for k, v in clades.items() if 0.1 <= v["mean"] <= 0.9]
+    worst_ess = float("inf")
+    failing = []
+    limit = _chi2_quantile(n - 1, GOLDEN_FALSE_ALARM / max(1, len(targets))) if n > 1 else float("inf")
+    for c in targets:
+        p = clades[format(c, "x")]["mean"]
+        statistic = 0.0
+        for f, sets in zip(freqs, indicators):
+            e = ess(np.array([c in cs for cs in sets], float))
+            if np.isnan(e):
+                e = 1.0
+            worst_ess = min(worst_ess, e)
+            statistic += (f.get(c, 0.0) - p) ** 2 / (p * (1 - p) / e)
+        clades[format(c, "x")]["heterogeneity"] = float(statistic)
+        if statistic > limit:
+            failing.append(format(c, "x"))
+    reasons = []
+    if n < GOLDEN_MIN_RUNS:
+        reasons.append(f"{n} runs; at least {GOLDEN_MIN_RUNS} are required")
+    if targets and worst_ess < GOLDEN_MIN_ESS:
+        reasons.append(f"smallest clade ESS in a run is {worst_ess:.0f}; at least {GOLDEN_MIN_ESS:.0f} is required")
+    if failing:
+        reasons.append(f"{len(failing)} of {len(targets)} target clades differ between runs by more than their ESS allows")
     out_scalars = {}
     for name, means in scalars.items():
         if len(means) < n:
@@ -52,6 +92,10 @@ def build(runs, burnin=0.1, taxa=None, description=""):
         "samples_per_run": samples,
         "burnin_fraction": burnin,
         "taxa": taxa,
+        "golden": not reasons,
+        "not_golden_because": reasons,
+        "smallest_clade_ess_in_a_run": None if not targets else float(worst_ess),
+        "clades_failing_agreement": failing,
         "agreement": {
             "clades_between_0.1_and_0.9": len(mid),
             "mean_sd_of_clade_frequencies": float(np.mean([v["sd"] for v in mid])) if n > 1 and mid else None,
