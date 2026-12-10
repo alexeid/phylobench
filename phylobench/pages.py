@@ -243,11 +243,11 @@ def render_summary(problem, records, notes):
         status = (_pill("consistent with the reference") if row["consistent"] == row["runs"] else f'<span class="pill bad">{row["consistent"]} of {row["runs"]} consistent</span>')
         rows.append((label + (" *" if note.get("note") else ""), str(row["runs"]), status,
                      _n(row.get("steps")), _n(row.get("seconds")), _n(row.get("worst_clade_per_hour")), _n(row.get("median_clade_per_hour")),
-                     _n(row.get("lowest_per_hour")), _n(row.get("lowest_per_calibration"), 1),
+                     _n(row.get("lowest_per_hour")),
                      "yes" if row["official"] == row["runs"] else f'{row["official"]} of {row["runs"]}'))
     out = (f'<h3><code>{esc(problem)}</code></h3>\n'
            + _table(("Sampler", "Runs", "Agreement", "Steps", "Seconds", "Worst clade ESS per hour", "Median clade ESS per hour",
-                     "Lowest ESS per hour", "Lowest ESS per calibration run", "Official"), rows, (1, 3, 4, 5, 6, 7, 8))
+                     "Lowest ESS per hour", "Official"), rows, (1, 3, 4, 5, 6, 7))
            + f'\n<p class="sub">Medians over the runs of each sampler, ordered by the ranking figure. "Lowest ESS" is the smallest over every logged '
              f'quantity and the worst clade. <a href="{esc(problem)}/index.html">Every run, with its machine, software, operator mix and effective sample sizes</a>.</p>\n')
     for label, note in used:
