@@ -121,6 +121,10 @@ def render_run(rec, problem, style):
     if low is not None:
         pm, pmin = _rates(low, steps, seconds)
         summary.insert(0, ("Lowest ESS of anything logged", f"{_n(low)} ({esc(low_name)}): {_n(pm, 1)} per million steps, {_n(pmin, 1)} per minute"))
+    cal = m.get("calibration_seconds")
+    if cal and seconds and low is not None:
+        summary.insert(1, ("Machine-independent rate", f"{_n(low / (seconds / cal), 1)} lowest ESS per calibration run "
+                           f"(the problem's fixed calibration configuration took {_n(cal, 1)} s on this machine and software)"))
     if "clades" in rec:
         c = rec["clades"]
         summary.append(("Agreement with the reference", f"largest clade z score {c['max_abs_z']:.1f}; largest frequency difference {c['max_abs_frequency_difference']:.3f} over {c['count']} clades"))

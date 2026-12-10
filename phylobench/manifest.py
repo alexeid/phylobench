@@ -1,7 +1,8 @@
 """The run manifest: what produced a run. A score is official only if its manifest meets the protocol."""
 import json
 
-REQUIRED = ("program", "program_version", "likelihood", "likelihood_version", "threads", "hardware", "starting_tree", "seed")
+REQUIRED = ("program", "program_version", "likelihood", "likelihood_version", "threads", "hardware", "starting_tree", "seed",
+            "java_version", "calibration_seconds")
 
 
 def load(path):

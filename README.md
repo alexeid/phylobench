@@ -50,6 +50,28 @@ golden reference in place first.
 
 The data sets of Gao et al. 2025 are assessed in `results/gao2025_reference_agreement.md`; none is a candidate yet.
 
+## Running an entry
+
+Describe how to start BEAST on the machine once, in `local.json` (see `local.example.json`). Then:
+
+    python3 -m phylobench calibrate --problem problems/rsv2
+    python3 -m phylobench run --problem problems/rsv2 --xml my.xml --name mysampler.1 --sampler mysampler --seed 1
+
+`calibrate` times the problem's fixed `calibration.xml` (saved from BEAUti, stock operators, seed 1) on this machine and
+software. `run` starts the XML with one thread and the given seed, and reads everything else from the machine and from
+the program's own output into the manifest: program and package versions, BEAGLE version and resource, Java version and
+options, processor, operating system and load. It then scores the run against the reference, keeps a record in
+`results/records/<problem>/` and writes the run's page.
+
+| Rate on a run page | Meaning |
+| --- | --- |
+| ESS per million steps | How good the proposals are, whatever they cost |
+| ESS per minute | What was achieved on that machine |
+| ESS per calibration run | ESS divided by (run time / calibration time). Comparable across machines, provided the calibration was measured on the same machine and software as the run |
+
+Not yet checked by the runner: that the XML specifies the problem's model. An entry with a different model is scored
+all the same.
+
 ## Golden references
 
 Entries are compared against a reference posterior that phylobench provides for each core problem. A reference is

@@ -1,0 +1,7 @@
+{
+ "java": "java",
+ "java_options": ["-Djava.library.path=/usr/local/lib", "--enable-native-access=beagle"],
+ "module_path": "/path/to/beast/lib",
+ "main": "beast.base/beast.base.minimal.BeastMain",
+ "package_path": "/path/to/a/folder/of/beast/packages"
+}

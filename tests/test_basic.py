@@ -88,7 +88,7 @@ class Basic(unittest.TestCase):
     def test_manifest_protocol(self):
         from phylobench.manifest import check
         good = {"program": "BEAST", "program_version": "2.8.0", "likelihood": "beagle-cpu-sse", "likelihood_version": "4.0",
-                "threads": 1, "hardware": "x", "starting_tree": "random", "seed": 1}
+                "threads": 1, "hardware": "x", "starting_tree": "random", "seed": 1, "java_version": "25", "calibration_seconds": 60.0}
         self.assertEqual(check(good), [])
         self.assertIn("the likelihood must be computed with BEAGLE", check({**good, "likelihood": "java"}))
         self.assertIn("threads must be 1", check({**good, "threads": 4}))

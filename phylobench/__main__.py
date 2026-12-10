@@ -6,6 +6,7 @@ from . import reference as ref
 from .score import score
 from . import manifest as man
 from . import pages
+from . import runner
 
 
 def main():
@@ -29,9 +30,46 @@ def main():
     g.add_argument("--records", required=True, help="directory of run records (one JSON file per run)")
     g.add_argument("--out", required=True, help="directory to write the pages to")
     g.add_argument("--style", default=os.path.join("docs", "index.html"), help="page to take the stylesheet from")
+    for cmd, text in (("calibrate", "time the problem's fixed calibration configuration on this machine"),
+                      ("run", "run an XML on a problem under the protocol, score it, and write its record and page")):
+        c = sub.add_parser(cmd, help=text)
+        c.add_argument("--problem", required=True)
+        c.add_argument("--config", default="local.json", help="how to start BEAST on this machine (see local.example.json)")
+        c.add_argument("--runs", help="directory for run output (default runs/<problem>)")
+        if cmd == "run":
+            c.add_argument("--xml", required=True)
+            c.add_argument("--name", required=True, help="a short name for this run; also its page name")
+            c.add_argument("--sampler", required=True, help="the name of the sampler, shared by all its runs")
+            c.add_argument("--seed", type=int, required=True)
+            c.add_argument("--records", help="default results/records/<problem>")
+            c.add_argument("--out", help="directory for pages (default preview/<problem>)")
+            c.add_argument("--style", default=os.path.join("docs", "index.html"))
     args = parser.parse_args()
 
     path = os.path.join(args.problem, "reference.json")
+    if args.command in ("calibrate", "run"):
+        import glob, re
+        problem = os.path.basename(os.path.normpath(args.problem))
+        config = runner.load_config(args.config)
+        runs_dir = args.runs or os.path.join("runs", problem)
+        if args.command == "calibrate":
+            c = runner.calibrate(config, args.problem, runs_dir)
+            print(f"calibration for {problem}: {c['seconds']:.1f} s, final posterior {c['final_posterior']}")
+            return
+        manifest, out, log, trees, xml = runner.run(config, args.problem, args.xml, args.name, args.sampler, args.seed, runs_dir)
+        records_dir = args.records or os.path.join("results", "records", problem)
+        os.makedirs(records_dir, exist_ok=True)
+        rec = pages.record(ref.load(path), args.name, log, trees, out, manifest, xml)
+        with open(os.path.join(records_dir, args.name + ".json"), "w") as f:
+            json.dump(rec, f, indent=1, sort_keys=True)
+            f.write("\n")
+        records = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(records_dir, "*.json")))]
+        style = re.search(r"<style>(.*?)</style>", open(args.style).read(), re.S).group(1)
+        pages_dir = args.out or os.path.join("preview", problem)
+        pages.write_pages(problem, records, pages_dir, style)
+        low_name, low = pages.lowest(rec)
+        print(f"{args.name}: {rec['status']}; lowest ESS {low:.0f} ({low_name}); {rec['seconds']:.0f} s; page {os.path.join(pages_dir, args.name + '.html')}")
+        return
     if args.command == "reference":
         reference = ref.build([(x[1], x[2]) for x in args.run], burnin=args.burnin, description=args.description,
                               samplers=[x[0] for x in args.run])

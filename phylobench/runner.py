@@ -1,0 +1,173 @@
+"""Run a BEAST XML on a problem under the benchmark protocol: one thread, BEAGLE, a given seed. Everything about the
+machine and the software is captured at run time into the manifest; nothing is typed by hand."""
+import hashlib
+import json
+import os
+import platform
+import re
+import shutil
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+
+def load_config(path):
+    """How to start BEAST on this machine: java, java_options, module_path, main, package_path (optional)."""
+    with open(path) as f:
+        config = json.load(f)
+    for key in ("java", "module_path", "main"):
+        if key not in config:
+            raise ValueError(f"{path}: '{key}' is required")
+    return config
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def _output(command):
+    try:
+        r = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        return (r.stdout + r.stderr).strip()
+    except Exception:
+        return ""
+
+
+def hardware():
+    system = platform.system()
+    if system == "Darwin":
+        cpu = _output(["sysctl", "-n", "machdep.cpu.brand_string"])
+    else:
+        cpu = ""
+        for line in _output(["lscpu"]).splitlines():
+            if line.startswith("Model name"):
+                cpu = line.split(":", 1)[1].strip()
+    return {"cpu": cpu or platform.processor(), "architecture": platform.machine(), "os": f"{system} {platform.release()}",
+            "logical_cores": os.cpu_count()}
+
+
+def java_details(config):
+    text = _output([config["java"], "-XshowSettings:properties", "-version"])
+    get = lambda key: next((l.split("=", 1)[1].strip() for l in text.splitlines() if l.strip().startswith(key + " =")), None)
+    return {"java_version": get("java.version"), "java_vendor": get("java.vendor"), "java_vm": get("java.vm.name"),
+            "java_options": config.get("java_options", [])}
+
+
+def packages(config):
+    """Name and version of every BEAST package on the package path."""
+    found = {}
+    root = config.get("package_path")
+    for directory in ([root] + [os.path.join(root, d) for d in sorted(os.listdir(root))] if root and os.path.isdir(root) else []):
+        version_file = os.path.join(directory, "version.xml")
+        if os.path.isfile(version_file):
+            try:
+                e = ET.parse(version_file).getroot()
+                found[e.get("name")] = e.get("version")
+            except ET.ParseError:
+                pass
+    return found
+
+
+def other_load():
+    """A rough statement of what else the machine was doing when the run started."""
+    try:
+        return {"load_average_1min": round(os.getloadavg()[0], 2)}
+    except OSError:
+        return {}
+
+
+def execute(config, xml_path, run_dir, name, seed):
+    """Runs BEAST in run_dir. Returns (seconds as reported by BEAST or measured, screen output path, log, trees)."""
+    os.makedirs(run_dir, exist_ok=True)
+    local_xml = os.path.join(run_dir, name + ".xml")
+    if os.path.abspath(xml_path) != os.path.abspath(local_xml):
+        shutil.copyfile(xml_path, local_xml)
+    for old in os.listdir(run_dir):
+        if old.endswith((".log", ".trees", ".state", ".out")):
+            os.remove(os.path.join(run_dir, old))
+    command = [config["java"], *config.get("java_options", []), "--module-path", config["module_path"]]
+    if config.get("package_path"):
+        command.append("-DBEAST_PACKAGE_PATH=" + config["package_path"])
+    command += ["-m", config["main"], "-threads", "1", "-seed", str(seed), "-overwrite", "-statefile", name + ".state",
+                "-D", "filebase=" + name, name + ".xml"]
+    out_path = os.path.join(run_dir, name + ".out")
+    started = time.time()
+    with open(out_path, "w") as out:
+        code = subprocess.run(command, cwd=run_dir, stdout=out, stderr=subprocess.STDOUT).returncode
+    wall = time.time() - started
+    text = open(out_path, errors="replace").read()
+    if code != 0:
+        raise RuntimeError(f"BEAST exited with code {code}; see {out_path}")
+    m = re.search(r"Total calculation time: ([0-9.]+) seconds", text)
+    logs = sorted(f for f in os.listdir(run_dir) if f.endswith(".log"))
+    trees = sorted(f for f in os.listdir(run_dir) if f.endswith(".trees"))
+    if len(logs) != 1 or len(trees) != 1:
+        raise RuntimeError(f"expected one trace log and one tree file in {run_dir}, found {logs} and {trees}")
+    return (float(m.group(1)) if m else wall), out_path, os.path.join(run_dir, logs[0]), os.path.join(run_dir, trees[0])
+
+
+def stack(config, screen_output):
+    """The software and machine a run used, read from the machine and from BEAST's own output."""
+    text = open(screen_output, errors="replace").read()
+    version = re.search(r"BEAST v([^,\n]+)", text)
+    beagle = re.search(r"Using BEAGLE version: (.*?) resource \d+: (.*)", text)
+    flags = re.search(r"with instance flags:\s*(.*)", text)
+    threads = re.search(r"threads: (\d+)", text)
+    info = {"program": "BEAST", "program_version": version.group(1).strip() if version else None,
+            "likelihood": "beagle" if beagle else "java", "likelihood_version": beagle.group(1).strip() if beagle else None,
+            "likelihood_resource": beagle.group(2).strip() if beagle else None,
+            "likelihood_flags": flags.group(1).strip() if flags else None,
+            "threads": int(threads.group(1)) if threads else None, "packages": packages(config)}
+    info.update(java_details(config))
+    hw = hardware()
+    info["hardware"] = f"{hw['cpu']} ({hw['architecture']}), {hw['os']}"
+    info["hardware_details"] = hw
+    return info
+
+
+def stack_key(info):
+    """Runs are comparable with a calibration only if these agree."""
+    return {k: info.get(k) for k in ("program_version", "likelihood_version", "likelihood_resource", "java_version", "java_options", "hardware")}
+
+
+def calibrate(config, problem_dir, runs_dir):
+    """Runs the problem's fixed calibration.xml with seed 1 and records the time and the stack it was measured on."""
+    xml_path = os.path.join(problem_dir, "calibration.xml")
+    if not os.path.isfile(xml_path):
+        raise FileNotFoundError(f"{xml_path}: this problem has no calibration configuration")
+    load = other_load()
+    seconds, out, log, _ = execute(config, xml_path, os.path.join(runs_dir, "calibration"), "calibration", 1)
+    info = stack(config, out)
+    last = open(log).read().strip().splitlines()[-1].split("\t")
+    result = {"seconds": seconds, "xml_sha256": sha256(xml_path), "final_state": last[0], "final_posterior": last[1],
+              "stack": stack_key(info), "load_at_start": load, "date": time.strftime("%Y-%m-%d")}
+    with open(os.path.join(runs_dir, "calibration.json"), "w") as f:
+        json.dump(result, f, indent=1, sort_keys=True)
+        f.write("\n")
+    return result
+
+
+def run(config, problem_dir, xml_path, name, sampler, seed, runs_dir, starting_tree="as in the XML"):
+    """Runs one entry and returns (manifest, screen output, log, trees, xml copy). The manifest is also written to disk."""
+    run_dir = os.path.join(runs_dir, name)
+    load = other_load()
+    seconds, out, log, trees = execute(config, xml_path, run_dir, name, seed)
+    manifest = stack(config, out)
+    manifest.update({"sampler": sampler, "seed": seed, "starting_tree": starting_tree, "xml_sha256": sha256(xml_path),
+                     "load_at_start": load, "date": time.strftime("%Y-%m-%d"), "seconds": seconds})
+    calibration_file = os.path.join(runs_dir, "calibration.json")
+    if os.path.isfile(calibration_file):
+        calibration = json.load(open(calibration_file))
+        if calibration["stack"] == stack_key(manifest):
+            manifest["calibration_seconds"] = calibration["seconds"]
+        else:
+            manifest["calibration_note"] = "a calibration exists but was measured on a different machine or software stack"
+    manifest_path = os.path.join(run_dir, name + ".manifest.json")
+    with open(manifest_path, "w") as f:
+        json.dump(manifest, f, indent=1, sort_keys=True)
+        f.write("\n")
+    return manifest_path, out, log, trees, os.path.join(run_dir, name + ".xml")
