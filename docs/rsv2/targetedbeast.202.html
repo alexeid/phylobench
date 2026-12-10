@@ -38,6 +38,10 @@ th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: u
 .strong { font-weight: 500; color: var(--accent); }
 .nw { white-space: nowrap; }
 th.num { white-space: normal; }
+table.sortable th { cursor: pointer; user-select: none; }
+table.sortable th:hover, table.sortable th:focus-visible { color: var(--accent); }
+table.sortable th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 0.7em; }
+table.sortable th[aria-sort="descending"]::after { content: " \25BC"; font-size: 0.7em; }
 code { font-family: var(--mono); font-size: 0.9em; }
 .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
 .ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
@@ -210,5 +214,26 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 &lt;operator id=&quot;PopSizeScaler.t:rsv2&quot; spec=&quot;beast.base.spec.inference.operator.ScaleOperator&quot; parameter=&quot;@popSize.t:rsv2&quot; weight=&quot;3.0&quot; /&gt;</pre></div></section>
 
 </main>
+<script>
+// click a column heading of a sortable table to sort by it; click again to reverse
+document.querySelectorAll("table.sortable").forEach(function (table) {
+  var heads = table.querySelectorAll("thead th");
+  var key = function (cell) { var t = cell.textContent.trim(), n = parseFloat(t.replace(/,/g, "")); return /^-?[\d,.]+$/.test(t) && !isNaN(n) ? n : t.toLowerCase(); };
+  heads.forEach(function (th, k) {
+    th.tabIndex = 0; th.setAttribute("role", "button"); th.title = "Sort by this column";
+    var sort = function () {
+      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+      var numeric = rows.every(function (r) { return typeof key(r.cells[k]) === "number"; });
+      var dir = th.dataset.dir ? -th.dataset.dir : (numeric || /date|latest/i.test(th.textContent) ? -1 : 1);
+      heads.forEach(function (h) { delete h.dataset.dir; h.removeAttribute("aria-sort"); });
+      th.dataset.dir = dir; th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+      rows.sort(function (a, b) { var x = key(a.cells[k]), y = key(b.cells[k]); return (x < y ? -1 : x > y ? 1 : 0) * dir; });
+      rows.forEach(function (r) { table.tBodies[0].appendChild(r); });
+    };
+    th.addEventListener("click", sort);
+    th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+  });
+});
+</script>
 </body>
 </html>

@@ -65,9 +65,32 @@ def _n(x, digits=0):
     return "n/a" if x is None else f"{x:,.{digits}f}"
 
 
-def _table(header, rows, numeric):
+SORT_SCRIPT = '''<script>
+// click a column heading of a sortable table to sort by it; click again to reverse
+document.querySelectorAll("table.sortable").forEach(function (table) {
+  var heads = table.querySelectorAll("thead th");
+  var key = function (cell) { var t = cell.textContent.trim(), n = parseFloat(t.replace(/,/g, "")); return /^-?[\\d,.]+$/.test(t) && !isNaN(n) ? n : t.toLowerCase(); };
+  heads.forEach(function (th, k) {
+    th.tabIndex = 0; th.setAttribute("role", "button"); th.title = "Sort by this column";
+    var sort = function () {
+      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+      var numeric = rows.every(function (r) { return typeof key(r.cells[k]) === "number"; });
+      var dir = th.dataset.dir ? -th.dataset.dir : (numeric || /date|latest/i.test(th.textContent) ? -1 : 1);
+      heads.forEach(function (h) { delete h.dataset.dir; h.removeAttribute("aria-sort"); });
+      th.dataset.dir = dir; th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+      rows.sort(function (a, b) { var x = key(a.cells[k]), y = key(b.cells[k]); return (x < y ? -1 : x > y ? 1 : 0) * dir; });
+      rows.forEach(function (r) { table.tBodies[0].appendChild(r); });
+    };
+    th.addEventListener("click", sort);
+    th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+  });
+});
+</script>'''
+
+
+def _table(header, rows, numeric, sortable=False):
     cls = lambda k: ' class="num"' if k in numeric else ""
-    out = '<div class="frame"><table><thead><tr>' + "".join(f"<th{cls(k)}>{h}</th>" for k, h in enumerate(header)) + "</tr></thead>\n"
+    out = '<div class="frame"><table' + (' class="sortable"' if sortable else "") + '><thead><tr>' + "".join(f"<th{cls(k)}>{h}</th>" for k, h in enumerate(header)) + "</tr></thead>\n"
     for row in rows:
         out += "<tr>" + "".join(f"<td{cls(k)}>{v}</td>" for k, v in enumerate(row)) + "</tr>\n"
     return out + "</table></div>"
@@ -99,6 +122,7 @@ pre {{ margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space:
 <div class="crumbs">{up}</div>
 {body}
 </main>
+{SORT_SCRIPT}
 </body>
 </html>
 """
@@ -197,8 +221,9 @@ def render_index(problem, records, style):
         pm, pmin = (None, None) if low is None else _rates(low, rec["steps"], rec["seconds"])
         rows.append((f'<a class="nw" href="{esc(rec["name"])}.html">{esc(rec["name"])}</a>', esc(rec["manifest"].get("sampler", "")), _pill(rec["status"], True),
                      _n(rec["steps"]), _n(low), f'<span class="nw">{esc(low_name or "")}</span>', _n(pm, 1), _n(pmin, 1), "yes" if rec["official"] else "no",
-                     esc((rec.get("submission") or {}).get("verification", "maintainers").split(":")[0])))
-    return _table(("Run", "Sampler", "Agreement", "Steps", "Lowest ESS", "Of", "ESS / million steps", "ESS / minute", "Official", "Run by"), rows, (3, 4, 6, 7))
+                     esc((rec.get("submission") or {}).get("verification", "maintainers").split(":")[0]),
+                     f'<span class="nw">{esc(rec["manifest"].get("date", ""))}</span>'))
+    return _table(("Run", "Sampler", "Agreement", "Steps", "Lowest ESS", "Of", "ESS / million steps", "ESS / minute", "Official", "Run by", "Date"), rows, (3, 4, 6, 7), sortable=True)
 
 
 def _markdown(text):
@@ -240,7 +265,7 @@ def render_problem(problem_dir, records, notes, style, repository=None):
         summary = render_summary(problem, records, notes)
         summary = summary[summary.index("</h3>") + 5:].replace(f'<a href="{esc(problem)}/index.html">The problem, its reference and every run</a>.', "")
         body += "<section><h2>Results</h2>" + summary + "</section>\n"
-        body += ('<section><h2>Runs</h2><p class="sub">Each run links to its full details. Best first.</p>' + render_index(problem, records, style) + "</section>\n")
+        body += ('<section><h2>Runs</h2><p class="sub">Each run links to its full details. Fastest first; click a heading to sort.</p>' + render_index(problem, records, style) + "</section>\n")
     elif golden:
         body += "<section><h2>Results</h2><p>No runs yet.</p></section>\n"
     facts = [("Taxa", _n(info.get("taxa"))), ("Sites", _n(info.get("sites"))), ("Time unit", esc(info.get("time_unit", ""))),
@@ -308,7 +333,8 @@ def summarise(records):
         scored = [r for r in recs if "clades" in r and r.get("seconds")]
         row = {"sampler": sampler, "runs": len(recs), "scored": len(scored),
                "consistent": sum(1 for r in recs if r["status"].startswith("consistent")),
-               "official": sum(1 for r in recs if r["official"])}
+               "official": sum(1 for r in recs if r["official"]),
+               "latest": max((r["manifest"].get("date") or "" for r in recs), default="")}
         if scored:
             row["worst_clade_per_hour"] = med([r["clades"]["ess_worst"] / (r["seconds"] / 3600) for r in scored])
             row["median_clade_per_hour"] = med([r["clades"]["ess_median"] / (r["seconds"] / 3600) for r in scored])
@@ -336,11 +362,12 @@ def render_summary(problem, records, notes):
         rows.append((label + ("&nbsp;*" if note.get("note") else ""), str(row["runs"]), status,
                      _n(row.get("steps")), _n(row.get("seconds")), _n(row.get("worst_clade_per_hour")), _n(row.get("median_clade_per_hour")),
                      _n(row.get("lowest_per_hour")),
-                     "yes" if row["official"] == row["runs"] else f'{row["official"]} of {row["runs"]}'))
+                     "yes" if row["official"] == row["runs"] else f'{row["official"]} of {row["runs"]}',
+                     f'<span class="nw">{esc(row.get("latest", ""))}</span>'))
     out = (f'<h3><code>{esc(problem)}</code></h3>\n'
            + _table(("Sampler", "Runs", "Agreement", "Steps", "Seconds", "Worst clade ESS / hour", "Median clade ESS / hour",
-                     "Lowest ESS / hour", "Official"), rows, (1, 3, 4, 5, 6, 7))
-           + f'\n<p class="sub">Medians over each sampler\'s runs, best first. <a href="{esc(problem)}/index.html">The problem, its reference and every run</a>.</p>\n')
+                     "Lowest ESS / hour", "Official", "Latest run"), rows, (1, 3, 4, 5, 6, 7), sortable=True)
+           + f'\n<p class="sub">Medians over each sampler\'s runs, fastest first. Click a heading to sort. <a href="{esc(problem)}/index.html">The problem, its reference and every run</a>.</p>\n')
     for label, note in used:
         link = f' <a href="{esc(note["link"])}">{esc(note.get("link_text", "source"))}</a>.' if note.get("link") else ""
         out += f'<p class="sub">* <strong>{label}</strong>: {esc(note["note"])}{link}</p>\n'

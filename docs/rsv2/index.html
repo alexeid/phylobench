@@ -38,6 +38,10 @@ th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: u
 .strong { font-weight: 500; color: var(--accent); }
 .nw { white-space: nowrap; }
 th.num { white-space: normal; }
+table.sortable th { cursor: pointer; user-select: none; }
+table.sortable th:hover, table.sortable th:focus-visible { color: var(--accent); }
+table.sortable th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 0.7em; }
+table.sortable th[aria-sort="descending"]::after { content: " \25BC"; font-size: 0.7em; }
 code { font-family: var(--mono); font-size: 0.9em; }
 .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
 .ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
@@ -54,22 +58,22 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <div class="crumbs"><a href="../index.html">phylobench</a></div>
 <header><h1>Respiratory syncytial virus subgroup A, 129 dated sequences</h1><p>Problem <code>rsv2</code>. <span class="pill ok">Golden reference</span></p></header>
 <section><h2>Results</h2>
-<div class="frame"><table><thead><tr><th>Sampler</th><th class="num">Runs</th><th>Agreement</th><th class="num">Steps</th><th class="num">Seconds</th><th class="num">Worst clade ESS / hour</th><th class="num">Median clade ESS / hour</th><th class="num">Lowest ESS / hour</th><th>Official</th></tr></thead>
-<tr><td>TargetedBeast operator schedule&nbsp;*</td><td class="num">4</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">340</td><td class="num">3,927</td><td class="num">21,001</td><td class="num">3,927</td><td>yes</td></tr>
-<tr><td>BEAST 2.8, BEAUti standard operators</td><td class="num">4</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">373</td><td class="num">2,091</td><td class="num">23,247</td><td class="num">2,091</td><td>yes</td></tr>
+<div class="frame"><table class="sortable"><thead><tr><th>Sampler</th><th class="num">Runs</th><th>Agreement</th><th class="num">Steps</th><th class="num">Seconds</th><th class="num">Worst clade ESS / hour</th><th class="num">Median clade ESS / hour</th><th class="num">Lowest ESS / hour</th><th>Official</th><th>Latest run</th></tr></thead>
+<tr><td>TargetedBeast operator schedule&nbsp;*</td><td class="num">4</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">340</td><td class="num">3,927</td><td class="num">21,001</td><td class="num">3,927</td><td>yes</td><td><span class="nw">2026-12-11</span></td></tr>
+<tr><td>BEAST 2.8, BEAUti standard operators</td><td class="num">4</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">373</td><td class="num">2,091</td><td class="num">23,247</td><td class="num">2,091</td><td>yes</td><td><span class="nw">2026-12-11</span></td></tr>
 </table></div>
-<p class="sub">Medians over each sampler's runs, best first. </p>
+<p class="sub">Medians over each sampler's runs, fastest first. Click a heading to sort. </p>
 <p class="sub">* <strong>TargetedBeast operator schedule</strong>: an unofficial BEAST 2.8 port of TargetedBeast 2.2.0, not yet reviewed by its authors and set up as they document. Figures are provisional. <a href="https://github.com/nicfel/targetedbeast/pull/4">The port</a>.</p>
 </section>
-<section><h2>Runs</h2><p class="sub">Each run links to its full details. Best first.</p><div class="frame"><table><thead><tr><th>Run</th><th>Sampler</th><th>Agreement</th><th class="num">Steps</th><th class="num">Lowest ESS</th><th>Of</th><th class="num">ESS / million steps</th><th class="num">ESS / minute</th><th>Official</th><th>Run by</th></tr></thead>
-<tr><td><a class="nw" href="targetedbeast.203.html">targetedbeast.203</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">448</td><td><span class="nw">worst clade</span></td><td class="num">89.7</td><td class="num">79.7</td><td>yes</td><td>maintainers</td></tr>
-<tr><td><a class="nw" href="targetedbeast.204.html">targetedbeast.204</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">403</td><td><span class="nw">worst clade</span></td><td class="num">80.6</td><td class="num">71.7</td><td>yes</td><td>maintainers</td></tr>
-<tr><td><a class="nw" href="targetedbeast.201.html">targetedbeast.201</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">339</td><td><span class="nw">worst clade</span></td><td class="num">67.7</td><td class="num">59.2</td><td>yes</td><td>maintainers</td></tr>
-<tr><td><a class="nw" href="targetedbeast.202.html">targetedbeast.202</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">336</td><td><span class="nw">worst clade</span></td><td class="num">67.3</td><td class="num">58.7</td><td>yes</td><td>maintainers</td></tr>
-<tr><td><a class="nw" href="beauti-standard.104.html">beauti-standard.104</a></td><td>BEAUti 2.8 standard operators</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">219</td><td><span class="nw">worst clade</span></td><td class="num">43.8</td><td class="num">35.5</td><td>yes</td><td>maintainers</td></tr>
-<tr><td><a class="nw" href="beauti-standard.101.html">beauti-standard.101</a></td><td>BEAUti 2.8 standard operators</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">222</td><td><span class="nw">worst clade</span></td><td class="num">44.4</td><td class="num">35.4</td><td>yes</td><td>maintainers</td></tr>
-<tr><td><a class="nw" href="beauti-standard.103.html">beauti-standard.103</a></td><td>BEAUti 2.8 standard operators</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">211</td><td><span class="nw">worst clade</span></td><td class="num">42.2</td><td class="num">34.3</td><td>yes</td><td>maintainers</td></tr>
-<tr><td><a class="nw" href="beauti-standard.102.html">beauti-standard.102</a></td><td>BEAUti 2.8 standard operators</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">171</td><td><span class="nw">worst clade</span></td><td class="num">34.2</td><td class="num">27.3</td><td>yes</td><td>maintainers</td></tr>
+<section><h2>Runs</h2><p class="sub">Each run links to its full details. Fastest first; click a heading to sort.</p><div class="frame"><table class="sortable"><thead><tr><th>Run</th><th>Sampler</th><th>Agreement</th><th class="num">Steps</th><th class="num">Lowest ESS</th><th>Of</th><th class="num">ESS / million steps</th><th class="num">ESS / minute</th><th>Official</th><th>Run by</th><th>Date</th></tr></thead>
+<tr><td><a class="nw" href="targetedbeast.203.html">targetedbeast.203</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">448</td><td><span class="nw">worst clade</span></td><td class="num">89.7</td><td class="num">79.7</td><td>yes</td><td>maintainers</td><td><span class="nw">2026-12-11</span></td></tr>
+<tr><td><a class="nw" href="targetedbeast.204.html">targetedbeast.204</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">403</td><td><span class="nw">worst clade</span></td><td class="num">80.6</td><td class="num">71.7</td><td>yes</td><td>maintainers</td><td><span class="nw">2026-12-11</span></td></tr>
+<tr><td><a class="nw" href="targetedbeast.201.html">targetedbeast.201</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">339</td><td><span class="nw">worst clade</span></td><td class="num">67.7</td><td class="num">59.2</td><td>yes</td><td>maintainers</td><td><span class="nw">2026-12-11</span></td></tr>
+<tr><td><a class="nw" href="targetedbeast.202.html">targetedbeast.202</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">336</td><td><span class="nw">worst clade</span></td><td class="num">67.3</td><td class="num">58.7</td><td>yes</td><td>maintainers</td><td><span class="nw">2026-12-11</span></td></tr>
+<tr><td><a class="nw" href="beauti-standard.104.html">beauti-standard.104</a></td><td>BEAUti 2.8 standard operators</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">219</td><td><span class="nw">worst clade</span></td><td class="num">43.8</td><td class="num">35.5</td><td>yes</td><td>maintainers</td><td><span class="nw">2026-12-11</span></td></tr>
+<tr><td><a class="nw" href="beauti-standard.101.html">beauti-standard.101</a></td><td>BEAUti 2.8 standard operators</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">222</td><td><span class="nw">worst clade</span></td><td class="num">44.4</td><td class="num">35.4</td><td>yes</td><td>maintainers</td><td><span class="nw">2026-12-11</span></td></tr>
+<tr><td><a class="nw" href="beauti-standard.103.html">beauti-standard.103</a></td><td>BEAUti 2.8 standard operators</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">211</td><td><span class="nw">worst clade</span></td><td class="num">42.2</td><td class="num">34.3</td><td>yes</td><td>maintainers</td><td><span class="nw">2026-12-11</span></td></tr>
+<tr><td><a class="nw" href="beauti-standard.102.html">beauti-standard.102</a></td><td>BEAUti 2.8 standard operators</td><td><span class="pill ok">Consistent</span></td><td class="num">5,000,000</td><td class="num">171</td><td><span class="nw">worst clade</span></td><td class="num">34.2</td><td class="num">27.3</td><td>yes</td><td>maintainers</td><td><span class="nw">2026-12-11</span></td></tr>
 </table></div></section>
 <section><h2>Data</h2><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
 <tr><td>Taxa</td><td>129</td></tr>
@@ -111,5 +115,26 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <section><h2>Submitting a run</h2><p>See <a href="../submit.html">how to submit</a>.</p></section>
 
 </main>
+<script>
+// click a column heading of a sortable table to sort by it; click again to reverse
+document.querySelectorAll("table.sortable").forEach(function (table) {
+  var heads = table.querySelectorAll("thead th");
+  var key = function (cell) { var t = cell.textContent.trim(), n = parseFloat(t.replace(/,/g, "")); return /^-?[\d,.]+$/.test(t) && !isNaN(n) ? n : t.toLowerCase(); };
+  heads.forEach(function (th, k) {
+    th.tabIndex = 0; th.setAttribute("role", "button"); th.title = "Sort by this column";
+    var sort = function () {
+      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+      var numeric = rows.every(function (r) { return typeof key(r.cells[k]) === "number"; });
+      var dir = th.dataset.dir ? -th.dataset.dir : (numeric || /date|latest/i.test(th.textContent) ? -1 : 1);
+      heads.forEach(function (h) { delete h.dataset.dir; h.removeAttribute("aria-sort"); });
+      th.dataset.dir = dir; th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+      rows.sort(function (a, b) { var x = key(a.cells[k]), y = key(b.cells[k]); return (x < y ? -1 : x > y ? 1 : 0) * dir; });
+      rows.forEach(function (r) { table.tBodies[0].appendChild(r); });
+    };
+    th.addEventListener("click", sort);
+    th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+  });
+});
+</script>
 </body>
 </html>
