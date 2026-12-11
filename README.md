@@ -4,7 +4,7 @@ Reference posteriors and performance measures for phylogenetic MCMC. A problem f
 priors; an entry is anything that samples that posterior (an operator schedule, a different program, a different
 algorithm). Entries are first checked against the problem's reference posterior and only then credited for speed.
 
-Status: first harness; a core suite of three problems, one with a golden reference (`rsv2`); eleven candidate data sets. The page in `docs/` is the first cut of the website.
+Status: first harness; a core suite of three problems, each with a golden reference; eleven candidate data sets. The page in `docs/` is the first cut of the website.
 
 ## Layout
 
@@ -29,9 +29,9 @@ golden reference in place first.
 
 | Id | Taxa | Sites | Role | Reference |
 | --- | --- | --- | --- | --- |
-| `shankarappa-p9` | 117 | 663 | Hard posterior at the same size | Provisional, not golden: smallest clade ESS in a run is 1; at least 200 is required; 3 of 171 target clades differ between runs by more than their ESS allows |
-| `rsv2` | 129 | 629 | Easy posterior | Golden (v1: 8 runs, 2 samplers, BEAGLE) |
-| `h3n2-ha-200` | 200 | 1,734 | Mid-sized; the example analysis of the TargetedBeast package | None |
+| `shankarappa-p9` | 117 | 663 | Hard posterior at the same size | Golden (v2: 4 runs, 2 samplers, BEAGLE) |
+| `rsv2` | 129 | 629 | Easy posterior | Golden (8 runs, 2 samplers, BEAGLE) |
+| `h3n2-ha-200` | 200 | 1,734 | Mid-sized; the example analysis of the TargetedBeast package | Golden (4 runs, 2 samplers, BEAGLE; smallest clade ESS 3,109) |
 
 ### Candidates (data only, not scored)
 
@@ -97,6 +97,12 @@ golden only if all of the following hold; `python3 -m phylobench reference` chec
 | Every target clade well sampled | Effective sample size at least 200 in every run |
 | Different samplers | Runs from at least 2 different samplers, with at least 2 runs each |
 | Runs agree | For every target clade, the spread of its frequency between runs is no larger than its effective sample sizes within runs allow (chi-square test, false alarm rate 0.001 over all clades). The same test is applied to every scalar in the trace logs |
+
+Reference chains are not a speed comparison. They are long and logged sparsely, so that every clade has many nearly
+independent samples. In such a chain the effective sample size of most clades is close to the number of trees kept,
+whichever sampler made it, so differences between samplers are compressed or hidden. Speed is measured only by
+entries: shorter runs, logged often enough that the slowest clade's effective sample size is well below the number of
+trees kept, and repeated over several seeds because that minimum is noisy.
 
 ## Use
 

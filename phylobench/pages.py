@@ -308,6 +308,9 @@ def render_problem(problem_dir, records, notes, style, repository=None):
                 ("Smallest clade ESS in any run", _n(reference["smallest_clade_ess_in_a_run"])),
                 ("Spread of clade frequencies between runs", f'mean sd {a["mean_sd_of_clade_frequencies"]:.4f}, largest {a["max_sd_of_clade_frequencies"]:.4f}')]
         body += f'<p>{esc(reference.get("description", ""))}</p>' + _table(("", ""), rows, ())
+        body += ('<p class="sub">Reference chains are long and sparsely logged, so their effective sample sizes sit close to the '
+                 "number of trees kept whichever sampler made them. They say what the posterior is, not which sampler is faster; "
+                 "speed is measured only by the entries.</p>")
     elif reference:
         body += ("<p>A provisional reference exists but does not meet the rules for a golden one, so runs on this problem are not ranked yet.</p>"
                  + _table(("Not golden because",), [(esc(reason),) for reason in reference.get("not_golden_because", [])], ()))

@@ -86,14 +86,14 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <tr><td>Clock rate</td><td>Uniform, upper bound 0.01</td><td>Uniform on 0 to 0.01</td></tr>
 <tr><td>Gamma shape</td><td>Exponential with a lower bound of 0.1 on the parameter</td><td>Exponential truncated below at 0.1</td></tr>
 </table></div>
-<p><code>reference.json</code> records the four runs the reference posterior was built from: two with the heat-bath operator schedule on the default file and two with TargetedBeast as the authors&#x27; file sets it up, 40 million steps each. That was about ten times longer than a golden reference needed (smallest clade ESS in a run 3,367).</p></section>
+<p><code>reference.json</code> records the four runs the reference posterior was built from: two with the heat-bath operator schedule on the default file and two with TargetedBeast as the authors&#x27; file sets it up, 40 million steps each. That was about ten times longer than a golden reference needed (smallest clade ESS in a run 3,109).</p></section>
 <section><h2>Reference</h2><p>Four chains of 40 million steps on the TargetedBeast authors&#x27; example files for this data set (BEAST 2.8 port), logged every 5000 steps: two of the heat-bath operator schedule on the default file and two of TargetedBeast as the authors&#x27; targeted file sets it up. Definition files and run records are in reference_runs.</p><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
 <tr><td>Runs</td><td>4, from 2 of heat-bath-schedule, 2 of targetedbeast</td></tr>
 <tr><td>Samples per run after burn-in</td><td>7,201</td></tr>
 <tr><td>Scored clades (frequency 0.05 to 0.95)</td><td>471</td></tr>
 <tr><td>Smallest clade ESS in any run</td><td>3,109</td></tr>
 <tr><td>Spread of clade frequencies between runs</td><td>mean sd 0.0038, largest 0.0122</td></tr>
-</table></div></section>
+</table></div><p class="sub">Reference chains are long and sparsely logged, so their effective sample sizes sit close to the number of trees kept whichever sampler made them. They say what the posterior is, not which sampler is faster; speed is measured only by the entries.</p></section>
 <section><h2>Files</h2><div class="frame"><table><thead><tr><th>File</th><th>What it is</th></tr></thead>
 <tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/h3n2-ha-200/alignment.fasta"><code>alignment.fasta</code></a></td><td>The sequences</td></tr>
 <tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/h3n2-ha-200/dates.tsv"><code>dates.tsv</code></a></td><td>Sampling date of each sequence</td></tr>
