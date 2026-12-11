@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-11",
+ "hardware": "Apple M5 Pro (arm64), Darwin 25.6.0",
+ "hardware_details": {
+  "architecture": "arm64",
+  "cpu": "Apple M5 Pro",
+  "logical_cores": 18,
+  "os": "Darwin 25.6.0"
+ },
+ "java_options": [
+  "-Djava.library.path=/usr/local/lib",
+  "--enable-native-access=beagle"
+ ],
+ "java_vendor": "Homebrew",
+ "java_version": "27.0.1.0.3",
+ "java_vm": "OpenJDK 64-Bit Server VM",
+ "likelihood": "beagle",
+ "likelihood_flags": "PRECISION_DOUBLE COMPUTATION_SYNCH EIGEN_REAL SCALING_MANUAL SCALERS_RAW VECTOR_SSE THREADING_NONE PROCESSOR_CPU FRAMEWORK_CPU",
+ "likelihood_resource": "CPU (arm64)",
+ "likelihood_version": "4.0.0 (PRE-RELEASE)",
+ "load_at_start": {
+  "load_average_1min": 2.62
+ },
+ "operator_schedule": "heatbathspr.operator.HeatBathOperatorSchedule",
+ "packages": {
+  "HeatBathSPR": "0.1.0"
+ },
+ "program": "BEAST",
+ "program_version": "2.8.0 rc4",
+ "sampler": "Heat-bath operator schedule",
+ "seconds": 3207.824,
+ "seed": 52,
+ "source_code": {
+  "heat-bath-spr": {
+   "commit": "dc8de8d48fb677495ffb6643a7ba87b8b07d03b0",
+   "link": "https://github.com/alexeid/heat-bath-spr/commit/dc8de8d48fb677495ffb6643a7ba87b8b07d03b0",
+   "pushed": true,
+   "repository": "https://github.com/alexeid/heat-bath-spr",
+   "uncommitted_changes": false
+  },
+  "phylobench": {
+   "commit": "10658f2c2c251a8665d4ce19ce24e5052ca6317e",
+   "link": "https://github.com/alexeid/phylobench/commit/10658f2c2c251a8665d4ce19ce24e5052ca6317e",
+   "pushed": false,
+   "repository": "https://github.com/alexeid/phylobench",
+   "uncommitted_changes": false
+  }
+ },
+ "starting_tree": "as in the XML",
+ "threads": 1,
+ "xml_sha256": "76c19805b964959c3b284108ad0f91e733fde989320039d97ae41ee397df4e9c"
+}

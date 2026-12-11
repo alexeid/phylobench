@@ -56,7 +56,8 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <body>
 <main>
 <div class="crumbs"><a href="../index.html">phylobench</a></div>
-<header><h1>Within-host HIV-1 env, Shankarappa et al. Patient 9, 117 dated sequences</h1><p>Problem <code>shankarappa-p9</code>. <span class="pill warn">Reference in progress</span></p></header>
+<header><h1>Within-host HIV-1 env, Shankarappa et al. Patient 9, 117 dated sequences</h1><p>Problem <code>shankarappa-p9</code>. <span class="pill ok">Golden reference</span></p></header>
+<section><h2>Results</h2><p>No runs yet.</p></section>
 <section><h2>Data</h2><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
 <tr><td>Taxa</td><td>117</td></tr>
 <tr><td>Sites</td><td>663</td></tr>
@@ -68,18 +69,23 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <div class="frame"><table><thead><tr><th>Component</th><th>Specification</th></tr></thead>
 <tr><td>Tree</td><td>Rooted time tree, tips fixed at their sampling dates</td></tr>
 <tr><td>Tree prior</td><td>Kingman coalescent, constant population size N (a pair of lineages coalesces at rate 1/N)</td></tr>
-<tr><td>Population size</td><td>Prior density proportional to 1/N on N &gt; 0</td></tr>
-<tr><td>Clock</td><td>Strict; rate r substitutions per site per time unit; uniform prior on r &gt; 0</td></tr>
+<tr><td>Population size</td><td>Log-normal prior, M = 0, S = 8 (parameters of the logarithm)</td></tr>
+<tr><td>Clock</td><td>Strict; rate r substitutions per site per time unit; log-normal prior, M = 0, S = 8</td></tr>
 <tr><td>Substitution model</td><td>HKY with estimated base frequencies</td></tr>
 <tr><td>Kappa</td><td>Log-normal prior, M = 1, S = 1.25</td></tr>
-<tr><td>Base frequencies</td><td>Uniform on the simplex</td></tr>
-<tr><td>Site rates</td><td>Discrete gamma, 4 categories, shape with an exponential prior of mean 1; no invariant sites</td></tr>
+<tr><td>Base frequencies</td><td>Dirichlet(4, 4, 4, 4)</td></tr>
+<tr><td>Site rates</td><td>Discrete gamma, 4 categories; shape with an exponential prior of mean 1 truncated below at 0.1; no invariant sites</td></tr>
 <tr><td>Data</td><td><code>alignment.fasta</code> with dates in <code>dates.tsv</code>; gaps and ambiguity codes as missing data in the usual way</td></tr>
 </table></div>
-<p>The priors are those of the BEAST 2 template the problem was taken from; <code>reference.json</code> records which runs the reference posterior was built from.</p></section>
-<section><h2>Reference</h2><p>A provisional reference exists but does not meet the rules for a golden one, so runs on this problem are not ranked yet.</p><div class="frame"><table><thead><tr><th>Not golden because</th></tr></thead>
-<tr><td>smallest clade ESS in a run is 1; at least 200 is required</td></tr>
-<tr><td>3 of 171 target clades differ between runs by more than their ESS allows</td></tr>
+<p>The model is exactly what BEAUti 2.8.0 writes for this alignment with tip dates, HKY with four gamma categories and estimated frequencies, a strict clock with estimated rate, and a constant-population coalescent, all priors left at their defaults. <code>calibration.xml</code> is that file, unedited, and is the definition: where this table and the file disagree, the file is right. BEAUti writes the M of the two log-normal priors with no value, which BEAST reads as 0.</p>
+<p>Version 1 of this problem used the priors of the BEAST 2.7 template (1/N on population size, uniform on the clock rate, flat base frequencies), which the typed classes of BEAST 2.8 cannot express. Version 2 (December 2026) makes the BEAUti 2.8 file the definition, as for <code>rsv2</code>.</p>
+<p><code>reference.json</code> records which runs the reference posterior was built from.</p></section>
+<section><h2>Reference</h2><p>Shankarappa patient 9 reference v2, for the model of the unedited BEAUti 2.8 file (calibration.xml): four chains sampled every 5000 steps, two of 40 million steps with the heat-bath operator schedule (seeds 51, 52) and two of 100 million steps with the TargetedBeast operator schedule (BEAST 2.8 port, seeds 61, 62; run to 40 million steps and then resumed from their saved state for 60 million more, because their slowest clade was short of ESS 200), BEAGLE likelihood, random starting trees, 10% burn-in. Manifests and screen output in reference_runs.</p><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Runs</td><td>4, from 2 of heat-bath-schedule, 2 of targetedbeast</td></tr>
+<tr><td>Samples per run after burn-in</td><td>7,201</td></tr>
+<tr><td>Scored clades (frequency 0.05 to 0.95)</td><td>298</td></tr>
+<tr><td>Smallest clade ESS in any run</td><td>216</td></tr>
+<tr><td>Spread of clade frequencies between runs</td><td>mean sd 0.0073, largest 0.0454</td></tr>
 </table></div></section>
 <section><h2>Files</h2><div class="frame"><table><thead><tr><th>File</th><th>What it is</th></tr></thead>
 <tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/shankarappa-p9/alignment.fasta"><code>alignment.fasta</code></a></td><td>The sequences</td></tr>

@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-11",
+ "hardware": "Apple M5 Pro (arm64), Darwin 25.6.0",
+ "hardware_details": {
+  "architecture": "arm64",
+  "cpu": "Apple M5 Pro",
+  "logical_cores": 18,
+  "os": "Darwin 25.6.0"
+ },
+ "java_options": [
+  "-Djava.library.path=/usr/local/lib",
+  "--enable-native-access=beagle"
+ ],
+ "java_vendor": "Homebrew",
+ "java_version": "27.0.1.0.3",
+ "java_vm": "OpenJDK 64-Bit Server VM",
+ "likelihood": "beagle",
+ "likelihood_flags": "PRECISION_DOUBLE COMPUTATION_SYNCH EIGEN_REAL SCALING_MANUAL SCALERS_RAW VECTOR_SSE THREADING_NONE PROCESSOR_CPU FRAMEWORK_CPU",
+ "likelihood_resource": "CPU (arm64)",
+ "likelihood_version": "4.0.0 (PRE-RELEASE)",
+ "load_at_start": {
+  "load_average_1min": 1.8
+ },
+ "operator_schedule": "targetedbeast.operatorschedule.TargetedOperatorSchedule",
+ "packages": {
+  "TargetedBeast": "2.2.0"
+ },
+ "program": "BEAST",
+ "program_version": "2.8.0 rc4",
+ "sampler": "TargetedBeast schedule (BEAST 2.8 port)",
+ "seconds": 2584.887,
+ "seed": 62,
+ "source_code": {
+  "phylobench": {
+   "commit": "10658f2c2c251a8665d4ce19ce24e5052ca6317e",
+   "link": "https://github.com/alexeid/phylobench/commit/10658f2c2c251a8665d4ce19ce24e5052ca6317e",
+   "pushed": false,
+   "repository": "https://github.com/alexeid/phylobench",
+   "uncommitted_changes": false
+  },
+  "targetedbeast": {
+   "commit": "117b1750301569dd33d29ad21d5f3cbf95c5c211",
+   "link": "https://github.com/alexeid/targetedbeast/commit/117b1750301569dd33d29ad21d5f3cbf95c5c211",
+   "pushed": true,
+   "repository": "https://github.com/alexeid/targetedbeast",
+   "uncommitted_changes": false
+  }
+ },
+ "starting_tree": "as in the XML",
+ "threads": 1,
+ "xml_sha256": "76c19805b964959c3b284108ad0f91e733fde989320039d97ae41ee397df4e9c"
+}
