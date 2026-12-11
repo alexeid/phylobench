@@ -47,7 +47,9 @@ def burnin_state(states, values, low, high, window=WINDOW):
 def score(reference, log_path, trees_path, seconds=None, variable="likelihood"):
     states, columns = read_log(log_path)
     if variable not in columns or variable not in reference["scalars"]:
-        raise ValueError(f"'{variable}' must be in both the log and the reference")
+        where = "the log" if variable not in columns else "the reference"
+        raise ValueError(f"the burn-in variable '{variable}' is not a column of {where}; the reference has: "
+                         + ", ".join(sorted(reference["scalars"])))
     ref = reference["scalars"][variable]
     total_steps = float(states[-1])
     result = {"steps": total_steps, "seconds": seconds, "burnin_variable": variable}

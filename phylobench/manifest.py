@@ -10,6 +10,11 @@ def load(path):
         return json.load(f)
 
 
+def burnin_variable(manifest):
+    """The log column burn-in is judged by: the log likelihood unless the manifest names another column."""
+    return (manifest or {}).get("burnin_variable") or "likelihood"
+
+
 def check(manifest):
     """Returns the list of reasons the run is not official; empty if it is."""
     problems = [f"missing '{key}'" for key in REQUIRED if manifest.get(key) in (None, "")]

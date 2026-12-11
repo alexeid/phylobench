@@ -11,16 +11,17 @@ from phylobench.io import read_trees
 from phylobench.score import burnin_state, score
 
 
-def write_run(directory, name, rng, n=600, p=0.5, start_low=0):
+def write_run(directory, name, rng, n=600, p=0.5, start_low=0, likelihood_offset=0.0):
     """A fake run on four taxa: the clade (a,b) is present with probability p, independently at each sample."""
     log = os.path.join(directory, name + ".log")
     trees = os.path.join(directory, name + ".trees")
     with open(log, "w") as f, open(trees, "w") as t:
-        f.write("Sample\tlikelihood\n")
+        f.write("Sample\tlikelihood\tTree.treeLength\n")
         t.write("#NEXUS\nBegin trees;\n\tTranslate\n\t\t1 a,\n\t\t2 b,\n\t\t3 c,\n\t\t4 d\n;\n")
         for k in range(n):
             value = -100 + rng.normal() - (50 if k < start_low else 0)
-            f.write(f"{k * 1000}\t{value}\n")
+            length = 4 + 0.1 * rng.normal() + (5 if k < start_low else 0)
+            f.write(f"{k * 1000}\t{value + likelihood_offset}\t{length}\n")
             newick = "((1:1,2:1):1,(3:1,4:1):1):0.0;" if rng.random() < p else "((1:1,3:1):1,(2:1,4:1):1):0.0;"
             t.write(f"tree STATE_{k * 1000} = {newick}\n")
         t.write("End;\n")
@@ -58,6 +59,22 @@ class Basic(unittest.TestCase):
             self.assertEqual(bad["status"], "differs from the reference")
             stuck = score(ref, *write_run(d, "stuck", rng, n=100, start_low=100), seconds=10)
             self.assertEqual(stuck["status"], "did not reach the reference range")
+
+    def test_burnin_by_another_column(self):
+        """A sampler whose log likelihood is on another scale judges burn-in by a column it shares with the reference."""
+        from phylobench import manifest as man
+        rng = np.random.default_rng(5)
+        with tempfile.TemporaryDirectory() as d:
+            ref = reference.build([write_run(d, f"r{k}", rng, n=3000) for k in range(4)], burnin=0.0)
+            log, trees = write_run(d, "other", rng, start_low=40, likelihood_offset=-500.0)
+            self.assertEqual(score(ref, log, trees, seconds=3600)["status"], "did not reach the reference range")
+            by_length = score(ref, log, trees, seconds=3600, variable=man.burnin_variable({"burnin_variable": "Tree.treeLength"}))
+            self.assertEqual(by_length["burnin_steps"], 40000.0)
+            self.assertEqual(by_length["burnin_variable"], "Tree.treeLength")
+            self.assertEqual(by_length["status"], "consistent with the reference")
+            self.assertEqual(man.burnin_variable({}), "likelihood")
+            with self.assertRaises(ValueError):
+                score(ref, log, trees, variable="no such column")
 
     def test_measurement_conditions(self):
         from phylobench.score import measurement_problems, with_measurement

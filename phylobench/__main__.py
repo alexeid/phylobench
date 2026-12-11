@@ -26,6 +26,7 @@ def main():
     s.add_argument("--run", action="append", nargs=4, metavar=("NAME", "LOG", "TREES", "SECONDS"), required=True)
     s.add_argument("--manifest", action="append", nargs=2, metavar=("NAME", "FILE"), default=[], help="run manifest for an entry")
     s.add_argument("--json", help="write the full results to this file")
+    s.add_argument("--burnin-variable", help="log column that burn-in is judged by (default: the manifest's burnin_variable, else likelihood)")
     g = sub.add_parser("pages", help="score runs, keep a record of each, and write one page per run plus an index")
     g.add_argument("--problem", required=True)
     g.add_argument("--run", action="append", nargs=6, default=[], metavar=("NAME", "LOG", "TREES", "SCREEN_OUTPUT", "MANIFEST", "XML"),
@@ -185,8 +186,9 @@ def main():
     header = ("entry", "official", "status", "burn-in steps", "clade ESS worst", "p10", "median", "max |z|", "worst per hour", "seconds")
     rows = []
     for name, log, trees, seconds in args.run:
-        res = score(reference, log, trees, float(seconds))
-        reasons = with_measurement(res, man.check(man.load(manifests[name])) if name in manifests else ["no manifest"])
+        manifest = man.load(manifests[name]) if name in manifests else None
+        res = score(reference, log, trees, float(seconds), args.burnin_variable or man.burnin_variable(manifest))
+        reasons = with_measurement(res, man.check(manifest) if manifest is not None else ["no manifest"])
         res["official"] = not reasons
         res["not_official_because"] = reasons
         results[name] = res

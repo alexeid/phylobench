@@ -131,7 +131,7 @@ Check a submitted summary against the raw files (maintainers); a summary that ve
 
 | Measure | Definition |
 | --- | --- |
-| Burn-in | The first sample that starts ten consecutive samples with log likelihood inside the reference's central 99% range. Everything before it is discarded |
+| Burn-in | The first sample that starts ten consecutive samples with log likelihood inside the reference's central 99% range. Everything before it is discarded. A sampler that computes the likelihood differently, so that its log likelihood is not on the reference's scale, names another column of the reference instead, such as `Tree.treeLength`: `"burnin_variable": "Tree.treeLength"` in the manifest (or `--burnin-variable` with `score`). The entry page says which column was used |
 | Target clades | Clades with reference frequency between 0.05 and 0.95 |
 | Correctness | For each target clade, the difference between the run's frequency and the reference's, divided by its standard error (from the reference's between-run spread and the run's own effective sample size). A run is consistent if the largest absolute value is at most 4.5 |
 | Clade ESS | Effective sample size of each target clade's presence indicator after burn-in: worst, 10th percentile, median. A clade that never changes state in a run gets 1 |
@@ -168,6 +168,7 @@ The minimum is noisy even so; samplers are compared on the median over several s
 | Issue | Consequence |
 | --- | --- |
 | The burn-in rule uses only the log likelihood range | A chain stuck in a region with a slightly lower likelihood passes burn-in; it is caught by the clade check instead |
+| Another burn-in column is a weaker test than the log likelihood | Tree length can enter its range before the topology has settled, so burn-in may be judged earlier; the clade check still applies, and rates count the whole run, burn-in included |
 | The reference is built from runs of the programs being compared | It needs runs from a second program, and longer ones, before it is trusted |
 | Runs are scored from files the submitter produced | Nothing yet verifies that a log came from the stated model |
 | Times are from one laptop under varying load | Rates are comparable only within a batch run together |

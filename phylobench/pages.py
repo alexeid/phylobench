@@ -47,7 +47,7 @@ def record(reference, name, log, trees, screen_output_path, manifest_path, xml_p
     manifest = man.load(manifest_path)
     # BEAST prints its run time; for other software the manifest states it
     seconds = seconds_from(text) or manifest.get("seconds")
-    result = score(reference, log, trees, seconds)
+    result = score(reference, log, trees, seconds, man.burnin_variable(manifest))
     reasons = with_measurement(result, man.check(manifest))
     result.update({"name": name, "manifest": manifest, "official": not reasons, "not_official_because": reasons,
                    "operators": parse_operators(text),
@@ -144,7 +144,8 @@ def render_run(rec, problem, style):
     low_name, low = lowest(rec)
     summary = [("Steps", _n(steps)), ("Wall-clock time", f"{_n(seconds)} s" if seconds else "n/a"),
                ("Time per step", f"{_n(seconds / steps * 1e6, 1)} microseconds" if seconds else "n/a"),
-               ("Burn-in", "never reached the reference range" if rec["burnin_steps"] is None else f"{_n(rec['burnin_steps'])} steps"),
+               ("Burn-in", ("never reached the reference range" if rec["burnin_steps"] is None else f"{_n(rec['burnin_steps'])} steps")
+                + ("" if rec.get("burnin_variable", "likelihood") == "likelihood" else f", judged by {esc(rec['burnin_variable'])}")),
                ("Official score", "yes" if rec["official"] else "no: " + esc("; ".join(rec["not_official_because"])))]
     sub = rec.get("submission")
     if sub:
