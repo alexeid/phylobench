@@ -8,5 +8,7 @@
  "dates": "months after seroconversion from the taxon name (p9cMMM_xx), divided by 12, forward in time",
  "model": "model.md",
  "reference": "reference.json",
- "suite": "core"
+ "suite": "core",
+ "version": 2,
+ "definition": "calibration.xml"
 }
