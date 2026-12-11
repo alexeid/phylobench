@@ -405,7 +405,7 @@ def write_site(docs_dir, blocks):
     page = open(path).read()
     if START not in page or END not in page:
         raise ValueError(f"{path} has no results markers")
-    body = '<section>\n<h2>Results</h2>\n' + "".join(blocks) + '</section>\n'
+    body = '<section>\n<h2>Results</h2>\n' + "".join(blocks) + '</section>\n' if blocks else ""
     page = page[:page.index(START) + len(START)] + "\n" + body + page[page.index(END):]
     with open(path, "w") as f:
         f.write(page)

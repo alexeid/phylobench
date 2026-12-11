@@ -132,7 +132,7 @@ def main():
         if os.path.isfile("site.json"):
             pages.MAINTAINER = json.load(open("site.json")).get("maintainer") or {}
         style = re.search(r"<style>(.*?)</style>", open(os.path.join(args.docs, "index.html")).read(), re.S).group(1)
-        blocks = []
+        blocks, counts = [], {}
         for problem_dir in args.problem:
             problem = os.path.basename(os.path.normpath(problem_dir))
             records = []
@@ -144,10 +144,15 @@ def main():
                         out.write("\n")
                 records.append(rec)
             pages.write_pages(problem, records, os.path.join(args.docs, problem), style, problem_dir, notes, args.repository)
-            if records:
-                blocks.append(pages.render_summary(problem, records, notes))
+            counts[problem] = len(records)
             print(f"{problem}: problem page and {len(records)} run pages written to {os.path.join(args.docs, problem)}")
+        # results live on each problem's page; the front page lists the problems and how many runs each has
         pages.write_site(args.docs, blocks)
+        front = os.path.join(args.docs, "index.html")
+        page = open(front).read()
+        for problem, count in counts.items():
+            page = re.sub(rf'(<td class="num runs" data-problem="{re.escape(problem)}">)[^<]*(</td>)', rf"\g<1>{count}\g<2>", page)
+        open(front, "w").write(page)
         return
     if args.command == "reference":
         reference = ref.build([(x[1], x[2]) for x in args.run], burnin=args.burnin, description=args.description,
