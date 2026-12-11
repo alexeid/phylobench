@@ -104,6 +104,17 @@ class Basic(unittest.TestCase):
             self.assertFalse(mixed["golden"])
             self.assertTrue(any("differ between runs" in r for r in mixed["not_golden_because"]))
 
+    def test_augmented_likelihood(self):
+        from phylobench import manifest as man
+        base = {"program": "BEAST", "program_version": "2.8.0", "threads": 1, "hardware": "x", "starting_tree": "random", "seed": 1,
+                "java_version": "25", "calibration_seconds": 60.0,
+                "source_code": {"s": {"commit": "abc", "link": "https://example.org/abc", "pushed": True, "uncommitted_changes": False}}}
+        self.assertEqual(man.check({**base, "likelihood": "beagle", "likelihood_version": "4.0.0"}), [])
+        self.assertTrue(any("BEAGLE" in r for r in man.check({**base, "likelihood": "own code", "likelihood_version": "1"})))
+        augmented = {**base, "likelihood": "augmented: explicit mutation histories"}
+        self.assertTrue(any("burnin_variable" in r for r in man.check(augmented)))
+        self.assertEqual(man.check({**augmented, "burnin_variable": "Tree.treeLength"}), [])
+
     def test_operator_table(self):
         from phylobench import pages
         text = ("Operator                              Tuning    #accept    #reject      Pr(m)  Pr(acc|m)\n"
@@ -123,7 +134,7 @@ class Basic(unittest.TestCase):
                 "source_code": {"sampler": {"commit": "a" * 40, "uncommitted_changes": False, "pushed": True,
                                             "link": "https://example.org/o/r/commit/" + "a" * 40}}}
         self.assertEqual(check(good), [])
-        self.assertIn("the likelihood must be computed with BEAGLE", check({**good, "likelihood": "java"}))
+        self.assertTrue(any("must be computed with BEAGLE" in r for r in check({**good, "likelihood": "java"})))
         self.assertIn("threads must be 1", check({**good, "threads": 4}))
         self.assertIn("missing 'seed'", check({k: v for k, v in good.items() if k != "seed"}))
         source = good["source_code"]["sampler"]

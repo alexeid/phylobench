@@ -17,10 +17,18 @@ def burnin_variable(manifest):
 
 def check(manifest):
     """Returns the list of reasons the run is not official; empty if it is."""
-    problems = [f"missing '{key}'" for key in REQUIRED if manifest.get(key) in (None, "")]
     likelihood = str(manifest.get("likelihood", "")).lower()
-    if likelihood and not likelihood.startswith("beagle"):
-        problems.append("the likelihood must be computed with BEAGLE")
+    # A sampler with an augmented state (explicit mutation histories, say) computes the likelihood of the tree
+    # together with that state, in its own code: BEAGLE and its version do not apply. Its log likelihood is on
+    # another scale than the reference's, so it names the column its burn-in is judged by.
+    augmented = likelihood.startswith("augmented")
+    required = [key for key in REQUIRED if not (augmented and key == "likelihood_version")]
+    problems = [f"missing '{key}'" for key in required if manifest.get(key) in (None, "")]
+    if augmented:
+        if burnin_variable(manifest) == "likelihood":
+            problems.append("an augmented likelihood is not on the reference's scale: name a 'burnin_variable', e.g. Tree.treeLength")
+    elif likelihood and not likelihood.startswith("beagle"):
+        problems.append("the tree likelihood must be computed with BEAGLE (or the manifest must declare an augmented likelihood)")
     if manifest.get("threads") not in (None, "", 1):
         problems.append("threads must be 1")
     sources = manifest.get("source_code") or {}

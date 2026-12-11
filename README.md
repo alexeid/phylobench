@@ -144,7 +144,7 @@ rules. Anything else is scored and shown, but marked as not official.
 
 | Rule | Requirement |
 | --- | --- |
-| Likelihood | Computed with the BEAGLE library; the manifest names the resource (for example `beagle-cpu-sse`) and its version |
+| Likelihood | The tree likelihood is computed with the BEAGLE library; the manifest names the resource (for example `beagle-cpu-sse`) and its version. A sampler that augments the state, for example with explicit mutation histories, and so computes the likelihood of the tree together with that state in its own code, declares `"likelihood": "augmented: <what the state holds>"` instead and names its burn-in column |
 | Threads | One thread per chain |
 | Manifest fields | `program`, `program_version`, `likelihood`, `likelihood_version`, `threads`, `hardware`, `starting_tree`, `seed` |
 | Starting tree | Stated: `random`, or the method used to build it |
