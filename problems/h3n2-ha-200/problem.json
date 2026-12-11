@@ -7,7 +7,7 @@
  "time_unit": "year",
  "dates": "sampling date from the taxon name after the last '|'; decimal year = year + (day of year - 1) / days in year (BEAST's TraitSet rule), forward in time; the ISO date is kept in the third column",
  "model": "model.md",
- "reference": null,
+ "reference": "reference.json",
  "starting_tree": "the source analysis starts from a UPGMA tree",
  "suite": "core"
 }

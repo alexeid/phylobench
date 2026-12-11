@@ -56,7 +56,8 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <body>
 <main>
 <div class="crumbs"><a href="../index.html">phylobench</a></div>
-<header><h1>Influenza A/H3N2 haemagglutinin, 200 dated sequences, 1980 to 2019</h1><p>Problem <code>h3n2-ha-200</code>. <span class="pill bad">No reference yet</span></p></header>
+<header><h1>Influenza A/H3N2 haemagglutinin, 200 dated sequences, 1980 to 2019</h1><p>Problem <code>h3n2-ha-200</code>. <span class="pill ok">Golden reference</span></p></header>
+<section><h2>Results</h2><p>No runs yet.</p></section>
 <section><h2>Data</h2><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
 <tr><td>Taxa</td><td>200</td></tr>
 <tr><td>Sites</td><td>1,734</td></tr>
@@ -68,7 +69,7 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <div class="frame"><table><thead><tr><th>Component</th><th>Specification</th></tr></thead>
 <tr><td>Tree</td><td>Rooted time tree, tips fixed at their sampling dates</td></tr>
 <tr><td>Tree prior</td><td>Kingman coalescent, constant population size N (a pair of lineages coalesces at rate 1/N)</td></tr>
-<tr><td>Population size</td><td>Prior density proportional to 1/N on N &gt; 0</td></tr>
+<tr><td>Population size</td><td>Prior density proportional to 1/N on 1e-10 &lt; N &lt; 1e10</td></tr>
 <tr><td>Clock</td><td>Strict; rate r substitutions per site per year; uniform prior on 0 &lt; r &lt;= 0.01</td></tr>
 <tr><td>Substitution model</td><td>HKY with estimated base frequencies</td></tr>
 <tr><td>Kappa</td><td>Log-normal prior, M = 1, S = 1.25</td></tr>
@@ -77,12 +78,28 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <tr><td>Data</td><td><code>alignment.fasta</code> with dates in <code>dates.tsv</code>; gaps and the ambiguity codes K, R, Y as in the usual likelihood</td></tr>
 </table></div>
 <p>Differences from the <code>rsv2</code> and <code>shankarappa-p9</code> problems: the Dirichlet prior on base frequencies, the upper bound on the clock rate and the lower bound on the gamma shape.</p>
-<p>The decimal years in <code>dates.tsv</code> use the same rule as BEAST&#x27;s <code>TraitSet</code> with a <code>dateFormat</code>: year + (day of year - 1) divided by 365, or by 366 in a leap year. The source XML reads its dates through <code>feast.fileio.TraitSetFromTaxonSet</code>; this was checked by running the source XML with feast 11.0.1 on BEAST 2.8: the dates it gives the 200 tips are the values in <code>dates.tsv</code>.</p></section>
-<section><h2>Reference</h2><p>No reference has been built for this problem yet, so runs on it cannot be scored.</p></section>
+<p>The decimal years in <code>dates.tsv</code> use the same rule as BEAST&#x27;s <code>TraitSet</code> with a <code>dateFormat</code>: year + (day of year - 1) divided by 365, or by 366 in a leap year. The source XML reads its dates through <code>feast.fileio.TraitSetFromTaxonSet</code>; this was checked by running the source XML with feast 11.0.1 on BEAST 2.8: the dates it gives the 200 tips are the values in <code>dates.tsv</code>.</p>
+<p>The definition is the pair of example files the TargetedBeast authors publish for this data set, as converted to BEAST 2.8 in the port of that package: <code>reference_runs/reference_chain_default.xml</code> (standard operators) and <code>reference_runs/reference_chain_targeted.xml</code> (the authors&#x27; targeted operators). Both hold the same model. Where this table and the files disagree, the files are right. The only edit made here is the logging interval of the trace and tree logs (500 to 5000 steps).</p>
+<p>The conversion to BEAST 2.8 replaced three priors that its typed classes cannot express as written:</p>
+<div class="frame"><table><thead><tr><th>Parameter</th><th>BEAST 2.7 file</th><th>BEAST 2.8 file</th></tr></thead>
+<tr><td>Population size</td><td>1/N</td><td>Log-uniform on 1e-10 to 1e10 (the same density, with bounds)</td></tr>
+<tr><td>Clock rate</td><td>Uniform, upper bound 0.01</td><td>Uniform on 0 to 0.01</td></tr>
+<tr><td>Gamma shape</td><td>Exponential with a lower bound of 0.1 on the parameter</td><td>Exponential truncated below at 0.1</td></tr>
+</table></div>
+<p><code>reference.json</code> records the four runs the reference posterior was built from: two with the heat-bath operator schedule on the default file and two with TargetedBeast as the authors&#x27; file sets it up, 40 million steps each. That was about ten times longer than a golden reference needed (smallest clade ESS in a run 3,367).</p></section>
+<section><h2>Reference</h2><p>Four chains of 40 million steps on the TargetedBeast authors&#x27; example files for this data set (BEAST 2.8 port), logged every 5000 steps: two of the heat-bath operator schedule on the default file and two of TargetedBeast as the authors&#x27; targeted file sets it up. Definition files and run records are in reference_runs.</p><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Runs</td><td>4, from 2 of heat-bath-schedule, 2 of targetedbeast</td></tr>
+<tr><td>Samples per run after burn-in</td><td>7,201</td></tr>
+<tr><td>Scored clades (frequency 0.05 to 0.95)</td><td>471</td></tr>
+<tr><td>Smallest clade ESS in any run</td><td>3,109</td></tr>
+<tr><td>Spread of clade frequencies between runs</td><td>mean sd 0.0038, largest 0.0122</td></tr>
+</table></div></section>
 <section><h2>Files</h2><div class="frame"><table><thead><tr><th>File</th><th>What it is</th></tr></thead>
 <tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/h3n2-ha-200/alignment.fasta"><code>alignment.fasta</code></a></td><td>The sequences</td></tr>
 <tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/h3n2-ha-200/dates.tsv"><code>dates.tsv</code></a></td><td>Sampling date of each sequence</td></tr>
 <tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/h3n2-ha-200/model.md"><code>model.md</code></a></td><td>The model, as on this page</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/h3n2-ha-200/reference.json"><code>reference.json</code></a></td><td>The reference posterior: clade frequencies and the range of every logged quantity</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/h3n2-ha-200/reference_runs"><code>reference_runs</code></a></td><td>Manifest, screen output and configuration of each reference run</td></tr>
 </table></div></section>
 <section><h2>Submitting a run</h2><p>See <a href="../submit.html">how to submit</a>.</p></section>
 
