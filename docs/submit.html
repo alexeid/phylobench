@@ -71,6 +71,7 @@ pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: 
 <thead><tr><th>File</th><th>Requirement</th></tr></thead>
 <tr><td>Configuration</td><td>The file that was run (for BEAST, the XML)</td></tr>
 <tr><td>Trace log</td><td>Tab-separated, one row per sample, first column the step number, with a <code>likelihood</code> column</td></tr>
+<tr><td>Samplers with an augmented state</td><td>A sampler that carries extra state, such as explicit mutation histories, computes the likelihood of the tree together with that state, so its log likelihood is not on the reference's scale and BEAGLE does not apply. In the manifest put <code>"likelihood": "augmented: what the state holds"</code> and name the column that burn-in is judged by, for example <code>"burnin_variable": "Tree.treeLength"</code>. The run page says which column was used</td></tr>
 <tr><td>Tree file</td><td>NEXUS, one tree per sample, tip names as in the problem's <code>alignment.fasta</code></td></tr>
 <tr><td>Screen output</td><td>What the program printed</td></tr>
 <tr><td>Manifest</td><td>A small JSON file saying who submits the run and what produced it: your name (shown with the run; affiliation and a public link are optional), program and version, likelihood library, threads, hardware, seed, run time, calibration time, and a link to the exact commit or release of the sampler. Template: <code>manifest.example.json</code></td></tr>
