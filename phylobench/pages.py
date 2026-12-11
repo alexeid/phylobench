@@ -6,7 +6,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from . import manifest as man
-from .score import score
+from .score import score, with_measurement
 
 
 def parse_operators(screen_output):
@@ -48,7 +48,7 @@ def record(reference, name, log, trees, screen_output_path, manifest_path, xml_p
     # BEAST prints its run time; for other software the manifest states it
     seconds = seconds_from(text) or manifest.get("seconds")
     result = score(reference, log, trees, seconds)
-    reasons = man.check(manifest)
+    reasons = with_measurement(result, man.check(manifest))
     result.update({"name": name, "manifest": manifest, "official": not reasons, "not_official_because": reasons,
                    "operators": parse_operators(text),
                    "operator_xml": operator_xml(open(xml_path).read()) if xml_path else []})
@@ -334,6 +334,9 @@ def render_problem(problem_dir, records, notes, style, repository=None):
 
 
 def write_pages(problem, records, out_dir, style, problem_dir=None, notes=None, repository=None):
+    for rec in records:          # records kept from before the measurement conditions existed are judged by them too
+        rec["not_official_because"] = with_measurement(rec, rec.get("not_official_because", []))
+        rec["official"] = not rec["not_official_because"]
     """One page per run, and the problem's page as the index (a bare table of runs when the problem directory is not given)."""
     os.makedirs(out_dir, exist_ok=True)
     for rec in records:

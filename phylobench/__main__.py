@@ -5,7 +5,7 @@ import os
 import re
 
 from . import reference as ref
-from .score import score
+from .score import score, with_measurement
 from . import manifest as man
 from . import pages
 from . import runner
@@ -186,7 +186,7 @@ def main():
     rows = []
     for name, log, trees, seconds in args.run:
         res = score(reference, log, trees, float(seconds))
-        reasons = man.check(man.load(manifests[name])) if name in manifests else ["no manifest"]
+        reasons = with_measurement(res, man.check(man.load(manifests[name])) if name in manifests else ["no manifest"])
         res["official"] = not reasons
         res["not_official_because"] = reasons
         results[name] = res

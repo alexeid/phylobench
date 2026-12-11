@@ -59,6 +59,19 @@ class Basic(unittest.TestCase):
             stuck = score(ref, *write_run(d, "stuck", rng, n=100, start_low=100), seconds=10)
             self.assertEqual(stuck["status"], "did not reach the reference range")
 
+    def test_measurement_conditions(self):
+        from phylobench.score import measurement_problems, with_measurement
+        sound = {"clades": {"ess_worst": 400.0}, "trees_after_burnin": 2000}
+        self.assertEqual(measurement_problems(sound), [])
+        short = {"clades": {"ess_worst": 150.0}, "trees_after_burnin": 2000}
+        self.assertTrue(measurement_problems(short)[0].startswith("too short"))
+        saturated = {"clades": {"ess_worst": 1500.0}, "trees_after_burnin": 2000}
+        self.assertTrue(measurement_problems(saturated)[0].startswith("saturated"))
+        reasons = with_measurement(saturated, ["no manifest"])
+        self.assertEqual(len(reasons), 2)
+        self.assertEqual(with_measurement(saturated, reasons), reasons)          # added once
+        self.assertEqual(measurement_problems({"status": "did not reach the reference range"}), [])
+
     def test_golden_reference(self):
         rng = np.random.default_rng(5)
         with tempfile.TemporaryDirectory() as d:

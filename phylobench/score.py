@@ -8,6 +8,29 @@ from .io import read_log, read_trees
 
 WINDOW = 10          # consecutive samples that must lie in the reference range to end burn-in
 MAX_Z = 4.5          # largest clade-frequency z score that still counts as consistent with the reference
+MIN_WORST_ESS = 200.0          # a run is long enough when its worst clade ESS reaches this
+MAX_ESS_FRACTION = 0.5         # and logged densely enough when its worst clade ESS is at most this share of the trees kept
+
+
+def measurement_problems(result):
+    """Why a run's worst clade ESS is not a sound measurement of speed: [] if it is. The run's length and logging
+    interval are the sampler's choice; these two conditions are what they must achieve. Works on stored records too."""
+    clades, kept = result.get("clades"), result.get("trees_after_burnin")
+    if not clades or not kept:
+        return []
+    worst, problems = clades["ess_worst"], []
+    if worst < MIN_WORST_ESS:
+        problems.append(f"too short: worst clade ESS {worst:.0f} is below {MIN_WORST_ESS:.0f}")
+    if worst > MAX_ESS_FRACTION * kept:
+        problems.append(f"saturated: worst clade ESS {worst:.0f} is more than half of the {kept} trees kept, so the run "
+                        "understates the sampler; log more often")
+    return problems
+
+
+def with_measurement(result, reasons):
+    """The reasons a score is not official, with the measurement conditions added (once)."""
+    result["measurement"] = measurement_problems(result)
+    return list(reasons) + [p for p in result["measurement"] if p not in reasons]
 
 
 def burnin_state(states, values, low, high, window=WINDOW):
@@ -85,4 +108,5 @@ def score(reference, log_path, trees_path, seconds=None, variable="likelihood"):
             "clade_ess_median": float(np.median(esses) / hours),
         }
         result["burnin_seconds"] = seconds * start / total_steps
+    result["measurement"] = measurement_problems(result)
     return result

@@ -10,6 +10,8 @@ import subprocess
 import time
 import xml.etree.ElementTree as ET
 
+from .score import with_measurement
+
 
 def load_config(path):
     """How to start BEAST on this machine: java, java_options, module_path, main, package_path (optional)."""
@@ -256,6 +258,6 @@ def refresh(record, calibration_file=None, checkouts=None):
             notes.append("calibration time of the same machine and software stack attached after the run")
     if notes:
         record["bookkeeping_notes"] = sorted(set(record.get("bookkeeping_notes", []) + notes))
-        reasons = man.check(manifest)
+        reasons = with_measurement(record, man.check(manifest))
         record["official"], record["not_official_because"] = not reasons, reasons
     return notes

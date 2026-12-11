@@ -100,6 +100,13 @@ a { color: var(--accent); }
 </table></div>
 <h3>Protocol for an official score</h3>
 <p>BEAGLE likelihood, one thread, a random starting tree, and a manifest stating the program and package versions, hardware and seed.</p>
+<p>The length of a run and how often it logs trees are the entrant's choice, because a fast sampler needs a far shorter run than a slow one. The run must meet two conditions, which make its worst clade ESS a sound measurement:</p>
+<div class="frame"><table>
+<thead><tr><th>Condition</th><th>Rule</th><th>Why</th></tr></thead>
+<tr><td>Long enough</td><td>Worst clade ESS at least 200</td><td>Below that the smallest ESS is too noisy to rank on</td></tr>
+<tr><td>Logged densely enough</td><td>Worst clade ESS at most half the trees kept after burn-in</td><td>When successive logged trees are nearly independent, the ESS runs into the number of trees and understates the sampler</td></tr>
+</table></div>
+<p class="sub">A run that fails either is still scored and shown, with the reason, but is not official. Because the minimum is noisy, samplers are compared on the median over several seeds.</p>
 </section>
 
 <section>

@@ -151,6 +151,18 @@ rules. Anything else is scored and shown, but marked as not official.
 
 Every score in `results/` so far was made with BEAST's Java likelihood and has no manifest, so none is official.
 
+The length of a run and its logging interval are the entrant's choice: a fast sampler needs a far shorter run than a
+slow one, and a fixed length suits neither. A run must instead meet two conditions, checked by the scorer, which make
+its worst clade ESS a sound measurement. A run that fails either is scored and shown with the reason, but is not
+official.
+
+| Condition | Rule | Why |
+| --- | --- | --- |
+| Long enough | Worst clade ESS at least 200 | Below that the smallest ESS is too noisy to rank on |
+| Logged densely enough | Worst clade ESS at most half the trees kept after burn-in | When successive logged trees are nearly independent the ESS runs into the number of trees and understates the sampler |
+
+The minimum is noisy even so; samplers are compared on the median over several seeds.
+
 ## Known weaknesses
 
 | Issue | Consequence |
