@@ -13,5 +13,11 @@
   "note": "the schedule named in the unedited file, with its defaults: height and lineage proposed together, and the choice of subtree learned during the run.",
   "link": "https://github.com/alexeid/heat-bath-spr",
   "link_text": "The package"
+ },
+ "TargetedBeast, authors' example setup (BEAST 2.8 port)": {
+  "title": "TargetedBeast, as its authors' example file sets it up",
+  "note": "an unofficial BEAST 2.8 port of TargetedBeast 2.2.0, not yet reviewed by its authors and set up as they document. Figures are provisional.",
+  "link": "https://github.com/nicfel/targetedbeast/pull/4",
+  "link_text": "The port"
  }
 }

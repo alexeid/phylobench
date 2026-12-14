@@ -1,0 +1,307 @@
+{
+ "burnin_seconds": 7.672068583333333,
+ "burnin_steps": 31000.0,
+ "burnin_variable": "likelihood",
+ "clades": {
+  "count": 471,
+  "ess_median": 4302.302373706666,
+  "ess_p10": 1962.8956728114988,
+  "ess_worst": 98.58402603891433,
+  "max_abs_frequency_difference": 0.14610944620799637,
+  "max_abs_z": 6.017816176870868,
+  "rms_frequency_difference": 0.01587664308951712
+ },
+ "manifest": {
+  "calibration_seconds": 184.823,
+  "date": "2026-12-14",
+  "hardware": "Apple M5 Pro (arm64), Darwin 25.6.0",
+  "hardware_details": {
+   "architecture": "arm64",
+   "cpu": "Apple M5 Pro",
+   "logical_cores": 18,
+   "os": "Darwin 25.6.0"
+  },
+  "java_options": [
+   "-Djava.library.path=/usr/local/lib",
+   "--enable-native-access=beagle",
+   "--add-modules",
+   "feast"
+  ],
+  "java_vendor": "Homebrew",
+  "java_version": "27.0.1.0.3",
+  "java_vm": "OpenJDK 64-Bit Server VM",
+  "likelihood": "beagle",
+  "likelihood_flags": "PRECISION_DOUBLE COMPUTATION_SYNCH EIGEN_REAL SCALING_MANUAL SCALERS_RAW VECTOR_SSE THREADING_NONE PROCESSOR_CPU FRAMEWORK_CPU",
+  "likelihood_resource": "CPU (arm64)",
+  "likelihood_version": "4.0.0 (PRE-RELEASE)",
+  "load_at_start": {
+   "load_average_1min": 5.17
+  },
+  "packages": {},
+  "program": "BEAST",
+  "program_version": "2.8.0 rc4",
+  "sampler": "BEAUti 2.8 standard operators",
+  "seconds": 2969.833,
+  "seed": 621,
+  "source_code": {
+   "phylobench": {
+    "commit": "5593367206284faa58731b4f242efd75cda5a52b",
+    "link": "https://github.com/alexeid/phylobench/commit/5593367206284faa58731b4f242efd75cda5a52b",
+    "pushed": true,
+    "repository": "https://github.com/alexeid/phylobench",
+    "uncommitted_changes": false
+   }
+  },
+  "starting_tree": "as in the XML",
+  "threads": 1,
+  "xml_sha256": "2af11da5ef4a41a33f954309db92b282f082249855d3481332ba61213492f530"
+ },
+ "measurement": [
+  "too short: worst clade ESS 99 is below 200"
+ ],
+ "name": "beauti-standard.621",
+ "not_official_because": [
+  "too short: worst clade ESS 99 is below 200"
+ ],
+ "official": false,
+ "operator_xml": [
+  "<operator id=\"StrictClockRateScaler.c:infB_HA\" spec=\"beast.base.spec.evolution.operator.AdaptableOperatorSampler\" weight=\"0.25\">\n            <parameter idref=\"clockRate.c:infB_HA\" />\n            <operator id=\"AVMNOperator.infB_HA\" spec=\"beast.base.spec.evolution.operator.AdaptableVarianceMultivariateNormalOperator\" allowNonsense=\"true\" beta=\"0.05\" burnin=\"400\" initial=\"800\" weight=\"0.1\">\n                <transformations id=\"AVMNSumTransform.infB_HA\" spec=\"beast.base.spec.inference.operator.Transform$LogConstrainedSumTransform\">\n                    <f idref=\"freqParameter.s:infB_HA\" />\n                </transformations>\n                <transformations id=\"AVMNLogTransform.infB_HA\" spec=\"beast.base.spec.inference.operator.Transform$LogTransform\">\n                    <f idref=\"clockRate.c:infB_HA\" />\n                    <f idref=\"gammaShape.s:infB_HA\" />\n                    <f idref=\"kappa.s:infB_HA\" />\n                </transformations>\n                <transformations id=\"AVMNNoTransform.infB_HA\" spec=\"beast.base.spec.inference.operator.Transform$NoTransform\">\n                    \n                </transformations>\n            </operator>\n            <operator id=\"StrictClockRateScalerX.c:infB_HA\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@clockRate.c:infB_HA\" upper=\"10.0\" weight=\"3.0\" />\n        </operator>",
+  "<operator id=\"AVMNOperator.infB_HA\" spec=\"beast.base.spec.evolution.operator.AdaptableVarianceMultivariateNormalOperator\" allowNonsense=\"true\" beta=\"0.05\" burnin=\"400\" initial=\"800\" weight=\"0.1\">\n                <transformations id=\"AVMNSumTransform.infB_HA\" spec=\"beast.base.spec.inference.operator.Transform$LogConstrainedSumTransform\">\n                    <f idref=\"freqParameter.s:infB_HA\" />\n                </transformations>\n                <transformations id=\"AVMNLogTransform.infB_HA\" spec=\"beast.base.spec.inference.operator.Transform$LogTransform\">\n                    <f idref=\"clockRate.c:infB_HA\" />\n                    <f idref=\"gammaShape.s:infB_HA\" />\n                    <f idref=\"kappa.s:infB_HA\" />\n                </transformations>\n                <transformations id=\"AVMNNoTransform.infB_HA\" spec=\"beast.base.spec.inference.operator.Transform$NoTransform\">\n                    \n                </transformations>\n            </operator>",
+  "<operator id=\"StrictClockRateScalerX.c:infB_HA\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@clockRate.c:infB_HA\" upper=\"10.0\" weight=\"3.0\" />",
+  "<operator id=\"gammaShapeScaler.s:infB_HA\" spec=\"beast.base.spec.evolution.operator.AdaptableOperatorSampler\" weight=\"0.25\">\n            <parameter idref=\"gammaShape.s:infB_HA\" />\n            <operator idref=\"AVMNOperator.infB_HA\" />\n            <operator id=\"gammaShapeScalerX.s:infB_HA\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@gammaShape.s:infB_HA\" scaleFactor=\"0.5\" upper=\"10.0\" weight=\"0.1\" />\n        </operator>",
+  "<operator id=\"gammaShapeScalerX.s:infB_HA\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@gammaShape.s:infB_HA\" scaleFactor=\"0.5\" upper=\"10.0\" weight=\"0.1\" />",
+  "<operator id=\"KappaScaler.s:infB_HA\" spec=\"beast.base.spec.evolution.operator.AdaptableOperatorSampler\" weight=\"0.25\">\n            <parameter idref=\"kappa.s:infB_HA\" />\n            <operator idref=\"AVMNOperator.infB_HA\" />\n            <operator id=\"KappaScalerX.s:infB_HA\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@kappa.s:infB_HA\" scaleFactor=\"0.1\" upper=\"10.0\" weight=\"0.1\" />\n        </operator>",
+  "<operator id=\"KappaScalerX.s:infB_HA\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@kappa.s:infB_HA\" scaleFactor=\"0.1\" upper=\"10.0\" weight=\"0.1\" />",
+  "<operator id=\"FrequenciesExchanger.s:infB_HA\" spec=\"beast.base.spec.evolution.operator.AdaptableOperatorSampler\" weight=\"0.25\">\n            <parameter idref=\"freqParameter.s:infB_HA\" />\n            <operator idref=\"AVMNOperator.infB_HA\" />\n            <operator id=\"FrequenciesExchangerX.s:infB_HA\" spec=\"beast.base.spec.inference.operator.DeltaExchangeOperator\" delta=\"0.01\" weight=\"0.1\">\n                <parameter idref=\"freqParameter.s:infB_HA\" />\n            </operator>\n        </operator>",
+  "<operator id=\"FrequenciesExchangerX.s:infB_HA\" spec=\"beast.base.spec.inference.operator.DeltaExchangeOperator\" delta=\"0.01\" weight=\"0.1\">\n                <parameter idref=\"freqParameter.s:infB_HA\" />\n            </operator>",
+  "<operator id=\"CoalescentConstantTreeScaler.t:infB_HA\" spec=\"beast.base.spec.evolution.operator.UpDownOperator\" scaleFactor=\"0.1\" weight=\"4.0\">\n            <up idref=\"Tree.t:infB_HA\" />\n        </operator>",
+  "<operator id=\"CoalescentConstantTreeRootScaler.t:infB_HA\" spec=\"beast.base.spec.evolution.operator.ScaleTreeOperator\" rootOnly=\"true\" scaleFactor=\"0.1\" tree=\"@Tree.t:infB_HA\" upper=\"10.0\" weight=\"3.0\" />",
+  "<operator id=\"CoalescentConstantUniformOperator.t:infB_HA\" spec=\"kernel.BactrianNodeOperator\" tree=\"@Tree.t:infB_HA\" weight=\"30.0\" />",
+  "<operator id=\"CoalescentConstantSubtreeSlide.t:infB_HA\" spec=\"kernel.BactrianSubtreeSlide\" tree=\"@Tree.t:infB_HA\" weight=\"15.0\" />",
+  "<operator id=\"CoalescentConstantNarrow.t:infB_HA\" spec=\"Exchange\" tree=\"@Tree.t:infB_HA\" weight=\"15.0\" />",
+  "<operator id=\"CoalescentConstantWide.t:infB_HA\" spec=\"Exchange\" isNarrow=\"false\" tree=\"@Tree.t:infB_HA\" weight=\"3.0\" />",
+  "<operator id=\"CoalescentConstantWilsonBalding.t:infB_HA\" spec=\"WilsonBalding\" tree=\"@Tree.t:infB_HA\" weight=\"3.0\" />",
+  "<operator id=\"PopSizeScaler.t:infB_HA\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@popSize.t:infB_HA\" upper=\"10.0\" weight=\"3.0\" />",
+  "<operator id=\"strictClockUpDownOperatorX.c:infB_HA\" spec=\"beast.base.spec.evolution.operator.UpDownOperator\" scaleFactor=\"0.0001\" weight=\"3.0\">\n            <up idref=\"clockRate.c:infB_HA\" />\n            <down idref=\"Tree.t:infB_HA\" />\n            <down idref=\"popSize.t:infB_HA\" />\n        </operator>"
+ ],
+ "operators": [
+  {
+   "acceptance": 0.24573,
+   "accepted": 9306,
+   "note": "",
+   "operator": "beast.base.spec.evolution.operator.AdaptableOperatorSampler(StrictClockRateScaler.c:infB_HA)",
+   "rejected": 28565,
+   "share": 0.00313,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.29335,
+   "accepted": 11019,
+   "note": "",
+   "operator": "beast.base.spec.evolution.operator.AdaptableOperatorSampler(gammaShapeScaler.s:infB_HA)",
+   "rejected": 26543,
+   "share": 0.00313,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.30171,
+   "accepted": 11352,
+   "note": "",
+   "operator": "beast.base.spec.evolution.operator.AdaptableOperatorSampler(KappaScaler.s:infB_HA)",
+   "rejected": 26273,
+   "share": 0.00313,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.28983,
+   "accepted": 10813,
+   "note": "",
+   "operator": "beast.base.spec.evolution.operator.AdaptableOperatorSampler(FrequenciesExchanger.s:infB_HA)",
+   "rejected": 26495,
+   "share": 0.00313,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.22764,
+   "accepted": 136699,
+   "note": "",
+   "operator": "beast.base.spec.evolution.operator.UpDownOperator(CoalescentConstantTreeScaler.t:infB_HA)",
+   "rejected": 463814,
+   "share": 0.05,
+   "tuning": 0.05552
+  },
+  {
+   "acceptance": 0.28857,
+   "accepted": 129786,
+   "note": "",
+   "operator": "beast.base.spec.evolution.operator.ScaleTreeOperator(CoalescentConstantTreeRootScaler.t:infB_HA)",
+   "rejected": 319967,
+   "share": 0.0375,
+   "tuning": 0.02154
+  },
+  {
+   "acceptance": 0.31061,
+   "accepted": 1397666,
+   "note": "",
+   "operator": "kernel.BactrianNodeOperator(CoalescentConstantUniformOperator.t:infB_HA)",
+   "rejected": 3102058,
+   "share": 0.375,
+   "tuning": 2.63422
+  },
+  {
+   "acceptance": 0.2999,
+   "accepted": 675059,
+   "note": "",
+   "operator": "kernel.BactrianSubtreeSlide(CoalescentConstantSubtreeSlide.t:infB_HA)",
+   "rejected": 1575869,
+   "share": 0.1875,
+   "tuning": 0.19254
+  },
+  {
+   "acceptance": 0.38978,
+   "accepted": 876752,
+   "note": "",
+   "operator": "Exchange(CoalescentConstantNarrow.t:infB_HA)",
+   "rejected": 1372580,
+   "share": 0.1875,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.0027,
+   "accepted": 1214,
+   "note": "",
+   "operator": "Exchange(CoalescentConstantWide.t:infB_HA)",
+   "rejected": 448625,
+   "share": 0.0375,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.008,
+   "accepted": 3597,
+   "note": "",
+   "operator": "WilsonBalding(CoalescentConstantWilsonBalding.t:infB_HA)",
+   "rejected": 445864,
+   "share": 0.0375,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.28801,
+   "accepted": 129712,
+   "note": "",
+   "operator": "beast.base.spec.inference.operator.ScaleOperator(PopSizeScaler.t:infB_HA)",
+   "rejected": 320656,
+   "share": 0.0375,
+   "tuning": 0.16713
+  },
+  {
+   "acceptance": 0.34244,
+   "accepted": 154003,
+   "note": "",
+   "operator": "beast.base.spec.evolution.operator.UpDownOperator(strictClockUpDownOperatorX.c:infB_HA)",
+   "rejected": 295714,
+   "share": 0.0375,
+   "tuning": 0.05278
+  }
+ ],
+ "per_hour": {
+  "clade_ess_median": 5215.205213674977,
+  "clade_ess_p10": 2379.401273445812,
+  "clade_ess_worst": 119.50250863940552
+ },
+ "scalars": {
+  "CoalescentConstant": {
+   "ess": 2449.7770808038263,
+   "mean": -388.32001615155866,
+   "reference": -388.15653996394644,
+   "z": -0.5165867987473601
+  },
+  "Tree.height": {
+   "ess": 8341.18119673398,
+   "mean": 39.8489159974161,
+   "reference": 39.84803796522357,
+   "z": 0.1571677061552901
+  },
+  "Tree.treeLength": {
+   "ess": 2729.239897650382,
+   "mean": 167.56177168307363,
+   "reference": 167.5017484285691,
+   "z": 0.5066103804224303
+  },
+  "clockRate": {
+   "ess": 5209.852892382324,
+   "mean": 0.0037958725438128997,
+   "reference": 0.0037972196181640214,
+   "z": -0.47864388773084443
+  },
+  "freqParameter.1": {
+   "ess": 4419.866939998861,
+   "mean": 0.35534293779412135,
+   "reference": 0.3551965800325551,
+   "z": 0.7890860979451678
+  },
+  "freqParameter.2": {
+   "ess": 3884.6703219681804,
+   "mean": 0.19479332670858626,
+   "reference": 0.1948313523664188,
+   "z": -0.2897892853270186
+  },
+  "freqParameter.3": {
+   "ess": 4028.812418637476,
+   "mean": 0.21335961660696798,
+   "reference": 0.213254188736606,
+   "z": 0.7982324141198921
+  },
+  "freqParameter.4": {
+   "ess": 3578.9865868238862,
+   "mean": 0.23650411889032438,
+   "reference": 0.2367178788644201,
+   "z": -1.4238630725019479
+  },
+  "gammaShape": {
+   "ess": 7909.387908838038,
+   "mean": 0.35208002922525145,
+   "reference": 0.35224554946684966,
+   "z": -0.40315082570772115
+  },
+  "kappa": {
+   "ess": 9004.10508231884,
+   "mean": 8.794596331461802,
+   "reference": 8.790980153617873,
+   "z": 0.40286891980181777
+  },
+  "likelihood": {
+   "ess": 2559.2892276163625,
+   "mean": -10144.884875843023,
+   "reference": -10145.307876420728,
+   "z": 1.760201203056154
+  },
+  "popSize": {
+   "ess": 5486.938906253815,
+   "mean": 2.5996602137910547,
+   "reference": 2.6002378055970716,
+   "z": -0.0941778587876785
+  },
+  "posterior": {
+   "ess": 2399.598766137393,
+   "mean": -10533.63286570424,
+   "reference": -10533.8914991189,
+   "z": 0.8351560377497526
+  },
+  "prior": {
+   "ess": 2450.351665150421,
+   "mean": -388.74798986121755,
+   "reference": -388.5836226981716,
+   "z": -0.5151690611052665
+  },
+  "treeLikelihood": {
+   "ess": 2559.2892276163625,
+   "mean": -10144.884875843023,
+   "reference": -10145.307876420728,
+   "z": 1.760201203056154
+  }
+ },
+ "seconds": 2969.833,
+ "status": "differs from the reference",
+ "steps": 12000000.0,
+ "trees_after_burnin": 23939
+}
