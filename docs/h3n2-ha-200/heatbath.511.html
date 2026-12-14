@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>heatbath.511 on h3n2-ha-200</title>
+<style>
+:root {
+  /* layout: one reading column, wide tables scroll inside their own frame */
+  --paper: #f4f6f5; --panel: #ffffff; --ink: #17232b; --muted: #5a6b73; --rule: #d5dcdb;
+  --accent: #0d6b6e; --ok: #1f7a4a; --ok-bg: #e2f1e8; --bad: #a33a2b; --bad-bg: #f6e4e0; --warn: #8a6100; --warn-bg: #f6ecd2;
+  --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+main { max-width: 1320px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
+header h1 { font: 500 2.4rem/1.1 var(--display); margin: 0 0 10px; letter-spacing: -0.01em; }
+header p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 1.05rem; }
+.notice { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 12px 16px; max-width: 70ch; }
+.notice strong { color: var(--warn); }
+section { display: flex; flex-direction: column; gap: 14px; }
+h2 { font: 500 1.45rem/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--body); margin: 8px 0 0; }
+p { margin: 0; max-width: 68ch; }
+.sub { color: var(--muted); }
+.frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: bottom; }
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strong { font-weight: 500; color: var(--accent); }
+.nw { white-space: nowrap; }
+th.num { white-space: normal; }
+table.sortable th { cursor: pointer; user-select: none; }
+table.sortable th:hover, table.sortable th:focus-visible { color: var(--accent); }
+table.sortable th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 0.7em; }
+table.sortable th[aria-sort="descending"]::after { content: " \25BC"; font-size: 0.7em; }
+code { font-family: var(--mono); font-size: 0.9em; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
+.ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+a { color: var(--accent); }
+
+pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: pre; }
+.crumbs { font-size: 0.9rem; color: var(--muted); } a { color: var(--accent); }
+.low td { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<div class="crumbs"><a href="../index.html">phylobench</a> / <a href="index.html">h3n2-ha-200</a></div>
+<header><h1>heatbath.511</h1><p>Run of <code>Heat-bath operator schedule</code> on <code>h3n2-ha-200</code>. <span class="pill ok">Consistent with the reference</span></p></header>
+<section><h2>Summary</h2><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Lowest ESS of anything logged</td><td>991 (Tree.treeLength): 330.2 per million steps, 70.3 per minute</td></tr>
+<tr><td>Machine-independent rate</td><td>216.5 lowest ESS per calibration run (the problem's fixed calibration configuration took 184.8 s on this machine and software)</td></tr>
+<tr><td>Steps</td><td>3,000,000</td></tr>
+<tr><td>Wall-clock time</td><td>846 s</td></tr>
+<tr><td>Time per step</td><td>281.9 microseconds</td></tr>
+<tr><td>Burn-in</td><td>4,500 steps</td></tr>
+<tr><td>Official score</td><td>yes</td></tr>
+<tr><td>Run by</td><td><a href="https://github.com/alexeid">alexeid</a> (benchmark maintainer)</td></tr>
+<tr><td>Checked after the run</td><td>calibration time of the same machine and software stack attached after the run</td></tr>
+<tr><td>Agreement with the reference</td><td>largest clade z score 3.0; largest frequency difference 0.025 over 471 clades</td></tr>
+</table></div></section>
+<section><h2>Source code</h2><p class="sub">The release or commit of each checkout when the run started.</p><div class="frame"><table><thead><tr><th>Code</th><th>Release or commit</th><th>Note</th></tr></thead>
+<tr><td>heat-bath-spr</td><td><a href="https://github.com/alexeid/heat-bath-spr/commit/154ee6b66fb04b1fa6f7027aa0f79bbf705d8a3f">154ee6b66fb0</a></td><td></td></tr>
+<tr><td>phylobench</td><td><a href="https://github.com/alexeid/phylobench/commit/9c6cfcaede46d224777c87ac19d7c756ba79a5fa">9c6cfcaede46</a></td><td></td></tr>
+</table></div></section>
+<section><h2>Machine and software</h2><div class="frame"><table><thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tr><td>Date</td><td>2026-12-14</td></tr>
+<tr><td>Hardware</td><td>Apple M5 Pro (arm64), Darwin 25.6.0</td></tr>
+<tr><td>Hardware details</td><td>{&quot;architecture&quot;: &quot;arm64&quot;, &quot;cpu&quot;: &quot;Apple M5 Pro&quot;, &quot;logical_cores&quot;: 18, &quot;os&quot;: &quot;Darwin 25.6.0&quot;}</td></tr>
+<tr><td>Java options</td><td>[&quot;-Djava.library.path=/usr/local/lib&quot;, &quot;--enable-native-access=beagle&quot;, &quot;--add-modules&quot;, &quot;feast&quot;]</td></tr>
+<tr><td>Java vendor</td><td>Homebrew</td></tr>
+<tr><td>Java version</td><td>27.0.1.0.3</td></tr>
+<tr><td>Java vm</td><td>OpenJDK 64-Bit Server VM</td></tr>
+<tr><td>Likelihood</td><td>beagle</td></tr>
+<tr><td>Likelihood flags</td><td>PRECISION_DOUBLE COMPUTATION_SYNCH EIGEN_REAL SCALING_MANUAL SCALERS_RAW VECTOR_SSE THREADING_NONE PROCESSOR_CPU FRAMEWORK_CPU</td></tr>
+<tr><td>Likelihood resource</td><td>CPU (arm64)</td></tr>
+<tr><td>Likelihood version</td><td>4.0.0 (PRE-RELEASE)</td></tr>
+<tr><td>Load at start</td><td>{&quot;load_average_1min&quot;: 6.18}</td></tr>
+<tr><td>Operator schedule</td><td>heatbathspr.operator.HeatBathOperatorSchedule</td></tr>
+<tr><td>Packages</td><td>{&quot;HeatBathSPR&quot;: &quot;0.1.0&quot;}</td></tr>
+<tr><td>Program</td><td>BEAST</td></tr>
+<tr><td>Program version</td><td>2.8.0 rc4</td></tr>
+<tr><td>Sampler</td><td>Heat-bath operator schedule</td></tr>
+<tr><td>Seconds</td><td>845.804</td></tr>
+<tr><td>Seed</td><td>511</td></tr>
+<tr><td>Starting tree</td><td>as in the XML</td></tr>
+<tr><td>Threads</td><td>1</td></tr>
+<tr><td>Xml sha256</td><td>829b53e096bacc2c00e0a31ae0d323035e8a27d232da11966f192fb4520277db</td></tr>
+<tr><td>Calibration seconds</td><td>184.823</td></tr>
+</table></div></section>
+<section><h2>Effective sample size</h2><p class="sub">After burn-in, lowest first. Rates use the whole run, burn-in included. z compares the mean with the reference.</p><div class="frame"><table><thead><tr><th>Quantity</th><th class="num">ESS</th><th class="num">ESS per million steps</th><th class="num">ESS per minute</th><th class="num">Mean</th><th class="num">z</th></tr></thead>
+<tr><td>Tree.treeLength</td><td class="num">991</td><td class="num">330.2</td><td class="num">70.3</td><td class="num">167.275</td><td class="num">-1.3</td></tr>
+<tr><td>CoalescentConstant</td><td class="num">1,034</td><td class="num">344.7</td><td class="num">73.4</td><td class="num">-387.717</td><td class="num">1.0</td></tr>
+<tr><td>prior</td><td class="num">1,035</td><td class="num">344.9</td><td class="num">73.4</td><td class="num">-388.14</td><td class="num">1.0</td></tr>
+<tr><td>Tree.height</td><td class="num">1,269</td><td class="num">423.1</td><td class="num">90.0</td><td class="num">39.8419</td><td class="num">-0.5</td></tr>
+<tr><td>posterior</td><td class="num">1,511</td><td class="num">503.7</td><td class="num">107.2</td><td class="num">-10533.8</td><td class="num">0.1</td></tr>
+<tr><td>clockRate</td><td class="num">1,601</td><td class="num">533.6</td><td class="num">113.6</td><td class="num">0.00380032</td><td class="num">0.6</td></tr>
+<tr><td>likelihood</td><td class="num">1,716</td><td class="num">572.1</td><td class="num">121.8</td><td class="num">-10145.7</td><td class="num">-1.4</td></tr>
+<tr><td>treeLikelihood</td><td class="num">1,716</td><td class="num">572.1</td><td class="num">121.8</td><td class="num">-10145.7</td><td class="num">-1.4</td></tr>
+<tr><td>Clades: worst</td><td class="num">1,731</td><td class="num">577.0</td><td class="num">122.8</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>popSize</td><td class="num">2,425</td><td class="num">808.2</td><td class="num">172.0</td><td class="num">2.59162</td><td class="num">-1.2</td></tr>
+<tr><td>Clades: 10th percentile</td><td class="num">3,165</td><td class="num">1,055.0</td><td class="num">224.5</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>freqParameter.2</td><td class="num">3,170</td><td class="num">1,056.6</td><td class="num">224.9</td><td class="num">0.195022</td><td class="num">1.3</td></tr>
+<tr><td>freqParameter.1</td><td class="num">3,310</td><td class="num">1,103.4</td><td class="num">234.8</td><td class="num">0.355287</td><td class="num">0.4</td></tr>
+<tr><td>freqParameter.4</td><td class="num">3,349</td><td class="num">1,116.4</td><td class="num">237.6</td><td class="num">0.236325</td><td class="num">-2.5</td></tr>
+<tr><td>gammaShape</td><td class="num">3,354</td><td class="num">1,117.9</td><td class="num">237.9</td><td class="num">0.351424</td><td class="num">-1.4</td></tr>
+<tr><td>kappa</td><td class="num">3,805</td><td class="num">1,268.3</td><td class="num">269.9</td><td class="num">8.79502</td><td class="num">0.3</td></tr>
+<tr><td>freqParameter.3</td><td class="num">3,807</td><td class="num">1,269.0</td><td class="num">270.1</td><td class="num">0.213366</td><td class="num">0.8</td></tr>
+<tr><td>Clades: median</td><td class="num">4,407</td><td class="num">1,469.1</td><td class="num">312.6</td><td class="num"></td><td class="num"></td></tr>
+</table></div></section>
+<section><h2>Operator mix</h2><p class="sub">As reported by the program at the end of the run.</p><div class="frame"><table><thead><tr><th>Operator</th><th class="num">Share of steps</th><th class="num">Final tuning</th><th class="num">Accepted</th><th class="num">Rejected</th><th class="num">Acceptance</th></tr></thead>
+<tr><td>heatbathspr.operator.HeatBathSPR(HeatBathSPR.Tree.t:infB_HA)</td><td class="num">91.536%</td><td class="num"></td><td class="num">1,245,126</td><td class="num">1,501,477</td><td class="num">45.3%</td></tr>
+<tr><td>beast.base.spec.evolution.operator.UpDownOperator(strictClockUpDownOperatorX.c:infB_HA)</td><td class="num">3.220%</td><td class="num">0.04546</td><td class="num">44,479</td><td class="num">51,923</td><td class="num">46.1%</td></tr>
+<tr><td>beast.base.spec.evolution.operator.AdaptableOperatorSampler(FrequenciesExchanger.s:infB_HA)</td><td class="num">1.656%</td><td class="num"></td><td class="num">14,278</td><td class="num">35,240</td><td class="num">28.8%</td></tr>
+<tr><td>heatbathspr.operator.GibbsPopSize(GibbsPopSize.Tree.t:infB_HA)</td><td class="num">1.380%</td><td class="num"></td><td class="num">41,572</td><td class="num">0</td><td class="num">100.0%</td></tr>
+<tr><td>beast.base.spec.evolution.operator.AdaptableOperatorSampler(StrictClockRateScaler.c:infB_HA)</td><td class="num">0.552%</td><td class="num"></td><td class="num">3,234</td><td class="num">13,085</td><td class="num">19.8%</td></tr>
+<tr><td>beast.base.spec.evolution.operator.AdaptableOperatorSampler(gammaShapeScaler.s:infB_HA)</td><td class="num">0.552%</td><td class="num"></td><td class="num">4,410</td><td class="num">12,005</td><td class="num">26.9%</td></tr>
+<tr><td>beast.base.spec.evolution.operator.AdaptableOperatorSampler(KappaScaler.s:infB_HA)</td><td class="num">0.552%</td><td class="num"></td><td class="num">4,957</td><td class="num">11,749</td><td class="num">29.7%</td></tr>
+<tr><td>beast.base.spec.inference.operator.ScaleOperator(PopSizeScaler.t:infB_HA)</td><td class="num">0.552%</td><td class="num">0.17774</td><td class="num">4,024</td><td class="num">12,442</td><td class="num">24.4%</td></tr>
+</table></div></section>
+<section><h2>Operator configuration</h2><p class="sub">The operator elements of the submitted XML, unchanged.</p><div class="frame"><pre>&lt;operator id=&quot;StrictClockRateScaler.c:infB_HA&quot; spec=&quot;beast.base.spec.evolution.operator.AdaptableOperatorSampler&quot; weight=&quot;0.25&quot;&gt;
+            &lt;parameter idref=&quot;clockRate.c:infB_HA&quot; /&gt;
+            &lt;operator id=&quot;AVMNOperator.infB_HA&quot; spec=&quot;beast.base.spec.evolution.operator.AdaptableVarianceMultivariateNormalOperator&quot; allowNonsense=&quot;true&quot; beta=&quot;0.05&quot; burnin=&quot;400&quot; initial=&quot;800&quot; weight=&quot;0.1&quot;&gt;
+                &lt;transformations id=&quot;AVMNSumTransform.infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.Transform$LogConstrainedSumTransform&quot;&gt;
+                    &lt;f idref=&quot;freqParameter.s:infB_HA&quot; /&gt;
+                &lt;/transformations&gt;
+                &lt;transformations id=&quot;AVMNLogTransform.infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.Transform$LogTransform&quot;&gt;
+                    &lt;f idref=&quot;clockRate.c:infB_HA&quot; /&gt;
+                    &lt;f idref=&quot;gammaShape.s:infB_HA&quot; /&gt;
+                    &lt;f idref=&quot;kappa.s:infB_HA&quot; /&gt;
+                &lt;/transformations&gt;
+                &lt;transformations id=&quot;AVMNNoTransform.infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.Transform$NoTransform&quot;&gt;
+                    
+                &lt;/transformations&gt;
+            &lt;/operator&gt;
+            &lt;operator id=&quot;StrictClockRateScalerX.c:infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.ScaleOperator&quot; parameter=&quot;@clockRate.c:infB_HA&quot; upper=&quot;10.0&quot; weight=&quot;3.0&quot; /&gt;
+        &lt;/operator&gt;
+&lt;operator id=&quot;AVMNOperator.infB_HA&quot; spec=&quot;beast.base.spec.evolution.operator.AdaptableVarianceMultivariateNormalOperator&quot; allowNonsense=&quot;true&quot; beta=&quot;0.05&quot; burnin=&quot;400&quot; initial=&quot;800&quot; weight=&quot;0.1&quot;&gt;
+                &lt;transformations id=&quot;AVMNSumTransform.infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.Transform$LogConstrainedSumTransform&quot;&gt;
+                    &lt;f idref=&quot;freqParameter.s:infB_HA&quot; /&gt;
+                &lt;/transformations&gt;
+                &lt;transformations id=&quot;AVMNLogTransform.infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.Transform$LogTransform&quot;&gt;
+                    &lt;f idref=&quot;clockRate.c:infB_HA&quot; /&gt;
+                    &lt;f idref=&quot;gammaShape.s:infB_HA&quot; /&gt;
+                    &lt;f idref=&quot;kappa.s:infB_HA&quot; /&gt;
+                &lt;/transformations&gt;
+                &lt;transformations id=&quot;AVMNNoTransform.infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.Transform$NoTransform&quot;&gt;
+                    
+                &lt;/transformations&gt;
+            &lt;/operator&gt;
+&lt;operator id=&quot;StrictClockRateScalerX.c:infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.ScaleOperator&quot; parameter=&quot;@clockRate.c:infB_HA&quot; upper=&quot;10.0&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;gammaShapeScaler.s:infB_HA&quot; spec=&quot;beast.base.spec.evolution.operator.AdaptableOperatorSampler&quot; weight=&quot;0.25&quot;&gt;
+            &lt;parameter idref=&quot;gammaShape.s:infB_HA&quot; /&gt;
+            &lt;operator idref=&quot;AVMNOperator.infB_HA&quot; /&gt;
+            &lt;operator id=&quot;gammaShapeScalerX.s:infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.ScaleOperator&quot; parameter=&quot;@gammaShape.s:infB_HA&quot; scaleFactor=&quot;0.5&quot; upper=&quot;10.0&quot; weight=&quot;0.1&quot; /&gt;
+        &lt;/operator&gt;
+&lt;operator id=&quot;gammaShapeScalerX.s:infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.ScaleOperator&quot; parameter=&quot;@gammaShape.s:infB_HA&quot; scaleFactor=&quot;0.5&quot; upper=&quot;10.0&quot; weight=&quot;0.1&quot; /&gt;
+&lt;operator id=&quot;KappaScaler.s:infB_HA&quot; spec=&quot;beast.base.spec.evolution.operator.AdaptableOperatorSampler&quot; weight=&quot;0.25&quot;&gt;
+            &lt;parameter idref=&quot;kappa.s:infB_HA&quot; /&gt;
+            &lt;operator idref=&quot;AVMNOperator.infB_HA&quot; /&gt;
+            &lt;operator id=&quot;KappaScalerX.s:infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.ScaleOperator&quot; parameter=&quot;@kappa.s:infB_HA&quot; scaleFactor=&quot;0.1&quot; upper=&quot;10.0&quot; weight=&quot;0.1&quot; /&gt;
+        &lt;/operator&gt;
+&lt;operator id=&quot;KappaScalerX.s:infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.ScaleOperator&quot; parameter=&quot;@kappa.s:infB_HA&quot; scaleFactor=&quot;0.1&quot; upper=&quot;10.0&quot; weight=&quot;0.1&quot; /&gt;
+&lt;operator id=&quot;FrequenciesExchanger.s:infB_HA&quot; spec=&quot;beast.base.spec.evolution.operator.AdaptableOperatorSampler&quot; weight=&quot;0.25&quot;&gt;
+            &lt;parameter idref=&quot;freqParameter.s:infB_HA&quot; /&gt;
+            &lt;operator idref=&quot;AVMNOperator.infB_HA&quot; /&gt;
+            &lt;operator id=&quot;FrequenciesExchangerX.s:infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.DeltaExchangeOperator&quot; delta=&quot;0.01&quot; weight=&quot;0.1&quot;&gt;
+                &lt;parameter idref=&quot;freqParameter.s:infB_HA&quot; /&gt;
+            &lt;/operator&gt;
+        &lt;/operator&gt;
+&lt;operator id=&quot;FrequenciesExchangerX.s:infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.DeltaExchangeOperator&quot; delta=&quot;0.01&quot; weight=&quot;0.1&quot;&gt;
+                &lt;parameter idref=&quot;freqParameter.s:infB_HA&quot; /&gt;
+            &lt;/operator&gt;
+&lt;operator id=&quot;CoalescentConstantTreeScaler.t:infB_HA&quot; spec=&quot;beast.base.spec.evolution.operator.UpDownOperator&quot; scaleFactor=&quot;0.1&quot; weight=&quot;4.0&quot;&gt;
+            &lt;up idref=&quot;Tree.t:infB_HA&quot; /&gt;
+        &lt;/operator&gt;
+&lt;operator id=&quot;CoalescentConstantTreeRootScaler.t:infB_HA&quot; spec=&quot;beast.base.spec.evolution.operator.ScaleTreeOperator&quot; rootOnly=&quot;true&quot; scaleFactor=&quot;0.1&quot; tree=&quot;@Tree.t:infB_HA&quot; upper=&quot;10.0&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantUniformOperator.t:infB_HA&quot; spec=&quot;kernel.BactrianNodeOperator&quot; tree=&quot;@Tree.t:infB_HA&quot; weight=&quot;30.0&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantSubtreeSlide.t:infB_HA&quot; spec=&quot;kernel.BactrianSubtreeSlide&quot; tree=&quot;@Tree.t:infB_HA&quot; weight=&quot;15.0&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantNarrow.t:infB_HA&quot; spec=&quot;Exchange&quot; tree=&quot;@Tree.t:infB_HA&quot; weight=&quot;15.0&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantWide.t:infB_HA&quot; spec=&quot;Exchange&quot; isNarrow=&quot;false&quot; tree=&quot;@Tree.t:infB_HA&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;CoalescentConstantWilsonBalding.t:infB_HA&quot; spec=&quot;WilsonBalding&quot; tree=&quot;@Tree.t:infB_HA&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;PopSizeScaler.t:infB_HA&quot; spec=&quot;beast.base.spec.inference.operator.ScaleOperator&quot; parameter=&quot;@popSize.t:infB_HA&quot; upper=&quot;10.0&quot; weight=&quot;3.0&quot; /&gt;
+&lt;operator id=&quot;strictClockUpDownOperatorX.c:infB_HA&quot; spec=&quot;beast.base.spec.evolution.operator.UpDownOperator&quot; scaleFactor=&quot;0.0001&quot; weight=&quot;3.0&quot;&gt;
+            &lt;up idref=&quot;clockRate.c:infB_HA&quot; /&gt;
+            &lt;down idref=&quot;Tree.t:infB_HA&quot; /&gt;
+            &lt;down idref=&quot;popSize.t:infB_HA&quot; /&gt;
+        &lt;/operator&gt;</pre></div></section>
+
+</main>
+<script>
+// click a column heading of a sortable table to sort by it; click again to reverse
+document.querySelectorAll("table.sortable").forEach(function (table) {
+  var heads = table.querySelectorAll("thead th");
+  var key = function (cell) { var t = cell.textContent.trim(), n = parseFloat(t.replace(/,/g, "")); return /^-?[\d,.]+$/.test(t) && !isNaN(n) ? n : t.toLowerCase(); };
+  heads.forEach(function (th, k) {
+    th.tabIndex = 0; th.setAttribute("role", "button"); th.title = "Sort by this column";
+    var sort = function () {
+      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+      var numeric = rows.every(function (r) { return typeof key(r.cells[k]) === "number"; });
+      var dir = th.dataset.dir ? -th.dataset.dir : (numeric || /date|latest/i.test(th.textContent) ? -1 : 1);
+      heads.forEach(function (h) { delete h.dataset.dir; h.removeAttribute("aria-sort"); });
+      th.dataset.dir = dir; th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+      rows.sort(function (a, b) { var x = key(a.cells[k]), y = key(b.cells[k]); return (x < y ? -1 : x > y ? 1 : 0) * dir; });
+      rows.forEach(function (r) { table.tBodies[0].appendChild(r); });
+    };
+    th.addEventListener("click", sort);
+    th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+  });
+});
+</script>
+</body>
+</html>
