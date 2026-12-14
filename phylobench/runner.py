@@ -136,6 +136,9 @@ def execute(config, xml_path, run_dir, name, seed, operator_schedule=None):
         if old.endswith((".log", ".trees", ".state", ".out")):
             os.remove(os.path.join(run_dir, old))
     command = [config["java"], *config.get("java_options", []), "--module-path", config["module_path"]]
+    if platform.system() == "Darwin" and shutil.which("caffeinate"):
+        # keep the machine awake for the length of the run: a sleep in the middle of a run is counted in its time
+        command = ["caffeinate", "-i", "-s"] + command
     if config.get("package_path"):
         command.append("-DBEAST_PACKAGE_PATH=" + config["package_path"])
     command += ["-m", config["main"], "-threads", "1", "-seed", str(seed), "-overwrite", "-statefile", name + ".state",
