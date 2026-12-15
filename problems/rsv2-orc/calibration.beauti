@@ -1,0 +1,6 @@
+[ How calibration.xml was made: the definition of rsv2 with the clock model changed, and nothing else.
+  Run from this folder with BEAUti 2.8 and the ORC package installed: beauti -script calibration.beauti
+  (the -script option is github.com/CompEvol/beast3 pull request 397). ]
+load ../rsv2/calibration.xml;
+choose branchRateModel = OptimisedRelaxedClock;
+save calibration.xml;

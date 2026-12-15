@@ -4,7 +4,7 @@ Reference posteriors and performance measures for phylogenetic MCMC. A problem f
 priors; an entry is anything that samples that posterior (an operator schedule, a different program, a different
 algorithm). Entries are first checked against the problem's reference posterior and only then credited for speed.
 
-Status: first harness; a core suite of three problems, each with a golden reference; eleven candidate data sets. The page in `docs/` is the first cut of the website.
+Status: first harness; a core suite of three problems and one extension (relaxed clock), each with a golden reference; eleven candidate data sets. The page in `docs/` is the first cut of the website.
 
 ## Layout
 
@@ -32,6 +32,15 @@ golden reference in place first.
 | `shankarappa-p9` | 117 | 663 | Hard posterior at the same size | Golden (v2: 4 runs, 2 samplers, BEAGLE) |
 | `rsv2` | 129 | 629 | Easy posterior | Golden (8 runs, 2 samplers, BEAGLE) |
 | `h3n2-ha-200` | 200 | 1,734 | Mid-sized; the example analysis of the TargetedBeast package | Golden (4 runs, 2 samplers, BEAGLE; smallest clade ESS 3,109) |
+
+### Extensions (scored, golden reference, not required of an entry)
+
+A problem here tests something the core suite does not, and needs more than a standard BEAST installation. An entry
+may run it; a sampler is not marked down for leaving it out.
+
+| Id | Taxa | Sites | Role | Needs | Reference |
+| --- | --- | --- | --- | --- | --- |
+| `rsv2-orc` | 129 | 629 | The `rsv2` data under an uncorrelated relaxed clock | ORC package 1.3.2 | Golden (8 runs of 30 million steps, 2 samplers, BEAGLE; smallest clade ESS 632) |
 
 ### Candidates (data only, not scored)
 
