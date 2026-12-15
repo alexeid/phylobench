@@ -19,5 +19,11 @@
   "note": "an unofficial BEAST 2.8 port of TargetedBeast 2.2.0, not yet reviewed by its authors and set up as they document. Figures are provisional.",
   "link": "https://github.com/nicfel/targetedbeast/pull/4",
   "link_text": "The port"
+ },
+ "orc-standard": {
+  "title": "ORC relaxed clock, the operators BEAUti 2.8 writes with the ORC package",
+  "note": "The tree operators of the standard template with the rate operators of the ORC package (constant-distance moves), as BEAUti writes them when OptimisedRelaxedClock is chosen.",
+  "link": "https://github.com/jordandouglas/ORC",
+  "link_text": "ORC package"
  }
 }

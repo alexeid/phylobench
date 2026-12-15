@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rsv2-orc: Respiratory syncytial virus subgroup A, 129 dated sequences, relaxed clock</title>
+<style>
+:root {
+  /* layout: one reading column, wide tables scroll inside their own frame */
+  --paper: #f4f6f5; --panel: #ffffff; --ink: #17232b; --muted: #5a6b73; --rule: #d5dcdb;
+  --accent: #0d6b6e; --ok: #1f7a4a; --ok-bg: #e2f1e8; --bad: #a33a2b; --bad-bg: #f6e4e0; --warn: #8a6100; --warn-bg: #f6ecd2;
+  --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+main { max-width: 1320px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
+header h1 { font: 500 2.4rem/1.1 var(--display); margin: 0 0 10px; letter-spacing: -0.01em; }
+header p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 1.05rem; }
+.notice { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 12px 16px; max-width: 70ch; }
+.notice strong { color: var(--warn); }
+section { display: flex; flex-direction: column; gap: 14px; }
+h2 { font: 500 1.45rem/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--body); margin: 8px 0 0; }
+p { margin: 0; max-width: 68ch; }
+.sub { color: var(--muted); }
+.frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: bottom; }
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strong { font-weight: 500; color: var(--accent); }
+.nw { white-space: nowrap; }
+th.num { white-space: normal; }
+table.sortable th { cursor: pointer; user-select: none; }
+table.sortable th:hover, table.sortable th:focus-visible { color: var(--accent); }
+table.sortable th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 0.7em; }
+table.sortable th[aria-sort="descending"]::after { content: " \25BC"; font-size: 0.7em; }
+code { font-family: var(--mono); font-size: 0.9em; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
+.ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+a { color: var(--accent); }
+
+pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: pre; }
+.crumbs { font-size: 0.9rem; color: var(--muted); } a { color: var(--accent); }
+.low td { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<div class="crumbs"><a href="../index.html">phylobench</a></div>
+<header><h1>Respiratory syncytial virus subgroup A, 129 dated sequences, relaxed clock</h1><p>Problem <code>rsv2-orc</code>. <span class="pill ok">Golden reference</span></p></header>
+<section><h2>Results</h2>
+<div class="frame"><table class="sortable"><thead><tr><th>Sampler</th><th class="num">Runs</th><th>Agreement</th><th class="num">Steps</th><th class="num">Seconds</th><th class="num">Worst clade ESS / hour</th><th class="num">Median clade ESS / hour</th><th class="num">Lowest ESS / hour</th><th>Official</th><th>Latest run</th></tr></thead>
+<tr><td>ORC relaxed clock, the operators BEAUti 2.8 writes with the ORC package&nbsp;*</td><td class="num">4</td><td><span class="pill ok">Consistent</span></td><td class="num">30,000,000</td><td class="num">2,551</td><td class="num">1,107</td><td class="num">10,217</td><td class="num">498</td><td>yes</td><td><span class="nw">2026-12-15</span></td></tr>
+</table></div>
+<p class="sub">Medians over each sampler's runs, fastest first. Click a heading to sort. </p>
+<p class="sub">* <strong>ORC relaxed clock, the operators BEAUti 2.8 writes with the ORC package</strong>: The tree operators of the standard template with the rate operators of the ORC package (constant-distance moves), as BEAUti writes them when OptimisedRelaxedClock is chosen. <a href="https://github.com/jordandouglas/ORC">ORC package</a>.</p>
+</section>
+<section><h2>Runs</h2><p class="sub">Each run links to its full details. Fastest first; click a heading to sort.</p><div class="frame"><table class="sortable"><thead><tr><th>Run</th><th>Sampler</th><th>Agreement</th><th class="num">Steps</th><th class="num">Lowest ESS</th><th>Of</th><th class="num">ESS / million steps</th><th class="num">ESS / minute</th><th>Official</th><th>Run by</th><th>Date</th></tr></thead>
+<tr><td><a class="nw" href="orc-standard.31.html">orc-standard.31</a></td><td>orc-standard</td><td><span class="pill ok">Consistent</span></td><td class="num">30,000,000</td><td class="num">414</td><td><span class="nw">ORCRatesStat.coefficientOfVariation</span></td><td class="num">13.8</td><td class="num">9.7</td><td>yes</td><td><a href="https://github.com/alexeid">alexeid</a></td><td><span class="nw">2026-12-15</span></td></tr>
+<tr><td><a class="nw" href="orc-standard.34.html">orc-standard.34</a></td><td>orc-standard</td><td><span class="pill ok">Consistent</span></td><td class="num">30,000,000</td><td class="num">355</td><td><span class="nw">prior</span></td><td class="num">11.8</td><td class="num">8.4</td><td>yes</td><td><a href="https://github.com/alexeid">alexeid</a></td><td><span class="nw">2026-12-15</span></td></tr>
+<tr><td><a class="nw" href="orc-standard.32.html">orc-standard.32</a></td><td>orc-standard</td><td><span class="pill ok">Consistent</span></td><td class="num">30,000,000</td><td class="num">349</td><td><span class="nw">ORCsigma</span></td><td class="num">11.6</td><td class="num">8.2</td><td>yes</td><td><a href="https://github.com/alexeid">alexeid</a></td><td><span class="nw">2026-12-15</span></td></tr>
+<tr><td><a class="nw" href="orc-standard.33.html">orc-standard.33</a></td><td>orc-standard</td><td><span class="pill ok">Consistent</span></td><td class="num">30,000,000</td><td class="num">267</td><td><span class="nw">ORCsigma</span></td><td class="num">8.9</td><td class="num">6.3</td><td>yes</td><td><a href="https://github.com/alexeid">alexeid</a></td><td><span class="nw">2026-12-15</span></td></tr>
+</table></div></section>
+<section><h2>Data</h2><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Taxa</td><td>129</td></tr>
+<tr><td>Sites</td><td>629</td></tr>
+<tr><td>Time unit</td><td>year</td></tr>
+<tr><td>Dates</td><td>sampling year minus 1900, forward in time</td></tr>
+<tr><td>Source</td><td>BEAST example RSV2 (beast-base/examples/nexus/RSV2.nex and legacy/parameterised/RSV2.json); the data of problem rsv2</td></tr>
+</table></div></section>
+<section><h2>Model</h2><p>The posterior every entry must sample. Times are in the problem&#x27;s time unit, measured backwards from the youngest tip. This is the model of problem <code>rsv2</code> with the strict clock replaced by an uncorrelated relaxed clock, as the ORC package sets it up in BEAUti 2.8. Everything else is unchanged.</p>
+<div class="frame"><table><thead><tr><th>Component</th><th>Specification</th></tr></thead>
+<tr><td>Tree</td><td>Rooted time tree, tips fixed at their sampling dates</td></tr>
+<tr><td>Tree prior</td><td>Kingman coalescent, constant population size N (a pair of lineages coalesces at rate 1/N)</td></tr>
+<tr><td>Population size</td><td>Log-normal prior, M = 0, S = 8 (parameters of the logarithm)</td></tr>
+<tr><td>Clock</td><td>Uncorrelated relaxed clock: the rate of a branch is the mean rate times that branch&#x27;s own rate</td></tr>
+<tr><td>Mean clock rate</td><td>Substitutions per site per time unit; Gamma prior, shape 0.01, scale 100</td></tr>
+<tr><td>Branch rates</td><td>One per branch (256), independent, log-normal with mean 1 in real space and standard deviation of the logarithm sigma</td></tr>
+<tr><td>Sigma</td><td>Gamma prior, shape 5, scale 0.05</td></tr>
+<tr><td>Substitution model</td><td>HKY with estimated base frequencies</td></tr>
+<tr><td>Kappa</td><td>Log-normal prior, M = 1, S = 1.25</td></tr>
+<tr><td>Base frequencies</td><td>Dirichlet(4, 4, 4, 4)</td></tr>
+<tr><td>Site rates</td><td>Discrete gamma, 4 categories; shape with an exponential prior of mean 1 truncated below at 0.1; no invariant sites</td></tr>
+<tr><td>Data</td><td><code>alignment.fasta</code> with dates in <code>dates.tsv</code>; gaps and ambiguity codes as missing data in the usual way</td></tr>
+</table></div>
+<p><code>calibration.xml</code> is the definition: where this table and the file disagree, the file is right. It is what BEAUti 2.8 writes when the clock model of the <code>rsv2</code> definition is changed to <code>OptimisedRelaxedClock</code> and nothing else is touched; <code>calibration.beauti</code> is the script that does it. Changing the clock model also changes the prior on the mean rate, from the log-normal of <code>rsv2</code> to the gamma above, because the ORC template brings its own.</p>
+<p>The ORC package (version 1.3.2) is needed to run the file: the prior on the branch rates and the file&#x27;s own rate operators are classes of that package.</p>
+<p><code>reference.json</code> was built from eight chains of 30 million steps sampled every 3,000, with 10% burn-in: four with the operators of the file (ORC&#x27;s own setup, seeds 31 to 34) and four with the TargetedBeast operator schedule (BEAST 2.8 port, seeds 41 to 44). It is a golden reference: the smallest effective sample size of a clade in any run is 632, and no clade and no logged quantity fails the agreement test between runs. Manifests and screen output are in <code>reference_runs</code> (screen output gzipped).</p>
+<p>The TargetedBeast schedule is used here as a second, independent sampler and nothing more. At the time of these runs it had not been adapted to relaxed clocks by its authors: it replaces the tree operators and leaves ORC&#x27;s rate operators as they are. The reference runs show that it samples this posterior correctly. They are not a statement of how fast TargetedBeast is under a relaxed clock, and their run times should not be read as one.</p></section>
+<section><h2>Reference</h2><p>RSV2 under the ORC relaxed clock (BEAUti 2.8 file with OptimisedRelaxedClock chosen): eight chains of 30 million steps sampled every 3000, four with the file&#x27;s own operators (seeds 31-34) and four with the TargetedBeast operator schedule as it stands, not yet adapted to relaxed clocks (seeds 41-44), 10% burn-in.</p><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Runs</td><td>8, from 4 of orc-standard, 4 of targetedbeast</td></tr>
+<tr><td>Samples per run after burn-in</td><td>9,001</td></tr>
+<tr><td>Scored clades (frequency 0.05 to 0.95)</td><td>186</td></tr>
+<tr><td>Smallest clade ESS in any run</td><td>632</td></tr>
+<tr><td>Spread of clade frequencies between runs</td><td>mean sd 0.0047, largest 0.0165</td></tr>
+</table></div><p class="sub">Reference chains are long and sparsely logged, so their effective sample sizes sit close to the number of trees kept whichever sampler made them. They say what the posterior is, not which sampler is faster; speed is measured only by the entries.</p></section>
+<section><h2>Files</h2><div class="frame"><table><thead><tr><th>File</th><th>What it is</th></tr></thead>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2-orc/alignment.fasta"><code>alignment.fasta</code></a></td><td>The sequences</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2-orc/dates.tsv"><code>dates.tsv</code></a></td><td>Sampling date of each sequence</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2-orc/model.md"><code>model.md</code></a></td><td>The model, as on this page</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2-orc/calibration.xml"><code>calibration.xml</code></a></td><td>The fixed calibration configuration; for a problem defined by a BEAUti file, also the definition of the model</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2-orc/reference.json"><code>reference.json</code></a></td><td>The reference posterior: clade frequencies and the range of every logged quantity</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/rsv2-orc/reference_runs"><code>reference_runs</code></a></td><td>Manifest, screen output and configuration of each reference run</td></tr>
+</table></div></section>
+<section><h2>Submitting a run</h2><p>See <a href="../submit.html">how to submit</a>.</p></section>
+
+</main>
+<script>
+// click a column heading of a sortable table to sort by it; click again to reverse
+document.querySelectorAll("table.sortable").forEach(function (table) {
+  var heads = table.querySelectorAll("thead th");
+  var key = function (cell) { var t = cell.textContent.trim(), n = parseFloat(t.replace(/,/g, "")); return /^-?[\d,.]+$/.test(t) && !isNaN(n) ? n : t.toLowerCase(); };
+  heads.forEach(function (th, k) {
+    th.tabIndex = 0; th.setAttribute("role", "button"); th.title = "Sort by this column";
+    var sort = function () {
+      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+      var numeric = rows.every(function (r) { return typeof key(r.cells[k]) === "number"; });
+      var dir = th.dataset.dir ? -th.dataset.dir : (numeric || /date|latest/i.test(th.textContent) ? -1 : 1);
+      heads.forEach(function (h) { delete h.dataset.dir; h.removeAttribute("aria-sort"); });
+      th.dataset.dir = dir; th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+      rows.sort(function (a, b) { var x = key(a.cells[k]), y = key(b.cells[k]); return (x < y ? -1 : x > y ? 1 : 0) * dir; });
+      rows.forEach(function (r) { table.tBodies[0].appendChild(r); });
+    };
+    th.addEventListener("click", sort);
+    th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+  });
+});
+</script>
+</body>
+</html>
