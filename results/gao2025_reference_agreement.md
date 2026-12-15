@@ -1,7 +1,7 @@
-# Agreement between the replicate chains of Gao et al. 2025
+# Agreement between the replicate chains of Gao et al. 2026
 
 Source: github.com/jsigao/ssstree_supparchive (also Zenodo, doi 10.5281/zenodo.15574519), the supplementary archive of
-Gao, Brusselmans, Carvalho, Suchard, Baele and Matsen 2025, PNAS, doi 10.1073/pnas.2510938123. For each data set the
+Gao, Brusselmans, Carvalho, Suchard, Baele and Matsen 2026, PNAS 123(2):e2510938123, doi 10.1073/pnas.2510938123. For each data set the
 archive gives ten BEAST chains (five of a billion iterations, 200 million discarded) and, for every clade with
 probability at least 0.1 in any chain, its frequency in each chain. The table is computed from those per-chain tables.
 Range = largest minus smallest frequency of a clade across chains.

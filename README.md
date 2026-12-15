@@ -57,7 +57,7 @@ may run it; a sampler is not marked down for leaving it out.
 | `flu-south-china` | 528 | 1,698 |
 | `flu-new-york` | 709 | 1,701 |
 
-The data sets of Gao et al. 2025 are assessed in `results/gao2025_reference_agreement.md`; none is a candidate yet.
+The data sets of Gao et al. 2026 are assessed in `results/gao2025_reference_agreement.md`; none is a candidate yet.
 
 ## Running an entry
 
@@ -158,7 +158,7 @@ rules. Anything else is scored and shown, but marked as not official.
 | Manifest fields | `program`, `program_version`, `likelihood`, `likelihood_version`, `threads`, `hardware`, `starting_tree`, `seed` |
 | Starting tree | Stated: `random`, or the method used to build it |
 
-Every score in `results/` so far was made with BEAST's Java likelihood and has no manifest, so none is official.
+The entries in `results/records/` were made under this protocol with `phylobench run`, each with its manifest. An entry that is not official says why on its page: on `h3n2-ha-200` and `shankarappa-p9` the runs of BEAUti's standard operators are too short (worst clade ESS below 200 after 12 million and 300 million steps). `results/shankarappa-p9_v0.*` are scores from before the protocol and are not official.
 
 The length of a run and its logging interval are the entrant's choice: a fast sampler needs a far shorter run than a
 slow one, and a fixed length suits neither. A run must instead meet two conditions, checked by the scorer, which make
@@ -181,4 +181,4 @@ The minimum is noisy even so; samplers are compared on the median over several s
 | The reference is built from runs of the programs being compared | It needs runs from a second program, and longer ones, before it is trusted |
 | Runs are scored from files the submitter produced | Nothing yet verifies that a log came from the stated model |
 | Times are from one laptop under varying load | Rates are comparable only within a batch run together |
-| No runner yet | Entries are complete BEAST XML files kept elsewhere; a problem template with an operator slot is the next step |
+| The runner starts BEAST 2.8 only | A sampler in another program is scored from the files it produces, with a manifest written by hand |
