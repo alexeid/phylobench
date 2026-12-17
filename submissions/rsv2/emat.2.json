@@ -1,0 +1,321 @@
+{
+ "burnin_seconds": 0.1188387,
+ "burnin_steps": 9000.0,
+ "burnin_variable": "Tree.treeLength",
+ "clades": {
+  "count": 172,
+  "ess_median": 6903.824447116345,
+  "ess_p10": 3663.0759448481035,
+  "ess_worst": 822.9625650454249,
+  "max_abs_frequency_difference": 0.015175184027985233,
+  "max_abs_z": 2.8306610342637466,
+  "rms_frequency_difference": 0.005276235414978797
+ },
+ "manifest": {
+  "burnin_variable": "Tree.treeLength",
+  "calibration_note": "the calibration was measured on the same machine, BEAST and Java as this run; it used BEAGLE 4.1.0 (PRE-RELEASE), which this sampler does not use",
+  "calibration_seconds": 59.809,
+  "date": "2026-12-17",
+  "hardware": "Apple M4 (arm64), Darwin 27.2.0",
+  "hardware_details": {
+   "architecture": "arm64",
+   "cpu": "Apple M4",
+   "logical_cores": 10,
+   "os": "Darwin 27.2.0"
+  },
+  "java_options": [
+   "-Djava.library.path=/usr/local/lib",
+   "--enable-native-access=beagle"
+  ],
+  "java_vendor": "Azul Systems, Inc.",
+  "java_version": "25.0.3",
+  "java_vm": "OpenJDK 64-Bit Server VM",
+  "likelihood": "augmented: explicit mutation histories and site rate categories (emat.prior.GeneticPrior)",
+  "likelihood_flags": null,
+  "likelihood_resource": null,
+  "likelihood_version": null,
+  "load_at_start": {
+   "load_average_1min": 2.15
+  },
+  "packages": {},
+  "program": "BEAST",
+  "program_version": "2.8.0 rc4",
+  "sampler": "emat",
+  "seconds": 132.043,
+  "seed": 2,
+  "source_code": {
+   "beast-emat": {
+    "commit": "8e82d496a7c2302d37f6a303727d929913fba96d",
+    "link": "https://github.com/tochsner/beast-emat/commit/8e82d496a7c2302d37f6a303727d929913fba96d",
+    "pushed": true,
+    "repository": "https://github.com/tochsner/beast-emat",
+    "uncommitted_changes": false
+   }
+  },
+  "starting_tree": "UPGMA of the alignment (emat.initalisation.UpgmaTreeInitialiser), then parsimony mutation histories",
+  "submitter": {
+   "name": "Tobia Ochsner"
+  },
+  "threads": 1,
+  "xml_sha256": "be393e3994ef77a7f3e78bd9c79b18028f9d611a52694401cb3685cd0fc929e6"
+ },
+ "measurement": [],
+ "name": "emat.2",
+ "not_official_because": [],
+ "official": true,
+ "operator_xml": [
+  "<operator id=\"StrictClockRateScaler.c:rsv2\" spec=\"beast.base.spec.evolution.operator.AdaptableOperatorSampler\" weight=\"1.5\">\n            <parameter idref=\"clockRate.c:rsv2\" />\n            <operator id=\"AVMNOperator.rsv2\" spec=\"beast.base.spec.evolution.operator.AdaptableVarianceMultivariateNormalOperator\" allowNonsense=\"true\" beta=\"0.05\" burnin=\"400\" initial=\"800\" weight=\"0.1\">\n                <transformations id=\"AVMNSumTransform.rsv2\" spec=\"beast.base.spec.inference.operator.Transform$LogConstrainedSumTransform\">\n                    <f idref=\"freqParameter.s:rsv2\" />\n                </transformations>\n                <transformations id=\"AVMNLogTransform.rsv2\" spec=\"beast.base.spec.inference.operator.Transform$LogTransform\">\n                    <f idref=\"clockRate.c:rsv2\" />\n                    <f idref=\"kappa.s:rsv2\" />\n                </transformations>\n                <transformations id=\"AVMNNoTransform.rsv2\" spec=\"beast.base.spec.inference.operator.Transform$NoTransform\" />\n            </operator>\n            <operator id=\"StrictClockRateScalerX.c:rsv2\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@clockRate.c:rsv2\" scaleFactor=\"0.1\" upper=\"10.0\" weight=\"0.1\" />\n        </operator>",
+  "<operator id=\"AVMNOperator.rsv2\" spec=\"beast.base.spec.evolution.operator.AdaptableVarianceMultivariateNormalOperator\" allowNonsense=\"true\" beta=\"0.05\" burnin=\"400\" initial=\"800\" weight=\"0.1\">\n                <transformations id=\"AVMNSumTransform.rsv2\" spec=\"beast.base.spec.inference.operator.Transform$LogConstrainedSumTransform\">\n                    <f idref=\"freqParameter.s:rsv2\" />\n                </transformations>\n                <transformations id=\"AVMNLogTransform.rsv2\" spec=\"beast.base.spec.inference.operator.Transform$LogTransform\">\n                    <f idref=\"clockRate.c:rsv2\" />\n                    <f idref=\"kappa.s:rsv2\" />\n                </transformations>\n                <transformations id=\"AVMNNoTransform.rsv2\" spec=\"beast.base.spec.inference.operator.Transform$NoTransform\" />\n            </operator>",
+  "<operator id=\"StrictClockRateScalerX.c:rsv2\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@clockRate.c:rsv2\" scaleFactor=\"0.1\" upper=\"10.0\" weight=\"0.1\" />",
+  "<operator id=\"KappaScaler.s:rsv2\" spec=\"beast.base.spec.evolution.operator.AdaptableOperatorSampler\" weight=\"0.5\">\n            <parameter idref=\"kappa.s:rsv2\" />\n            <operator idref=\"AVMNOperator.rsv2\" />\n            <operator id=\"KappaScalerX.s:rsv2\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@kappa.s:rsv2\" scaleFactor=\"0.1\" upper=\"10.0\" weight=\"0.1\" />\n        </operator>",
+  "<operator id=\"KappaScalerX.s:rsv2\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@kappa.s:rsv2\" scaleFactor=\"0.1\" upper=\"10.0\" weight=\"0.1\" />",
+  "<operator id=\"FrequenciesExchangerX.s:rsv2\" spec=\"beast.base.spec.inference.operator.DeltaExchangeOperator\" delta=\"0.01\" weight=\"0.5\">\n            <parameter idref=\"freqParameter.s:rsv2\" />\n        </operator>",
+  "<operator id=\"MutationDirectedSprOperator.rsv2\" spec=\"emat.operators.topology.MutationDirectedSprOperator\" geneticPrior=\"@geneticPrior.rsv2\" fullExplorationProbability=\"0.02\" weight=\"25.0\" scaleWeightByLogNumTips=\"true\" windowProbability=\"0.5\" sortedExplorationProbability=\"0.1\" explorationRadius=\"3\" />",
+  "<operator id=\"RootScaleOperator.rsv2\" spec=\"emat.operators.nodetimes.RootScaleOperator\" geneticPrior=\"@geneticPrior.rsv2\" weight=\"5.0\" />",
+  "<operator id=\"RootSlideOperator.rsv2\" spec=\"emat.operators.topology.RootSlideOperator\" geneticPrior=\"@geneticPrior.rsv2\" stepSize=\"0.02\" optimise=\"true\" weight=\"10.0\" />",
+  "<operator id=\"ClockIntervalScaleOperator.rsv2\" spec=\"emat.operators.nodetimes.IntervalScaleOperator\" geneticPrior=\"@geneticPrior.rsv2\" weight=\"10.0\">\n            <down idref=\"clockRate.c:rsv2\" />\n            <up idref=\"popSize.t:rsv2\" />\n        </operator>",
+  "<operator id=\"HamiltonianNodeHeightOperator.rsv2\" spec=\"emat.operators.nodetimes.hmc.HamiltonianNodeHeightOperator\" geneticPrior=\"@geneticPrior.rsv2\" clockRate=\"@clockRate.c:rsv2\" clockPrior=\"@ClockPrior.c:rsv2\" weight=\"6.0\">\n            <adapter id=\"HamiltonianPopSizeAdapter.rsv2\" spec=\"adapters.BasicAdapter\">\n                <transform id=\"HamiltonianPopSizeTransform.rsv2\" spec=\"transforms.RealScalarLogTransform\" parameter=\"@popSize.t:rsv2\" />\n            </adapter>\n        </operator>",
+  "<operator id=\"popSizeScaler.t:rsv2\" spec=\"beast.base.spec.inference.operator.ScaleOperator\" parameter=\"@popSize.t:rsv2\" upper=\"10.0\" weight=\"3.0\" />",
+  "<operator id=\"GroupESSWeightAdaptationOperator.rsv2\" spec=\"weightoptimization.GroupESSWeightAdaptationOperator\" weight=\"20.2\" maxWeightFactor=\"3.0\">\n            <operatorAdapter id=\"MutationCountAdapter.rsv2\" spec=\"emat.adapters.MutationCountAdapter\" mutations=\"@mutations.rsv2\" />\n            <referenceAdapter id=\"TreeLengthAdapter.rsv2\" spec=\"adapters.TreeLengthAdapter\" tree=\"@Tree.t:rsv2\" />\n            <operator id=\"SiteHistoryGibbsOperator.rsv2\" spec=\"emat.operators.mutations.SiteHistoryGibbsOperator\" geneticPrior=\"@geneticPrior.rsv2\" pseudoCount=\"0.5\" numSites=\"64\" weight=\"0.3\" />\n            <operator id=\"SiteCategoryHistoryOperator.rsv2\" spec=\"emat.operators.categories.SiteCategoryHistoryOperator\" geneticPrior=\"@geneticPrior.rsv2\" numSites=\"100\" weight=\"0.3\" />\n            <operator id=\"MissingCladeGibbsOperator.rsv2\" spec=\"emat.operators.mutations.MissingCladeGibbsOperator\" geneticPrior=\"@geneticPrior.rsv2\" maxSites=\"100\" weight=\"10.0\" />\n            <operator id=\"BranchReformOperator.rsv2\" spec=\"emat.operators.mutations.BranchReformOperator\" geneticPrior=\"@geneticPrior.rsv2\" weight=\"20.0\" />\n        </operator>",
+  "<operator id=\"SiteHistoryGibbsOperator.rsv2\" spec=\"emat.operators.mutations.SiteHistoryGibbsOperator\" geneticPrior=\"@geneticPrior.rsv2\" pseudoCount=\"0.5\" numSites=\"64\" weight=\"0.3\" />",
+  "<operator id=\"SiteCategoryHistoryOperator.rsv2\" spec=\"emat.operators.categories.SiteCategoryHistoryOperator\" geneticPrior=\"@geneticPrior.rsv2\" numSites=\"100\" weight=\"0.3\" />",
+  "<operator id=\"MissingCladeGibbsOperator.rsv2\" spec=\"emat.operators.mutations.MissingCladeGibbsOperator\" geneticPrior=\"@geneticPrior.rsv2\" maxSites=\"100\" weight=\"10.0\" />",
+  "<operator id=\"BranchReformOperator.rsv2\" spec=\"emat.operators.mutations.BranchReformOperator\" geneticPrior=\"@geneticPrior.rsv2\" weight=\"20.0\" />",
+  "<operator id=\"GammaShapeESSWeightAdaptationOperator.rsv2\" spec=\"weightoptimization.GroupESSWeightAdaptationOperator\" weight=\"2.0\" maxWeightFactor=\"3.0\">\n            <operatorAdapter id=\"GammaShapeAdapter.rsv2\" spec=\"adapters.BasicAdapter\" immutable=\"true\">\n                <transform id=\"GammaShapeTransform.rsv2\" spec=\"transforms.RealScalarIdentityTransform\" parameter=\"@gammaShape.s:rsv2\" />\n            </operatorAdapter>\n            <referenceAdapter idref=\"TreeLengthAdapter.rsv2\" />\n            <operator id=\"GammaShapeCategoryOperator.rsv2\" spec=\"emat.operators.categories.GammaShapeCategoryOperator\" geneticPrior=\"@geneticPrior.rsv2\" shape=\"@gammaShape.s:rsv2\" weight=\"1.0\" scaleFactor=\"1.5\" />\n        </operator>",
+  "<operator id=\"GammaShapeCategoryOperator.rsv2\" spec=\"emat.operators.categories.GammaShapeCategoryOperator\" geneticPrior=\"@geneticPrior.rsv2\" shape=\"@gammaShape.s:rsv2\" weight=\"1.0\" scaleFactor=\"1.5\" />"
+ ],
+ "operators": [
+  {
+   "acceptance": 0.28737,
+   "accepted": 20725,
+   "note": "",
+   "operator": "beast.base.spec.evolution.operator.AdaptableOperatorSampler(StrictClockRateScaler.c:rsv2)",
+   "rejected": 51395,
+   "share": 0.00724,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.28997,
+   "accepted": 6996,
+   "note": "",
+   "operator": "beast.base.spec.evolution.operator.AdaptableOperatorSampler(KappaScaler.s:rsv2)",
+   "rejected": 17131,
+   "share": 0.00241,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.30093,
+   "accepted": 7238,
+   "note": "",
+   "operator": "beast.base.spec.inference.operator.DeltaExchangeOperator(FrequenciesExchangerX.s:rsv2)",
+   "rejected": 16814,
+   "share": 0.00241,
+   "tuning": 0.03599
+  },
+  {
+   "acceptance": 0.73655,
+   "accepted": 4327406,
+   "note": "",
+   "operator": "emat.operators.topology.MutationDirectedSprOperator(MutationDirectedSprOperator.rsv2)",
+   "rejected": 1547868,
+   "share": 0.58621,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.30492,
+   "accepted": 73971,
+   "note": "",
+   "operator": "emat.operators.nodetimes.RootScaleOperator(RootScaleOperator.rsv2)",
+   "rejected": 168619,
+   "share": 0.02412,
+   "tuning": 1.12532
+  },
+  {
+   "acceptance": 0.3046,
+   "accepted": 147285,
+   "note": "",
+   "operator": "emat.operators.topology.RootSlideOperator(RootSlideOperator.rsv2)",
+   "rejected": 336254,
+   "share": 0.04825,
+   "tuning": 5.58182
+  },
+  {
+   "acceptance": 0.30014,
+   "accepted": 145052,
+   "note": "",
+   "operator": "emat.operators.nodetimes.IntervalScaleOperator(ClockIntervalScaleOperator.rsv2)",
+   "rejected": 338222,
+   "share": 0.04825,
+   "tuning": 0.08087
+  },
+  {
+   "acceptance": 0.82447,
+   "accepted": 238970,
+   "note": "",
+   "operator": "emat.operators.nodetimes.hmc.HamiltonianNodeHeightOperator(HamiltonianNodeHeightOperator.rsv2)",
+   "rejected": 50877,
+   "share": 0.02895,
+   "tuning": 99.87771
+  },
+  {
+   "acceptance": 0.29833,
+   "accepted": 43374,
+   "note": "",
+   "operator": "beast.base.spec.inference.operator.ScaleOperator(popSizeScaler.t:rsv2)",
+   "rejected": 102015,
+   "share": 0.01447,
+   "tuning": 0.18972
+  },
+  {
+   "acceptance": 0.6535,
+   "accepted": 1519475,
+   "note": "",
+   "operator": "weightoptimization.GroupESSWeightAdaptationOperator(GroupESSWeightAdaptationOperator.rsv2)",
+   "rejected": 805658,
+   "share": 0.23442,
+   "tuning": null
+  },
+  {
+   "acceptance": 0.43505,
+   "accepted": 15077,
+   "note": "",
+   "operator": "weightoptimization.GroupESSWeightAdaptationOperator(GammaShapeESSWeightAdaptationOperator.rsv2)",
+   "rejected": 19579,
+   "share": 0.00325,
+   "tuning": null
+  }
+ ],
+ "per_hour": {
+  "clade_ess_median": 188224.8056286122,
+  "clade_ess_p10": 99869.53796455073,
+  "clade_ess_worst": 22437.12452885446
+ },
+ "scalars": {
+  "CoalescentConstant": {
+   "ess": 6373.218550526257,
+   "mean": -585.4591346452262,
+   "reference": -585.5171663590813,
+   "z": 0.3764471479902229
+  },
+  "Tree.height": {
+   "ess": 8498.389213108878,
+   "mean": 56.057980270635724,
+   "reference": 56.06978506213272,
+   "z": -0.42478007434528037
+  },
+  "Tree.treeLength": {
+   "ess": 6184.187580915931,
+   "mean": 547.0768215235723,
+   "reference": 547.2549494479497,
+   "z": -0.48482649737704947
+  },
+  "clockRate": {
+   "ess": 5627.327328361098,
+   "mean": 0.002427735948604254,
+   "reference": 0.0024260800361750167,
+   "z": 0.6299294281178324
+  },
+  "freqParameter.1": {
+   "ess": 1241.83879646455,
+   "mean": 0.3861697201341314,
+   "reference": 0.3862774170412268,
+   "z": -0.22712762350432852
+  },
+  "freqParameter.2": {
+   "ess": 1162.837191051366,
+   "mean": 0.3542908446692536,
+   "reference": 0.3547805761088857,
+   "z": -1.082945018531534
+  },
+  "freqParameter.3": {
+   "ess": 2282.8845586921407,
+   "mean": 0.0825853547501288,
+   "reference": 0.08247085727018552,
+   "z": 0.8131316508249666
+  },
+  "freqParameter.4": {
+   "ess": 1876.9067295442542,
+   "mean": 0.17695408044648617,
+   "reference": 0.17647114957970206,
+   "z": 1.9774256702610746
+  },
+  "gammaShape": {
+   "ess": 5092.515282839549,
+   "mean": 0.9334071078166691,
+   "reference": 0.9338713286143672,
+   "z": -0.26798034618611866
+  },
+  "geneticPrior": {
+   "ess": 6200.208268998552,
+   "mean": -6392.878729170308
+  },
+  "kappa": {
+   "ess": 3677.2213574262273,
+   "mean": 11.897887408386527,
+   "reference": 11.9383167503862,
+   "z": -1.989463227058247
+  },
+  "likelihood": {
+   "ess": 6200.208268998552,
+   "mean": -6392.878729170308,
+   "reference": -5445.15940107853,
+   "z": -1299.317973451456
+  },
+  "mutations.count": {
+   "ess": 5211.2493667432245,
+   "mean": 776.7683146517214
+  },
+  "popSize": {
+   "ess": 7722.3127324342895,
+   "mean": 35.9350334939494,
+   "reference": 35.921770014446736,
+   "z": 0.22000243591903004
+  },
+  "posterior": {
+   "ess": 6273.0649826839535,
+   "mean": -6985.344426768702,
+   "reference": -6037.696346359167,
+   "z": -1165.30302969257
+  },
+  "prior": {
+   "ess": 6346.944471838859,
+   "mean": -592.4656975983935,
+   "reference": -592.5369452806374,
+   "z": 0.45831543410244363
+  }
+ },
+ "seconds": 132.043,
+ "status": "consistent with the reference",
+ "steps": 10000000.0,
+ "submission": {
+  "files": {
+   "log": {
+    "bytes": 2992345,
+    "name": "emat.2.log",
+    "sha256": "e01e5e6510fe5b52fedc36c17bc54707788717096cf984e821c8ee8470cc4bb3"
+   },
+   "screen_output": {
+    "bytes": 749654,
+    "name": "emat.2.out",
+    "sha256": "724086c7ac7ee20e2ad70f7826bd3678e6e7d6d015ea1c871fa704742acfa02e"
+   },
+   "trees": {
+    "bytes": 55130718,
+    "name": "emat.2-rsv2.trees",
+    "sha256": "1da45b0239d5a6b6965f903b541f418a4c6df90f45666d4c2d6c984109045b59"
+   },
+   "xml": {
+    "bytes": 111410,
+    "name": "emat.2.xml",
+    "sha256": "be393e3994ef77a7f3e78bd9c79b18028f9d611a52694401cb3685cd0fc929e6"
+   }
+  },
+  "files_url": null,
+  "problem": "rsv2",
+  "submitter": {
+   "name": "Tobia Ochsner"
+  },
+  "verification": "self-reported: scored by the submitter"
+ },
+ "trees_after_burnin": 9992
+}
