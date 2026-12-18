@@ -56,6 +56,7 @@ may run it; a sampler is not marked down for leaving it out.
 | `flu-usa-canada` | 520 | 1,698 |
 | `flu-south-china` | 528 | 1,698 |
 | `flu-new-york` | 709 | 1,701 |
+| `sars2-boston-757` | 757 | 29,903 |
 
 The data sets of Gao et al. 2026 are assessed in `results/gao2025_reference_agreement.md`; none is a candidate yet.
 

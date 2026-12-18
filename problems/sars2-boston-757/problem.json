@@ -1,0 +1,13 @@
+{
+ "id": "sars2-boston-757",
+ "title": "SARS-CoV-2 genomes, Massachusetts, early 2020, 756 dated sequences and the Wuhan-Hu-1 reference",
+ "taxa": 757,
+ "sites": 29903,
+ "source": "Data of the Delphy paper: github.com/broadinstitute/delphy-2026-paper-data (MIT licence), sars-cov-2-lemieux/delphy_inputs/ma_sars_cov_2.fasta at commit d070e71; archived at doi.org/10.5281/zenodo.19819574. The same 757 sequences as that file (compared sequence by sequence, ignoring letter case; the order of the sequences differs). Genomes of LeMieux et al. 2021, Science 371:588 (doi 10.1126/science.abe3261), GenBank accessions in the taxon names, aligned to NC_045512.2; in every sequence but the reference the first 267 and last 230 positions are masked as gaps, as that repository's 00_prepare_runs.py does.",
+ "time_unit": "year",
+ "dates": "sampling date from the taxon name after the last '|'; decimal year = year + (day of year - 1) / days in year (BEAST's TraitSet rule), forward in time; the ISO date is kept in the third column. The reference NC_045512.2 carries only '2019-12' in its name: as in the Delphy paper, its date is not fixed but sampled, uniform over December 2019 (2019.91507 to 2020.0); dates.tsv holds the paper's starting value, 2019-12-16.",
+ "model": "model.md",
+ "reference": null,
+ "status": "data only: not yet run",
+ "suite": "candidate"
+}
