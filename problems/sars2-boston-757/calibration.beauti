@@ -1,0 +1,17 @@
+[ Calibration configuration and definition of sars2-boston-757: the model of the Delphy paper's BEAST 2 file, as BEAUti 2.8 writes it.
+  Run in this directory with: beauti -script calibration.beauti (the -script option is github.com/CompEvol/beast3 issue 396) ]
+import fasta nucleotide alignment.fasta;
+dates file=dates.tsv unit=year direction=forward;
+choose SiteModel.s:alignment.substModel = HKY;
+choose hky.s:alignment.frequencies = Estimated;
+treeprior CoalescentExponentialPopulation;
+taxset reference = 'NC_045512.2|NC_045512.2|2019-12';
+mrca reference tipsonly;
+prior clockRate = NonNegativeUniform lower=0 upper=1;
+prior ePopSize = LogUniform lower=1.0E-10 upper=1.0E10;
+prior growthRate = Laplace mu=0.001 scale=30.701135;
+prior reference = Uniform lower=2019.91507 upper=2020.0;
+set tipDatesSampler.reference.weight = 10;
+set tipDatesSampler.reference.windowSize = 0.0334415;
+set mcmc.chainLength = 1000000;
+save calibration.xml;

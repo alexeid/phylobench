@@ -7,7 +7,9 @@
  "time_unit": "year",
  "dates": "sampling date from the taxon name after the last '|'; decimal year = year + (day of year - 1) / days in year (BEAST's TraitSet rule), forward in time; the ISO date is kept in the third column. The reference NC_045512.2 carries only '2019-12' in its name: as in the Delphy paper, its date is not fixed but sampled, uniform over December 2019 (2019.91507 to 2020.0); dates.tsv holds the paper's starting value, 2019-12-16.",
  "model": "model.md",
- "reference": null,
- "status": "data only: not yet run",
- "suite": "candidate"
+ "reference": "reference.json",
+ "suite": "candidate",
+ "version": 1,
+ "definition": "calibration.xml",
+ "status": "golden reference; no scored entries yet"
 }

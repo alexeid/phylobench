@@ -42,7 +42,7 @@ may run it; a sampler is not marked down for leaving it out.
 | --- | --- | --- | --- | --- | --- |
 | `rsv2-orc` | 129 | 629 | The `rsv2` data under an uncorrelated relaxed clock | ORC package 1.3.2 | Golden (8 runs of 30 million steps, 2 samplers, BEAGLE; smallest clade ESS 632) |
 
-### Candidates (data only, not scored)
+### Candidates (not scored)
 
 | Id | Taxa | Sites |
 | --- | --- | --- |
@@ -57,6 +57,9 @@ may run it; a sampler is not marked down for leaving it out.
 | `flu-south-china` | 528 | 1,698 |
 | `flu-new-york` | 709 | 1,701 |
 | `sars2-boston-757` | 757 | 29,903 |
+
+`sars2-boston-757` has a golden reference (4 runs of 20 million steps, 2 samplers, BEAGLE; smallest clade ESS 318) and
+a calibration file, and no scored entries yet. Its model is the Delphy paper's, with one sampled tip date.
 
 The data sets of Gao et al. 2026 are assessed in `results/gao2025_reference_agreement.md`; none is a candidate yet.
 
