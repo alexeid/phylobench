@@ -25,5 +25,11 @@
   "note": "The tree operators of the standard template with the rate operators of the ORC package (constant-distance moves), as BEAUti writes them when OptimisedRelaxedClock is chosen.",
   "link": "https://github.com/jordandouglas/ORC",
   "link_text": "ORC package"
+ },
+ "Heat-bath operator schedule with the joint draw of size and growth rate": {
+  "title": "Heat-bath operator schedule, version 0.2 (population size and growth rate drawn together)",
+  "note": "version 0.2.0 of the package: as the heat-bath schedule, with the scale and random-walk operators on the population size and growth rate of the exponential coalescent replaced by one draw of the two together given the tree.",
+  "link": "https://github.com/alexeid/heat-bath-spr",
+  "link_text": "The package"
  }
 }

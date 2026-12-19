@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sars2-boston-757: SARS-CoV-2 genomes, Massachusetts, early 2020, 756 dated sequences and the Wuhan-Hu-1 reference</title>
+<style>
+:root {
+  /* layout: one reading column, wide tables scroll inside their own frame */
+  --paper: #f4f6f5; --panel: #ffffff; --ink: #17232b; --muted: #5a6b73; --rule: #d5dcdb;
+  --accent: #0d6b6e; --ok: #1f7a4a; --ok-bg: #e2f1e8; --bad: #a33a2b; --bad-bg: #f6e4e0; --warn: #8a6100; --warn-bg: #f6ecd2;
+  --display: "IBM Plex Serif", Georgia, serif; --body: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #10181c; --panel: #172228; --ink: #e4ecec; --muted: #9bacb1; --rule: #2b3a41;
+  --accent: #5cc4c2; --ok: #7fd3a2; --ok-bg: #173526; --bad: #f0998a; --bad-bg: #3d1f1a; --warn: #e6c36a; --warn-bg: #3a2f12; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
+main { max-width: 1320px; margin: 0 auto; padding: 40px 20px 72px; display: flex; flex-direction: column; gap: 40px; }
+header h1 { font: 500 2.4rem/1.1 var(--display); margin: 0 0 10px; letter-spacing: -0.01em; }
+header p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 1.05rem; }
+.notice { border-left: 4px solid var(--warn); background: var(--warn-bg); padding: 12px 16px; max-width: 70ch; }
+.notice strong { color: var(--warn); }
+section { display: flex; flex-direction: column; gap: 14px; }
+h2 { font: 500 1.45rem/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--body); margin: 8px 0 0; }
+p { margin: 0; max-width: 68ch; }
+.sub { color: var(--muted); }
+.frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; vertical-align: bottom; }
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strong { font-weight: 500; color: var(--accent); }
+.nw { white-space: nowrap; }
+th.num { white-space: normal; }
+table.sortable th { cursor: pointer; user-select: none; }
+table.sortable th:hover, table.sortable th:focus-visible { color: var(--accent); }
+table.sortable th[aria-sort="ascending"]::after { content: " \25B2"; font-size: 0.7em; }
+table.sortable th[aria-sort="descending"]::after { content: " \25BC"; font-size: 0.7em; }
+code { font-family: var(--mono); font-size: 0.9em; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
+.ok { color: var(--ok); background: var(--ok-bg); } .bad { color: var(--bad); background: var(--bad-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+a { color: var(--accent); }
+
+pre { margin: 0; padding: 14px; font: 400 0.82rem/1.5 var(--mono); white-space: pre; }
+.crumbs { font-size: 0.9rem; color: var(--muted); } a { color: var(--accent); }
+.low td { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<div class="crumbs"><a href="../index.html">phylobench</a></div>
+<header><h1>SARS-CoV-2 genomes, Massachusetts, early 2020, 756 dated sequences and the Wuhan-Hu-1 reference</h1><p>Problem <code>sars2-boston-757</code>. <span class="pill ok">Golden reference</span></p></header>
+<section><h2>Results</h2>
+<div class="frame"><table class="sortable"><thead><tr><th>Sampler</th><th class="num">Runs</th><th>Agreement</th><th class="num">Steps</th><th class="num">Seconds</th><th class="num">Worst clade ESS / hour</th><th class="num">Median clade ESS / hour</th><th class="num">Lowest ESS / hour</th><th>Official</th><th>Latest run</th></tr></thead>
+<tr><td>Heat-bath operator schedule, version 0.2 (population size and growth rate drawn together)&nbsp;*</td><td class="num">2</td><td><span class="pill ok">Consistent</span></td><td class="num">20,000,000</td><td class="num">22,062</td><td class="num">60</td><td class="num">643</td><td class="num">60</td><td>0 of 2</td><td><span class="nw">2026-12-19</span></td></tr>
+<tr><td>Heat-bath operator schedule&nbsp;*</td><td class="num">2</td><td><span class="pill ok">Consistent</span></td><td class="num">20,000,000</td><td class="num">21,528</td><td class="num">50</td><td class="num">656</td><td class="num">32</td><td>0 of 2</td><td><span class="nw">2026-12-18</span></td></tr>
+<tr><td>TargetedBeast operator schedule&nbsp;*</td><td class="num">2</td><td><span class="pill ok">Consistent</span></td><td class="num">100,000,000</td><td class="num">51,182</td><td class="num">3</td><td class="num">230</td><td class="num">3</td><td>0 of 2</td><td><span class="nw">2026-12-19</span></td></tr>
+</table></div>
+<p class="sub">Medians over each sampler's runs, fastest first. Click a heading to sort. </p>
+<p class="sub">* <strong>Heat-bath operator schedule, version 0.2 (population size and growth rate drawn together)</strong>: version 0.2.0 of the package: as the heat-bath schedule, with the scale and random-walk operators on the population size and growth rate of the exponential coalescent replaced by one draw of the two together given the tree. <a href="https://github.com/alexeid/heat-bath-spr">The package</a>.</p>
+<p class="sub">* <strong>Heat-bath operator schedule</strong>: the schedule named in the unedited file, with its defaults: height and lineage proposed together, and the choice of subtree learned during the run. <a href="https://github.com/alexeid/heat-bath-spr">The package</a>.</p>
+<p class="sub">* <strong>TargetedBeast operator schedule</strong>: an unofficial BEAST 2.8 port of TargetedBeast 2.2.0, not yet reviewed by its authors and set up as they document. Figures are provisional. <a href="https://github.com/nicfel/targetedbeast/pull/4">The port</a>.</p>
+</section>
+<section><h2>Runs</h2><p class="sub">Each run links to its full details. Fastest first; click a heading to sort.</p><div class="frame"><table class="sortable"><thead><tr><th>Run</th><th>Sampler</th><th>Agreement</th><th class="num">Steps</th><th class="num">Lowest ESS</th><th>Of</th><th class="num">ESS / million steps</th><th class="num">ESS / minute</th><th>Official</th><th>Run by</th><th>Date</th></tr></thead>
+<tr><td><a class="nw" href="gibbs.102.html">gibbs.102</a></td><td>Heat-bath operator schedule with the joint draw of size and growth rate</td><td><span class="pill ok">Consistent</span></td><td class="num">20,000,000</td><td class="num">436</td><td><span class="nw">worst clade</span></td><td class="num">21.8</td><td class="num">1.2</td><td>no</td><td><a href="https://github.com/alexeid">alexeid</a></td><td><span class="nw">2026-12-19</span></td></tr>
+<tr><td><a class="nw" href="gibbs.101.html">gibbs.101</a></td><td>Heat-bath operator schedule with the joint draw of size and growth rate</td><td><span class="pill ok">Consistent</span></td><td class="num">20,000,000</td><td class="num">295</td><td><span class="nw">worst clade</span></td><td class="num">14.8</td><td class="num">0.8</td><td>no</td><td><a href="https://github.com/alexeid">alexeid</a></td><td><span class="nw">2026-12-19</span></td></tr>
+<tr><td><a class="nw" href="heatbath.92.html">heatbath.92</a></td><td>Heat-bath operator schedule</td><td><span class="pill ok">Consistent</span></td><td class="num">20,000,000</td><td class="num">221</td><td><span class="nw">growthRate</span></td><td class="num">11.0</td><td class="num">0.6</td><td>no</td><td><a href="https://github.com/alexeid">alexeid</a></td><td><span class="nw">2026-12-18</span></td></tr>
+<tr><td><a class="nw" href="heatbath.91.html">heatbath.91</a></td><td>Heat-bath operator schedule</td><td><span class="pill ok">Consistent</span></td><td class="num">20,000,000</td><td class="num">158</td><td><span class="nw">growthRate</span></td><td class="num">7.9</td><td class="num">0.4</td><td>no</td><td><a href="https://github.com/alexeid">alexeid</a></td><td><span class="nw">2026-12-18</span></td></tr>
+<tr><td><a class="nw" href="targeted.96.html">targeted.96</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent</span></td><td class="num">100,000,000</td><td class="num">64</td><td><span class="nw">worst clade</span></td><td class="num">0.6</td><td class="num">0.1</td><td>no</td><td><a href="https://github.com/alexeid">alexeid</a></td><td><span class="nw">2026-12-19</span></td></tr>
+<tr><td><a class="nw" href="targeted.95.html">targeted.95</a></td><td>TargetedBeast schedule (BEAST 2.8 port)</td><td><span class="pill ok">Consistent</span></td><td class="num">100,000,000</td><td class="num">24</td><td><span class="nw">worst clade</span></td><td class="num">0.2</td><td class="num">0.0</td><td>no</td><td><a href="https://github.com/alexeid">alexeid</a></td><td><span class="nw">2026-12-19</span></td></tr>
+</table></div></section>
+<section><h2>Data</h2><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Taxa</td><td>757</td></tr>
+<tr><td>Sites</td><td>29,903</td></tr>
+<tr><td>Time unit</td><td>year</td></tr>
+<tr><td>Dates</td><td>sampling date from the taxon name after the last &#x27;|&#x27;; decimal year = year + (day of year - 1) / days in year (BEAST&#x27;s TraitSet rule), forward in time; the ISO date is kept in the third column. The reference NC_045512.2 carries only &#x27;2019-12&#x27; in its name: as in the Delphy paper, its date is not fixed but sampled, uniform over December 2019 (2019.91507 to 2020.0); dates.tsv holds the paper&#x27;s starting value, 2019-12-16.</td></tr>
+<tr><td>Source</td><td>Data of the Delphy paper: github.com/broadinstitute/delphy-2026-paper-data (MIT licence), sars-cov-2-lemieux/delphy_inputs/ma_sars_cov_2.fasta at commit d070e71; archived at doi.org/10.5281/zenodo.19819574. The same 757 sequences as that file (compared sequence by sequence, ignoring letter case; the order of the sequences differs). Genomes of LeMieux et al. 2021, Science 371:588 (doi 10.1126/science.abe3261), GenBank accessions in the taxon names, aligned to NC_045512.2; in every sequence but the reference the first 267 and last 230 positions are masked as gaps, as that repository&#x27;s 00_prepare_runs.py does.</td></tr>
+</table></div></section>
+<section><h2>Model</h2><p>The posterior every entry must sample. The model is that of the Delphy paper, as in its BEAST 2 file for this data (<code>sars-cov-2-lemieux/beast2_run/ma_sars_cov_2.xml</code> in github.com/broadinstitute/delphy-2026-paper-data, written by Delphy 1.1.4 for BEAST 2.7.7), as BEAUti 2.8.0 writes it from the script <code>calibration.beauti</code>. <code>calibration.xml</code> is that file, unedited, and is the definition: where this table and the file disagree, the file is right. Times are in years.</p>
+<div class="frame"><table><thead><tr><th>Component</th><th>Specification</th></tr></thead>
+<tr><td>Tree</td><td>Rooted time tree; tips fixed at their sampling dates, except the reference NC_045512.2</td></tr>
+<tr><td>Date of NC_045512.2</td><td>Sampled; uniform prior over December 2019 (2019.91507 to 2020.0), starting at 2019-12-16</td></tr>
+<tr><td>Tree prior</td><td>Kingman coalescent with exponential growth: population size N at the youngest tip, growth rate g</td></tr>
+<tr><td>Population size</td><td>Log-uniform on 1e-10 to 1e10</td></tr>
+<tr><td>Growth rate</td><td>Laplace prior, mu = 0.001, scale = 30.701135</td></tr>
+<tr><td>Clock</td><td>Strict; rate r substitutions per site per year; uniform prior on 0 to 1</td></tr>
+<tr><td>Substitution model</td><td>HKY with estimated base frequencies</td></tr>
+<tr><td>Kappa</td><td>Log-normal prior, M = 1, S = 1.25</td></tr>
+<tr><td>Base frequencies</td><td>Dirichlet(4, 4, 4, 4)</td></tr>
+<tr><td>Site rates</td><td>None: one rate for all sites, no invariant sites</td></tr>
+<tr><td>Data</td><td><code>alignment.fasta</code> with dates in <code>dates.tsv</code></td></tr>
+</table></div>
+<p>Two priors of the paper&#x27;s file cannot be written with the typed classes of BEAST 2.8 and are restated with bounds, as for <code>h3n2-ha-200</code>:</p>
+<div class="frame"><table><thead><tr><th>Parameter</th><th>Paper&#x27;s BEAST 2.7 file</th><th>This problem</th></tr></thead>
+<tr><td>Population size</td><td>1/N, N &gt; 0</td><td>Log-uniform on 1e-10 to 1e10 (the same density, with bounds)</td></tr>
+<tr><td>Clock rate</td><td>Uniform on r &gt; 0, no upper bound</td><td>Uniform on 0 to 1</td></tr>
+</table></div>
+<p>Neither bound is near the posterior (population size 4.2 to 10.7, clock rate 0.00085 to 0.00116, central 99%).</p>
+<p>Differences from the core problems: the exponential-growth coalescent, no gamma rates, and one tip whose date is part of the state. The last means an entry needs a sampler that can move a tip date, and that the youngest-tip convention for times is unaffected (the sampled tip is the oldest).</p>
+<p>Of the 29,903 sites, 612 are variable and 226 are parsimony-informative (counting A, C, G and T only), so most of the tree is poorly resolved: 910 clades have a posterior frequency between 0.05 and 0.95.</p>
+<p><code>reference.json</code> is built from four chains of 20 million steps on <code>reference_runs/reference_chain_20m.beauti</code> (the calibration script with the chain length and logging intervals changed; BEAUti writes the same file from it each time, sha256 e09dceec...ed62e in the manifests). The two samplers are two versions of the heat-bath SPR operator schedule (github.com/alexeid/heat-bath-spr), which share their tree moves and differ in the operators on population size and growth rate.</p>
+<div class="frame"><table><thead><tr><th>Runs</th><th>Sampler</th><th>Population size and growth rate</th><th>ESS of those two</th><th>Smallest clade ESS</th></tr></thead>
+<tr><td><code>heatbath.91</code>, <code>heatbath.92</code></td><td>heat-bath-spr 0.1.0</td><td>BEAUti&#x27;s scale and random walk operators</td><td>170 to 213</td><td>425, 458</td></tr>
+<tr><td><code>gibbs.101</code>, <code>gibbs.102</code></td><td>heat-bath-spr 0.2.0</td><td>Drawn together given the tree</td><td>1,071 to 1,395</td><td>318, 399</td></tr>
+</table></div>
+<p>Two chains of 100 million steps with the TargetedBeast operator schedule (<code>targeted.95</code>, <code>targeted.96</code>) corroborate it: no target clade differs from any of the four reference chains by more than z = 4.5, and the scalar means agree. They are not reference runs, since four clades in each are below ESS 200 (smallest 21 and 54). Their records are kept in <code>reference_runs</code> beside the others.</p>
+<p>The two 0.1.0 chains give a slightly lower tree height (0.4219) than the 0.2.0 and TargetedBeast chains (0.4250 to 0.4263), within the reference&#x27;s agreement test; the paper reports 0.4250.</p>
+<p>Run times in the manifests need care: see the <code>timing_note</code> in each. A power loss put the machine to sleep for 29,584 s during the 0.2.0 and TargetedBeast chains.</p></section>
+<section><h2>Reference</h2><p>sars2-boston-757 reference v1, for the model of the Delphy paper as BEAUti 2.8 writes it (reference_chain_20m.beauti): four chains of 20 million steps sampled every 5000, BEAGLE likelihood, random starting trees, 10% burn-in. Two versions of the heat-bath SPR sampler (github.com/alexeid/heat-bath-spr), which share the tree moves and differ in the operators on population size and growth rate: 0.1.0 (seeds 91, 92) moves them with BEAUti&#x27;s scale and random walk operators, 0.2.0 (seeds 101, 102) draws the two together given the tree. Corroborated by two chains of 100 million steps with the TargetedBeast operator schedule (seeds 95, 96), which agree on every target clade and scalar but are not reference runs, four clades in each being below ESS 200.</p><div class="frame"><table><thead><tr><th></th><th></th></tr></thead>
+<tr><td>Runs</td><td>4, from 2 of heatbath-spr-0.1, 2 of heatbath-spr-0.2</td></tr>
+<tr><td>Samples per run after burn-in</td><td>3,601</td></tr>
+<tr><td>Scored clades (frequency 0.05 to 0.95)</td><td>910</td></tr>
+<tr><td>Smallest clade ESS in any run</td><td>318</td></tr>
+<tr><td>Spread of clade frequencies between runs</td><td>mean sd 0.0051, largest 0.0185</td></tr>
+</table></div><p class="sub">Reference chains are long and sparsely logged, so their effective sample sizes sit close to the number of trees kept whichever sampler made them. They say what the posterior is, not which sampler is faster; speed is measured only by the entries.</p></section>
+<section><h2>Files</h2><div class="frame"><table><thead><tr><th>File</th><th>What it is</th></tr></thead>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/sars2-boston-757/alignment.fasta"><code>alignment.fasta</code></a></td><td>The sequences</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/sars2-boston-757/dates.tsv"><code>dates.tsv</code></a></td><td>Sampling date of each sequence</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/sars2-boston-757/model.md"><code>model.md</code></a></td><td>The model, as on this page</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/sars2-boston-757/calibration.xml"><code>calibration.xml</code></a></td><td>The fixed calibration configuration; for a problem defined by a BEAUti file, also the definition of the model</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/sars2-boston-757/reference.json"><code>reference.json</code></a></td><td>The reference posterior: clade frequencies and the range of every logged quantity</td></tr>
+<tr><td><a href="https://github.com/alexeid/phylobench/tree/main/problems/sars2-boston-757/reference_runs"><code>reference_runs</code></a></td><td>Manifest, screen output and configuration of each reference run</td></tr>
+</table></div></section>
+<section><h2>Submitting a run</h2><p>See <a href="../submit.html">how to submit</a>.</p></section>
+
+</main>
+<script>
+// click a column heading of a sortable table to sort by it; click again to reverse
+document.querySelectorAll("table.sortable").forEach(function (table) {
+  var heads = table.querySelectorAll("thead th");
+  var key = function (cell) { var t = cell.textContent.trim(), n = parseFloat(t.replace(/,/g, "")); return /^-?[\d,.]+$/.test(t) && !isNaN(n) ? n : t.toLowerCase(); };
+  heads.forEach(function (th, k) {
+    th.tabIndex = 0; th.setAttribute("role", "button"); th.title = "Sort by this column";
+    var sort = function () {
+      var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+      var numeric = rows.every(function (r) { return typeof key(r.cells[k]) === "number"; });
+      var dir = th.dataset.dir ? -th.dataset.dir : (numeric || /date|latest/i.test(th.textContent) ? -1 : 1);
+      heads.forEach(function (h) { delete h.dataset.dir; h.removeAttribute("aria-sort"); });
+      th.dataset.dir = dir; th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+      rows.sort(function (a, b) { var x = key(a.cells[k]), y = key(b.cells[k]); return (x < y ? -1 : x > y ? 1 : 0) * dir; });
+      rows.forEach(function (r) { table.tBodies[0].appendChild(r); });
+    };
+    th.addEventListener("click", sort);
+    th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+  });
+});
+</script>
+</body>
+</html>

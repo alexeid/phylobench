@@ -29,6 +29,7 @@
  "program_version": "2.8.0 rc4",
  "sampler": "Heat-bath operator schedule with the joint draw of size and growth rate",
  "seconds": 51815.786,
+ "seconds_asleep": 29584,
  "seed": 102,
  "source_code": {
   "heat-bath-spr": {

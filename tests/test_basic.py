@@ -137,6 +137,8 @@ class Basic(unittest.TestCase):
         self.assertTrue(any("must be computed with BEAGLE" in r for r in check({**good, "likelihood": "java"})))
         self.assertIn("threads must be 1", check({**good, "threads": 4}))
         self.assertIn("missing 'seed'", check({k: v for k, v in good.items() if k != "seed"}))
+        # a stated disturbance of the run time keeps the run from being official
+        self.assertEqual(check({**good, "timing_note": "The machine slept for an hour."}), ["the run time was disturbed: The machine slept for an hour"])
         source = good["source_code"]["sampler"]
         self.assertIn("missing 'source_code'", check({k: v for k, v in good.items() if k != "source_code"}))
         self.assertTrue(any("uncommitted changes" in r for r in check({**good, "source_code": {"sampler": {**source, "uncommitted_changes": True}}})))

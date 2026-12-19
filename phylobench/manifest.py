@@ -41,4 +41,8 @@ def check(manifest):
             problems.append(f"source '{name}' had uncommitted changes, so no commit describes the code that ran")
         elif not state.get("pushed") or not state.get("link"):
             problems.append(f"source '{name}': commit {state['commit'][:10]} is not on its remote, so the link would not resolve")
+    # anything that disturbed the measured time (the machine slept, other work ran beside the chain) is stated in the
+    # manifest, and a run with such a statement is kept but not official
+    if manifest.get("timing_note"):
+        problems.append("the run time was disturbed: " + str(manifest["timing_note"]).strip().rstrip("."))
     return problems

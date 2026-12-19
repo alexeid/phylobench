@@ -47,6 +47,9 @@ def record(reference, name, log, trees, screen_output_path, manifest_path, xml_p
     manifest = man.load(manifest_path)
     # BEAST prints its run time; for other software the manifest states it
     seconds = seconds_from(text) or manifest.get("seconds")
+    # time the machine spent asleep with the chain running is stated in the manifest and is not run time
+    if seconds and manifest.get("seconds_asleep"):
+        seconds -= float(manifest["seconds_asleep"])
     result = score(reference, log, trees, seconds, man.burnin_variable(manifest))
     reasons = with_measurement(result, man.check(manifest))
     result.update({"name": name, "manifest": manifest, "official": not reasons, "not_official_because": reasons,

@@ -29,6 +29,7 @@
  "program_version": "2.8.0 rc4",
  "sampler": "TargetedBeast schedule (BEAST 2.8 port)",
  "seconds": 80676.878,
+ "seconds_asleep": 29584,
  "seed": 95,
  "source_code": {
   "phylobench": {

@@ -4,7 +4,7 @@ Reference posteriors and performance measures for phylogenetic MCMC. A problem f
 priors; an entry is anything that samples that posterior (an operator schedule, a different program, a different
 algorithm). Entries are first checked against the problem's reference posterior and only then credited for speed.
 
-Status: first harness; a core suite of three problems and one extension (relaxed clock), each with a golden reference; eleven candidate data sets. The page in `docs/` is the first cut of the website.
+Status: first harness; a core suite of three problems and two extensions (a relaxed clock; 757 SARS-CoV-2 genomes), each with a golden reference; ten candidate data sets. The page in `docs/` is the first cut of the website.
 
 ## Layout
 
@@ -35,12 +35,13 @@ golden reference in place first.
 
 ### Extensions (scored, golden reference, not required of an entry)
 
-A problem here tests something the core suite does not, and needs more than a standard BEAST installation. An entry
-may run it; a sampler is not marked down for leaving it out.
+A problem here tests something the core suite does not: a model that needs more than a standard BEAST installation,
+or data much larger than the core problems. An entry may run it; a sampler is not marked down for leaving it out.
 
 | Id | Taxa | Sites | Role | Needs | Reference |
 | --- | --- | --- | --- | --- | --- |
 | `rsv2-orc` | 129 | 629 | The `rsv2` data under an uncorrelated relaxed clock | ORC package 1.3.2 | Golden (8 runs of 30 million steps, 2 samplers, BEAGLE; smallest clade ESS 632) |
+| `sars2-boston-757` | 757 | 29,903 | Large and nearly invariant (612 variable sites): the data and model of the Delphy paper, exponential growth and one sampled tip date | Hours of run time | Golden (4 runs of 20 million steps, 2 samplers, BEAGLE; smallest clade ESS 318) |
 
 ### Candidates (not scored)
 
@@ -56,10 +57,6 @@ may run it; a sampler is not marked down for leaving it out.
 | `flu-usa-canada` | 520 | 1,698 |
 | `flu-south-china` | 528 | 1,698 |
 | `flu-new-york` | 709 | 1,701 |
-| `sars2-boston-757` | 757 | 29,903 |
-
-`sars2-boston-757` has a golden reference (4 runs of 20 million steps, 2 samplers, BEAGLE; smallest clade ESS 318) and
-a calibration file, and no scored entries yet. Its model is the Delphy paper's, with one sampled tip date.
 
 The data sets of Gao et al. 2026 are assessed in `results/gao2025_reference_agreement.md`; none is a candidate yet.
 
